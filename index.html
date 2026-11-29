@@ -180,7 +180,7 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 </div>
 <div id="app"></div>
 <nav id="nav"></nav>
-<script src="data.enc.js?v=48"></script>
+<script src="data.enc.js?v=49"></script>
 <script>
 (function(){
 'use strict';
@@ -853,7 +853,7 @@ function render(keep){
   else if(S.tab==='ana')h=vAnalytics();
   else if(S.tab==='tax')h=vTax();
   else if(S.tab==='goal')h=vGoal();
-  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v48 · данные от 29.11 · если цифры старые — обновите страницу</div>`;
+  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v49 · данные от 29.11 · если цифры старые — обновите страницу</div>`;
   $('#app').innerHTML=h;
   $('#nav').innerHTML=TABS.map(t=>`<button class="${S.tab===t[0]||(S.tab==='newobj'&&t[0]==='objects')?'on':''}" data-act="tab" data-t="${t[0]}"><svg viewBox="0 0 24 24">${ICONS[t[2]]}</svg>${t[1]}</button>`).join('');
   window.scrollTo(0,keep?y:0);
@@ -871,7 +871,7 @@ const STAGES=[
  {id:'gkl',n:'ГКЛ и потолок (черновой)',s:[['Черновые','ГКЛ и профиль']],x:[['ГКЛ (обычный / влагостойкий)',/гкл|гипсокартон/],['Профиль 6×3 и направляющий 3×3',/профиль|направляющ/],['Саморезы, дюбели',/саморез|дюбел|шуруп/],['Серпянка для швов',/серпянк/]]},
  {id:'putty',n:'Шпаклёвка и шлифовка',s:[['Черновые','Шпаклёвка']],x:[['Шпаклёвка стартовая и финишная',/шпакл|глат|финиш/],['Серпянка / армирующая сетка',/серпянк|сетка/],['Грунтовка глубокого проникновения',/грунтов/],['Круги и сетка шлифовальная (нулёвка)',/круг.*нулев|нулев.*круг|сетка шлиф/],['Шпатели, валики, кюветы',/шпател|валик|кювет/],['Малярная лента, укрывная плёнка',/малярн|плёнк|пленк/]]},
  {id:'tile',n:'Кафель',s:[['Кафель','Кафель и затирка'],['Кафель','Кафельный клей'],['Кафель','СВП (выравнивание кафеля)']],x:[['Плитка',/кафель/],['Кафельный клей',/клей/],['Затирка',/затирк/],['СВП, крестики',/свп|крестик/],['Уголки / раскладки',/уголок/]]},
- {id:'paint',n:'Обои, покраска, декор',s:[['Чистовые','Обои и покраска'],['Чистовые','Декор: фотообои'],['Чистовые','Декор: молдинги и панели'],['Чистовые','Декор: гибкий камень'],['Чистовые','Декор: ТВ-зона (панели)'],['Чистовые','Декор: прочее']],x:[['Обои',/обои(?!.*клей)/],['Клей для обоев',/клей.*обо|обой.*клей/],['Краска / гипс-краска',/краск/],['Фотообои',/фотообои/],['Молдинги и панели',/молдинг|панел/],['Малярная лента',/малярн/]]},
+ {id:'paint',n:'Обои, покраска, декор',s:[['Чистовые','Обои и покраска'],['Чистовые','Декор: фотообои'],['Чистовые','Декор: молдинги и панели'],['Чистовые','Декор: гибкий камень'],['Чистовые','Декор: ТВ-зона (панели)'],['Чистовые','Декор: прочее']],x:[['Обои',/(?<![а-яё])обои(?!.*клей)/],['Клей для обоев',/клей.*обо|обой.*клей/],['Краска / гипс-краска',/краск/],['Фотообои',/фотообои/],['Молдинги и панели',/молдинг|панел/],['Малярная лента',/малярн/]]},
  {id:'ceil',n:'Потолки',s:[['Чистовые','Потолки']],x:[['Натяжной потолок',/натяжн/],['Точечные светильники',/точечн|спот/],['Гарпун / вставка',/гарпун/]]},
  {id:'lam',n:'Ламинат и плинтус',s:[['Чистовые','Ламинат и подложка'],['Чистовые','Плинтус и галтель']],x:[['Ламинат и подложка',/ламинат|подложк/],['Плинтус и крепёж',/плинтус/],['Галтель и клей',/галтель/]]},
  {id:'door',n:'Двери',s:[['Чистовые','Двери и пороги']],x:[['Двери и коробки',/двер|есик/],['Замки, ручки, петли',/замок|ручк|петл/],['Пороги',/порог/],['Наличники, добор',/наличник|добор/],['Директорат (подвес)',/директорат/]]},
@@ -914,6 +914,18 @@ function stageLine(o){
   if(!c.cur&&!c.done)return `<div class="hint" style="margin-top:8px" data-act="stagetab" data-id="${o.id}">Этап ремонта не отмечен — нажмите, чтобы указать ›</div>`;
   return `<div style="margin-top:10px" data-act="stagetab" data-id="${o.id}"><div class="row hint"><span>Этап: <b>${c.cur?esc(c.cur.st.n):'—'}</b></span><span>≈ ${c.pct}% ›</span></div><div class="bar" style="margin-top:5px"><i style="width:${c.pct}%;background:var(--gold)"></i></div></div>`;
 }
+function stageOld(st,excl){
+  const objs=allObjects().filter(o=>o.status==='sold'&&o.id!==excl&&o.items.length>20).sort((a,b)=>b.ord-a.ord);
+  let h='';
+  objs.forEach(o=>{
+    const its=o.items.filter(i=>!i.x&&stOf(i,st));if(!its.length)return;
+    const tot=its.reduce((a,i)=>a+i.a,0);its.sort((a,b)=>b.a-a.a);
+    h+=`<div style="margin:9px 0 2px"><div class="row"><b class="grow">${esc(o.name)}</b><span class="num">${money(tot)}</span></div>`
+     +its.slice(0,12).map(i=>`<div class="row hint" style="padding:2px 0 2px 8px"><span class="grow">${esc(i.n)}${i.q?` · ${i.q} ${esc(i.u||'')}${i.p?' × '+money(i.p):''}`:''}</span><span>${money(i.a)}</span></div>`).join('')
+     +(its.length>12?`<div class="hint" style="padding-left:8px">…и ещё ${its.length-12} поз.</div>`:'')+'</div>';
+  });
+  return h||'<div class="hint">В прошлых ремонтах нет данных по этому этапу</div>';
+}
 function stageText(o){
   const c=stageCalc(o),L=[];
   L.push('🧭 *'+o.name+'* — этап: *'+(c.cur?c.cur.st.n:'не отмечен')+'* · готово ≈ *'+c.pct+'%*');
@@ -936,8 +948,8 @@ function objStage(o,c0){
    <div class="hint" style="margin-top:8px">Процент считается по доле бюджета, которую обычно занимает этап в ваших прошлых ремонтах. Нажмите на этап ниже, чтобы отметить: ○ → ▶️ идёт → ✅ готов.</div></div>`;
   h+=`<div class="card" data-cpfn="stage" data-sid="${esc(o.id)}"><h3>Что купить заранее</h3>`+c.focus.map(r=>`<div style="margin-bottom:12px"><div class="row"><b class="grow">${ic[r.state]} ${esc(r.st.n)}</b>${r.got?`<span class="hint">куплено ${money(r.got)}</span>`:''}</div>
     ${r.need.map(e=>`<div class="row" style="padding:3px 0 3px 4px"><span class="grow">🛒 ${esc(e.t)}</span><span class="hint">в ${e.n} из ${r.h.N} ремонтов · ≈ ${money(e.avg)}</span></div>`).join('')}
-    ${r.tips.map(x=>x.have?`<div style="padding:3px 0 3px 4px" class="hint">✅ ${esc(x.t)} — уже куплено</div>`:`<div style="padding:3px 0 3px 4px">🛒 ${esc(x.t)}</div>`).join('')}</div>`).join('')+`<div class="hint">«Купить» — по истории прошлых ремонтов (чего ещё нет в этом объекте) и по стандартному набору этапа. Количество уточняйте у мастера.</div></div>`;
-  h+=`<div class="card"><h3>Все этапы</h3>`+c.rows.map(r=>`<div class="row" style="padding:9px 0;border-top:1px solid var(--line);cursor:pointer" data-act="stg" data-id="${esc(o.id)}" data-sid="${r.st.id}"><span class="grow">${ic[r.state]} ${esc(r.st.n)}</span><span class="hint">${r.got?money(r.got):'—'} · ${Math.round(r.h.w*100)}%</span></div>`).join('')+`</div>`;
+    ${r.tips.map(x=>x.have?`<div style="padding:3px 0 3px 4px" class="hint">✅ ${esc(x.t)} — уже куплено</div>`:`<div style="padding:3px 0 3px 4px">🛒 ${esc(x.t)}</div>`).join('')}<details style="margin-top:6px"><summary class="hint" style="cursor:pointer">📋 Что покупали раньше на этом этапе ›</summary>${stageOld(r.st,o.id)}</details></div>`).join('')+`<div class="hint">«Купить» — по истории прошлых ремонтов (чего ещё нет в этом объекте) и по стандартному набору этапа. Количество уточняйте у мастера.</div></div>`;
+  h+=`<div class="card"><h3>Все этапы</h3>`+c.rows.map(r=>`<div style="border-top:1px solid var(--line);padding:9px 0"><div class="row" style="cursor:pointer" data-act="stg" data-id="${esc(o.id)}" data-sid="${r.st.id}"><span class="grow">${ic[r.state]} ${esc(r.st.n)}</span><span class="hint">${r.got?money(r.got):'—'} · ${Math.round(r.h.w*100)}%</span></div><details style="margin-top:4px"><summary class="hint" style="cursor:pointer">📋 раньше покупали ›</summary>${stageOld(r.st,o.id)}</details></div>`).join('')+`</div>`;
   return h;
 }
 
