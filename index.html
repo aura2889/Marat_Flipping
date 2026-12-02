@@ -180,7 +180,7 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 </div>
 <div id="app"></div>
 <nav id="nav"></nav>
-<script src="data.enc.js?v=53"></script>
+<script src="data.enc.js?v=54"></script>
 <script>
 (function(){
 'use strict';
@@ -416,15 +416,17 @@ function pnl(o,c){
    ${L('Маржа (чистая)',c.margin==null?'—':(c.margin>=0?'+':'−')+money(Math.abs(c.margin)),c.margin==null?'':c.margin>=0?'good':'bad',1)}
   </table>`;
 }
+function contractList(o){return o.contracts||(o.contract?[{n:'Бригада по договору',sum:o.contract,subs:['Ремонтная бригада','Под ключ'],col:'#8c6a1e'}]:[])}
+function contractPaid(o,k){return o.items.filter(i=>!i.x&&i.g==='Работы'&&k.subs.indexOf(i.s)>-1).reduce((s,i)=>s+i.a,0)}
 function contractBlock(o){
-  if(!o.contract)return '';
-  const paid=o.items.filter(i=>!i.x&&i.g==='Работы'&&(i.s==='Ремонтная бригада'||i.s==='Под ключ')).reduce((s,i)=>s+i.a,0),left=o.contract-paid;
-  return `<div style="margin:10px 0 2px;cursor:pointer" data-act="itemgo" data-id="${o.id}" data-g="Работы" data-s=""><div class="row"><span><i class="dot" style="background:#8c6a1e"></i><b>Бригада по договору</b></span><span class="num"><b>${money(paid)}</b> <span class="mut">из ${money(o.contract)}</span></span></div><div class="bar" style="margin-top:5px"><i style="width:${Math.min(100,paid/o.contract*100)}%;background:#8c6a1e"></i></div><div class="row" style="margin-top:6px"><span class="mut">${pct(paid,o.contract)} оплачено</span><span class="num ${left<0?'bad':''}"><b>${left<0?'сверх договора '+money(-left):'осталось '+money(left)}</b></span></div></div>`;
+  return contractList(o).map(k=>{
+    const paid=contractPaid(o,k),left=k.sum-paid;
+    return `<div style="margin:10px 0 2px;cursor:pointer" data-act="itemgo" data-id="${o.id}" data-g="Работы" data-s="${esc(k.subs[0])}"><div class="row"><span><i class="dot" style="background:${k.col}"></i><b>${esc(k.n)}</b></span><span class="num"><b>${money(paid)}</b> <span class="mut">из ${money(k.sum)}</span></span></div><div class="bar" style="margin-top:5px"><i style="width:${Math.min(100,paid/k.sum*100)}%;background:${k.col}"></i></div><div class="row" style="margin-top:6px"><span class="mut">${pct(paid,k.sum)} оплачено</span><span class="num ${left<0?'bad':''}"><b>${left<0?'сверх договора '+money(-left):'осталось '+money(left)}</b></span></div>${k.note?`<div class="hint" style="margin-top:4px">${esc(k.note)}</div>`:''}</div>`}).join('');
 }
 function objSum(o,c){
   let h=passport(o,c);
   if(c.partial&&o.status==='sold')h+=`<div class="note warn">Расходы на ремонт по этому объекту пока не привязаны — маржа ниже завышена (без ремонта).</div>`;
-  if(o.contract)h+=`<div class="card"><h3>Договор с бригадой</h3>${contractBlock(o)}</div>`;
+  if(contractList(o).length)h+=`<div class="card"><h3>Договоры с мастерами</h3>${contractBlock(o)}</div>`;
   h+=`<div class="card"><h3>Результат сделки</h3>${pnl(o,c)}
   <div class="grid2" style="margin-top:12px">
    <div class="tile" style="cursor:default"><div class="l">ROI</div><div class="v">${c.roi!=null?(c.roi*100).toFixed(1).replace('.',',')+'%':'—'}</div></div>
@@ -853,7 +855,7 @@ function render(keep){
   else if(S.tab==='ana')h=vAnalytics();
   else if(S.tab==='tax')h=vTax();
   else if(S.tab==='goal')h=vGoal();
-  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v53 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
+  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v54 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
   $('#app').innerHTML=h;
   $('#nav').innerHTML=TABS.map(t=>`<button class="${S.tab===t[0]||(S.tab==='newobj'&&t[0]==='objects')?'on':''}" data-act="tab" data-t="${t[0]}"><svg viewBox="0 0 24 24">${ICONS[t[2]]}</svg>${t[1]}</button>`).join('');
   window.scrollTo(0,keep?y:0);
@@ -970,10 +972,10 @@ function objReport(o,c){
     L.push('','*🔧 Куда ушёл ремонт*');
     Object.keys(c.byG).sort((a,b)=>c.byG[b]-c.byG[a]).slice(0,6).forEach(g=>L.push('• '+g+' — '+sm(c.byG[g])+' ('+pct(c.byG[g],c.total)+')'));
   }
-  if(o.contract){
-    const paid=o.items.filter(i=>!i.x&&i.g==='Работы'&&(i.s==='Ремонтная бригада'||i.s==='Под ключ')).reduce((a,i)=>a+i.a,0);
-    L.push('','*👷 Бригада по договору*','• Договор: '+sm(o.contract),'• Оплачено: '+sm(paid),B('Остаток',sm(o.contract-paid)));
-  }
+  contractList(o).forEach(k=>{
+    const paid=contractPaid(o,k);
+    L.push('','*👷 '+k.n+'*','• Договор: '+sm(k.sum),'• Оплачено: '+sm(paid),B('Остаток',sm(k.sum-paid)));
+  });
   if(sold&&c.sell!=null){
     L.push('','*📊 Результат*','• Продажа: *'+sm(c.sell)+'*'+(d.sellDate?' ('+fdate(d.sellDate)+')':''));
     if(c.margin!=null&&!c.partial){L.push('• Маржа: *'+(c.margin>=0?'+':'−')+sm(Math.abs(c.margin))+'*');if(c.roi!=null)L.push('• ROI: *'+(c.roi*100).toFixed(1).replace('.',',')+'%*');if(c.months)L.push('• Срок: '+c.months.toFixed(1).replace('.',',')+' мес.')}
