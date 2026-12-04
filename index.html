@@ -180,7 +180,7 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 </div>
 <div id="app"></div>
 <nav id="nav"></nav>
-<script src="data.enc.js?v=61"></script>
+<script src="data.enc.js?v=62"></script>
 <script>
 (function(){
 'use strict';
@@ -352,7 +352,7 @@ function vHome(){
      ${stageLine(o)}
      ${bud?`<div style="margin-top:10px"><div class="row hint"><span>Смета ${money(bud)}</span><span class="${c.total>bud?'bad':''}">${pct(c.total,bud)}</span></div><div class="bar" style="margin-top:5px"><i style="width:${Math.min(100,c.total/bud*100)}%;background:${c.total>bud?'var(--bad)':'var(--gold)'}"></i></div></div>`:''}
      ${contractBlock(o)}
-     ${c.total?`<div style="margin-top:8px">${bars(c.byG,c.total,k=>`data-act="itemgo" data-id="${o.id}" data-g="${esc(k)}" data-s=""`)}</div><div class="hint" style="margin-top:8px">Последние: ${last.slice(0,3).map(i=>esc(i.n)).join(' · ')}</div>`:''}</div>`;
+     ${c.total?`<div style="margin-top:8px">${bars(c.byG,c.total,k=>`data-act="itemgo" data-id="${o.id}" data-g="${esc(k)}" data-s=""`)}</div>`:''}</div>`;
   });
   h+=`<div class="h2">Все объекты</div><div class="card">${s.rows.map(r=>dealRow(r)).join('')}</div>`;
   const gm={};s.rows.forEach(r=>{for(const g in r.c.byG)gm[g]=(gm[g]||0)+r.c.byG[g]});
@@ -421,7 +421,7 @@ function contractPaid(o,k){return o.items.filter(i=>!i.x&&i.g==='Работы'&&
 function contractBlock(o){
   return contractList(o).map(k=>{
     const paid=contractPaid(o,k),left=k.sum-paid;
-    return `<div style="margin:10px 0 2px;cursor:pointer" data-act="itemgo" data-id="${o.id}" data-g="Работы" data-s="${esc(k.subs[0])}"><div class="row"><span><i class="dot" style="background:${k.col}"></i><b>${esc(k.n)}</b></span><span class="num"><b>${money(paid)}</b> <span class="mut">из ${money(k.sum)}</span></span></div><div class="bar" style="margin-top:5px"><i style="width:${Math.min(100,paid/k.sum*100)}%;background:${k.col}"></i></div><div class="row" style="margin-top:6px"><span class="mut">${pct(paid,k.sum)} оплачено</span><span class="num ${left<0?'bad':''}"><b>${left<0?'сверх договора '+money(-left):'осталось '+money(left)}</b></span></div>${k.note?`<div class="hint" style="margin-top:4px">${esc(k.note)}</div>`:''}</div>`}).join('');
+    return `<div style="margin:10px 0 2px;cursor:pointer" data-act="itemgo" data-id="${o.id}" data-g="Работы" data-s="${esc(k.subs[0])}"><div class="row"><span><i class="dot" style="background:${k.col}"></i><b>${esc(k.n)}</b></span><span class="num"><b>${money(paid)}</b> <span class="mut">из ${money(k.sum)}</span></span></div><div class="bar" style="margin-top:5px"><i style="width:${Math.min(100,paid/k.sum*100)}%;background:${k.col}"></i></div><div class="row" style="margin-top:6px"><span class="mut">${pct(paid,k.sum)} оплачено</span><span class="num ${left<0?'bad':''}"><b>${left<0?'сверх договора '+money(-left):'осталось '+money(left)}</b></span></div></div>`}).join('');
 }
 function objSum(o,c){
   let h=passport(o,c);
@@ -451,7 +451,9 @@ function objItems(o,c){
   {const att={};items.forEach(i=>{if(i.at){(att[i.at]=att[i.at]||[]).push(i);attS[i.at]=(attS[i.at]||0)+i.a}});
    const ord=[];items.forEach(i=>{if(i.at&&items.some(p=>p.n===i.at&&!p.at))return;ord.push(i);if(!i.at)(att[i.n]||[]).forEach(z=>ord.push(z))});items=ord}
   const sum=items.reduce((s,i)=>s+i.a,0),shown=items.slice(0,S.olim);
-  let h=`<details class="card" style="border-top:1px solid var(--line)"><summary class="gold" style="padding:0"><b>+ Добавить расход</b></summary>${addForm(o)}</details>
+  const ck=S.os&&g==='Работы'?contractList(o).find(k=>k.calc&&k.subs.indexOf(S.os)>-1):null;
+  const calcCard=ck?(()=>{const paid=contractPaid(o,ck),left=ck.sum-paid;return `<div class="card"><h3>Расчёт: ${esc(ck.n)}</h3>${ck.calc.map(r=>`<div class="row" style="padding:5px 0;border-bottom:1px solid var(--line)"><span>${esc(r[0])}</span><b class="num">${money(r[1])}</b></div>`).join('')}<div class="row" style="padding:7px 0"><b>Итого по договору</b><b class="num">${money(ck.sum)}</b></div><div class="row"><span class="mut">Оплачено</span><span class="num">${money(paid)}</span></div><div class="row"><span class="mut">Осталось</span><b class="num">${money(left)}</b></div>${ck.calcNote?`<div class="hint" style="margin-top:8px">${esc(ck.calcNote)}</div>`:''}</div>`})():'';
+  let h=calcCard+`<details class="card" style="border-top:1px solid var(--line)"><summary class="gold" style="padding:0"><b>+ Добавить расход</b></summary>${addForm(o)}</details>
   <input id="oq" placeholder="Поиск по расходам объекта" value="${esc(S.oq)}" style="margin-bottom:10px">
   <div class="tabs"><button class="tab ${!g?'on':''}" data-act="of" data-g="">Все</button>${GROUPS.filter(x=>c.byG[x]).map(x=>`<button class="tab ${g===x?'on':''}" data-act="of" data-g="${x}">${x}</button>`).join('')}</div>
   ${S.os?`<div style="margin-bottom:8px"><button class="tab on" data-act="clros">${esc(S.os)} ✕</button></div>`:''}<div class="row hint" style="margin-bottom:6px"><span>${items.length} поз.</span><span class="num">итого ${money(sum)}</span></div><div class="card">`;
@@ -855,7 +857,7 @@ function render(keep){
   else if(S.tab==='ana')h=vAnalytics();
   else if(S.tab==='tax')h=vTax();
   else if(S.tab==='goal')h=vGoal();
-  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v61 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
+  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v62 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
   $('#app').innerHTML=h;
   $('#nav').innerHTML=TABS.map(t=>`<button class="${S.tab===t[0]||(S.tab==='newobj'&&t[0]==='objects')?'on':''}" data-act="tab" data-t="${t[0]}"><svg viewBox="0 0 24 24">${ICONS[t[2]]}</svg>${t[1]}</button>`).join('');
   window.scrollTo(0,keep?y:0);
