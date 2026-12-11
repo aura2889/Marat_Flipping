@@ -83,7 +83,7 @@ h1,h2,h3{margin:0;font-weight:700}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(250,246,236,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;min-width:0;background:none;border:0;padding:9px 2px 8px;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;cursor:pointer}
 nav button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:400px){nav button{font-size:9.5px;letter-spacing:-.2px}nav button svg{width:21px;height:21px}}
+@media(max-width:480px){nav button{font-size:8.6px;letter-spacing:-.3px;padding:9px 0 8px}nav button svg{width:20px;height:20px}}
 nav button.on{color:var(--em)}
 nav button.on svg{stroke:var(--em);filter:drop-shadow(0 2px 4px rgba(15,74,55,.25))}
 .tabs{display:flex;gap:7px;overflow-x:auto;margin:0 -16px 13px;padding:2px 16px 4px;scrollbar-width:none}
@@ -181,7 +181,7 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 </div>
 <div id="app"></div>
 <nav id="nav"></nav>
-<script src="data.enc.js?v=90"></script>
+<script src="data.enc.js?v=92"></script>
 <script>
 (function(){
 'use strict';
@@ -851,8 +851,100 @@ function vGoal(){
 }
 
 /* ---------- render ---------- */
-const ICONS={goal:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',tax:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',objects:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4"/>',exp:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',mat:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',ana:'<path d="M3 17l5-5 4 4 8-9"/><path d="M15 7h5v5"/>'};
-const TABS=[['home','Обзор','home'],['objects','Объекты','objects'],['exp','Расходы','exp'],['tax','Налоги','tax'],['mat','Материалы','mat'],['ana','Анализ','ana'],['goal','Цель','goal']];
+const ICONS={calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0"/>',goal:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',tax:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',objects:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4"/>',exp:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',mat:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',ana:'<path d="M3 17l5-5 4 4 8-9"/><path d="M15 7h5v5"/>'};
+/* ===== Расчёты по ремонту ===== */
+const PLAN={g:[[211, 545], [379, 552], [385, 552], [276, 551], [287, 551], [297, 551], [356, 551], [154, 560], [473, 560], [215, 568], [489, 635], [505, 638], [437, 650], [658, 713], [629, 743], [108, 758], [257, 770], [269, 770], [243, 775], [214, 783], [118, 789], [450, 796], [575, 1028], [473, 1077], [226, 1094], [467, 1250], [289, 1268]],d:[[542, 544], [89, 567], [621, 723], [193, 755], [394, 1051]],s:[[417, 670, 4], [493, 685, 4], [427, 812, 5], [536, 974, 2], [445, 1098, 3]],b:[[527, 548], [175, 735], [474, 744], [606, 884], [410, 1036], [259, 1050], [311, 1257], [491, 1250]],p:[[621,1023]]};
+const ELEC=[
+ ['r1','Розетка Aurum 1-местная с заземлением',27,25,593],['r2','Розетка Aurum 2-местная с заземлением',5,6,1187],
+ ['v1','Выключатель Aurum 1-клавишный',0,1,514],['v2','Выключатель Aurum 2-клавишный',6,7,633],['v3','Выключатель Aurum 3-клавишный',3,1,870],
+ ['f1','Рамка Aurum 1-местная со стеклом (СТ)',14,16,949],['f2','Рамка Aurum 2-местная со стеклом (СТ)',4,3,1741],['f3','Рамка Aurum 3-местная со стеклом (СТ)',2,2,2769],
+ ['p1','Рамка Aurum 1-местная простая (Пп, без стекла)',10,11,340]];
+const CROOMS=[['Помещение 1',3,5.3],['Помещение 2',1.7,5.67],['Зал (парящий)',5.44,3.1],['Помещение 4',1.13,3.41],['Помещение 5',1.09,2.78],['Помещение 6',2.86,4.33],['Помещение 7',1.1,1.05]];
+function calcDef(){return{sec:'',ev:'k',adj:{},
+ ceil:{rooms:CROOMS.map(r=>({n:r[0],l:r[1],w:r[2],fl:/парящ/.test(r[0])})),bath:4.3,rUse:1500,rFl:5000,trk:8,rTrk:5000,spots:39,rSp:2500,ins:20000,disc:95},
+ tile:{res:10,rows:[{n:'Ванная — стены',a:25.2,b:1,k:1,o:0,t:'120x60'},{n:'Ванная — пол',a:3.85,b:1,k:1,o:0,t:'45x45'}]},
+ wall:{h:2.7,rw:1.06,rl:10.05,rep:0,use:[1,1,1,0,0,1,0],op:[0,0,0,0,0,0,0]},
+ plin:{len:2.5,res:5,doors:[1,1,1,1,1,1,1],use:[1,1,1,0,0,1,0],door:0.9,corn:0}}}
+function cs(){if(!LS.calc)LS.calc=calcDef();const d=calcDef(),c=LS.calc;for(const k in d)if(c[k]===undefined)c[k]=d[k];return c}
+const f2=(n,d=2)=>(Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toString().replace('.',',');
+const nm=v=>{const x=parseFloat(String(v).replace(',','.'));return isNaN(x)?0:x};
+function cpBtn(t){return `<button class="cpi" type="button" style="font-size:13px;opacity:1;color:var(--em);border:1px solid var(--line);border-radius:10px;padding:7px 12px;margin:0;background:#fff" data-cpt="${esc(t)}">⧉ Копировать</button>`}
+const CSEC=[['elec','⚡','Розетки и выключатели','2-комн.: с кладовкой и без, схема'],['ceil','⬜','Натяжной потолок','площадь, парящий, трек, споты'],['tile','🟫','Кафель','пол и стены, штуки и м²'],['wall','🖼','Обои','рулоны на комнаты'],['plin','▭','Плинтус','штуки по периметру']];
+function planSvg(){
+ const R=(x0,y0,x1,y1,l,lx,ly)=>`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="#fffdf6" stroke="#6b5a3a" stroke-width="3"/><text x="${lx}" y="${ly}" font-size="17" fill="#a89a78" text-anchor="middle">${l}</text>`;
+ let s=`<svg viewBox="30 505 650 850" style="width:100%;height:auto;display:block;background:#f6f0e0;border-radius:12px">`;
+ s+=R(45,545,445,760,'4 · 19,0 м²',245,665)+R(465,545,640,655,'5 · 4,8 м²',552,600)+R(460,665,665,1050,'1 · 16,7 м²',560,800)+R(60,765,470,1065,'3 · зал 27,4 м²',200,915)+R(165,1070,585,1335,'2 · 18,9 м²',375,1205);
+ s+=`<rect x="565" y="920" width="97" height="128" fill="#7d55b0" fill-opacity=".10" stroke="#7d55b0" stroke-width="3" stroke-dasharray="7 5"/><text x="613" y="1040" font-size="13" fill="#7d55b0" text-anchor="middle">кладовка</text>`;
+ s+=`<path d="M578 690V662H648" fill="none" stroke="#7d55b0" stroke-width="3" stroke-dasharray="7 5"/>`;
+ PLAN.g.forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#2f9e5e" stroke="#fff" stroke-width="2"/>`);
+ PLAN.d.forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#2f9e5e" stroke="#0f4a37" stroke-width="3"/><text x="${p[0]}" y="${p[1]+4}" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">2</text>`);
+ PLAN.s.forEach(p=>s+=`<rect x="${p[0]-14}" y="${p[1]-14}" width="28" height="28" rx="7" fill="#d4701a" stroke="#fff" stroke-width="2"/><text x="${p[0]}" y="${p[1]+6}" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">${p[2]}</text>`);
+ PLAN.b.forEach(p=>s+=`<text x="${p[0]}" y="${p[1]+6}" font-size="22" fill="#d9a21b" text-anchor="middle" font-weight="800">б</text>`);
+ PLAN.p.forEach(p=>s+=`<text x="${p[0]}" y="${p[1]+6}" font-size="20" fill="#2f6fb0" text-anchor="middle" font-weight="800">П</text>`);
+ return s+'</svg>'}
+function vCalc(){
+ const c=cs();let h='';
+ if(!c.sec){
+  h=`<div class="top"><div><div class="brand">Расчёты</div><div class="sub">Типовые наборы и калькуляторы · копируются в WhatsApp</div></div></div>`+CSEC.map(x=>`<div class="card" data-act="csec" data-s="${x[0]}" style="cursor:pointer;display:flex;gap:14px;align-items:center"><div style="font-size:28px">${x[1]}</div><div style="flex:1"><div style="font-weight:700">${x[2]}</div><div class="hint">${x[3]}</div></div><div style="color:var(--mut)">›</div></div>`).join('');
+  return h}
+ const s=CSEC.find(x=>x[0]===c.sec);
+ h=`<div class="top"><div><div class="brand" style="font-size:22px">${s[1]} ${s[2]}</div></div><button class="tab" data-act="cback">‹ Все расчёты</button></div><div id="calcin">${calcIn(c)}</div><div id="calcout">${calcOut(c)}</div>`;
+ return h}
+function numIn(path,v,w){return `<input data-ci="${path}" inputmode="decimal" value="${String(v).replace('.',',')}" ${w?`style="width:${w}"`:''}>`}
+function calcIn(c){
+ if(c.sec==='ceil'){const k=c.ceil;
+  return `<div class="card"><h3>Помещения (длина × ширина, м)</h3>${k.rooms.map((r,i)=>`<div style="display:grid;grid-template-columns:1.4fr .8fr .8fr auto;gap:6px;align-items:center;margin-bottom:6px"><input data-cs="ceil.rooms.${i}.n" value="${esc(r.n)}"><input data-ci="ceil.rooms.${i}.l" inputmode="decimal" value="${String(r.l).replace('.',',')}"><input data-ci="ceil.rooms.${i}.w" inputmode="decimal" value="${String(r.w).replace('.',',')}"><label style="margin:0;font-size:11px;white-space:nowrap"><input type="checkbox" data-ck="ceil.rooms.${i}.fl" ${r.fl?'checked':''} style="width:auto"> парящий</label></div>`).join('')}
+  <div class="grid2"><div><label>Ванная, м² (только площадь)</label>${numIn('ceil.bath',k.bath)}</div><div><label>Скидка, ₸</label>${numIn('ceil.disc',k.disc)}</div></div></div>
+  <div class="card"><h3>Расценки</h3><div class="grid2"><div><label>Обычный, ₸/м²</label>${numIn('ceil.rUse',k.rUse)}</div><div><label>Парящий, ₸/м (периметр)</label>${numIn('ceil.rFl',k.rFl)}</div><div><label>Трек, м</label>${numIn('ceil.trk',k.trk)}</div><div><label>Трек, ₸/м</label>${numIn('ceil.rTrk',k.rTrk)}</div><div><label>Споты, шт</label>${numIn('ceil.spots',k.spots)}</div><div><label>Споты, ₸/шт</label>${numIn('ceil.rSp',k.rSp)}</div><div><label>Вставка, ₸</label>${numIn('ceil.ins',k.ins)}</div></div></div>`}
+ if(c.sec==='tile'){const k=c.tile;return `<div class="card"><h3>Зоны</h3><div class="hint" style="margin-bottom:6px">Площадь = А × Б × кол-во − проёмы. Для стен: А — периметр, Б — высота.</div>${k.rows.map((r,i)=>`<div style="border-top:1px solid var(--line);padding:8px 0"><input data-cs="tile.rows.${i}.n" value="${esc(r.n)}" style="margin-bottom:6px"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"><div><label>А, м</label>${numIn('tile.rows.'+i+'.a',r.a)}</div><div><label>Б, м</label>${numIn('tile.rows.'+i+'.b',r.b)}</div><div><label>Кол-во</label>${numIn('tile.rows.'+i+'.k',r.k)}</div><div><label>Проёмы м²</label>${numIn('tile.rows.'+i+'.o',r.o)}</div></div><label>Размер плитки, см</label><select data-cs="tile.rows.${i}.t">${['120x60','60x60','60x30','45x45','30x30','30x60','Другой'].map(t=>`<option ${r.t===t?'selected':''}>${t}</option>`).join('')}</select></div>`).join('')}
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="tab" data-act="tadd">+ зона</button><button class="tab" data-act="tdel">− последняя</button></div><label>Запас, %</label>${numIn('tile.res',k.res)}</div>`}
+ if(c.sec==='wall'){const k=c.wall;return `<div class="card"><h3>Комнаты</h3>${c.ceil.rooms.map((r,i)=>`<div style="display:grid;grid-template-columns:1.5fr 1fr auto;gap:6px;align-items:center;margin-bottom:6px"><div>${esc(r.n)} <span class="hint">· периметр ${f2((r.l+r.w)*2)} м</span></div>${numIn('wall.op.'+i,k.op[i])}<label style="margin:0;white-space:nowrap"><input type="checkbox" data-ck="wall.use.${i}" ${k.use[i]?'checked':''} style="width:auto"> клеим</label></div>`).join('')}<div class="hint">Второе поле — проёмы (окна, двери), м².</div></div>
+  <div class="card"><h3>Рулон</h3><div class="grid2"><div><label>Высота стен, м</label>${numIn('wall.h',k.h)}</div><div><label>Раппорт, см</label>${numIn('wall.rep',k.rep)}</div><div><label>Ширина рулона, м</label>${numIn('wall.rw',k.rw)}</div><div><label>Длина рулона, м</label>${numIn('wall.rl',k.rl)}</div></div></div>`}
+ if(c.sec==='plin'){const k=c.plin;return `<div class="card"><h3>Комнаты</h3>${c.ceil.rooms.map((r,i)=>`<div style="display:grid;grid-template-columns:1.5fr 1fr auto;gap:6px;align-items:center;margin-bottom:6px"><div>${esc(r.n)} <span class="hint">· периметр ${f2((r.l+r.w)*2)} м</span></div>${numIn('plin.doors.'+i,k.doors[i])}<label style="margin:0;white-space:nowrap"><input type="checkbox" data-ck="plin.use.${i}" ${k.use[i]?'checked':''} style="width:auto"> плинтус</label></div>`).join('')}<div class="hint">Второе поле — число дверных проёмов.</div></div>
+  <div class="card"><div class="grid2"><div><label>Длина штуки, м</label>${numIn('plin.len',k.len)}</div><div><label>Ширина проёма, м</label>${numIn('plin.door',k.door)}</div><div><label>Запас, %</label>${numIn('plin.res',k.res)}</div><div><label>Углов/заглушек, шт</label>${numIn('plin.corn',k.corn)}</div></div></div>`}
+ return ''}
+function tileSz(t){const m=/(\d+)x(\d+)/.exec(t);return m?[+m[1]/100,+m[2]/100]:[.6,.6]}
+function calcOut(c){
+ if(c.sec==='elec'){
+  const ix=c.ev==='k'?2:3,jx=c.ev==='k'?3:2,nmv=c.ev==='k'?'С кладовкой (87 м², как Централ)':'Без кладовки (77 м², как Самал)';
+  let tot=0,lines=[];
+  const rows=ELEC.map(e=>{const q=Math.max(0,e[ix]+(c.adj[e[0]]||0)),d=q-e[jx];tot+=q*e[4];if(q)lines.push('• '+e[1]+' — '+q+' шт');return `<tr><td style="padding:6px 0">${esc(e[1])}</td><td style="text-align:center;white-space:nowrap"><button class="tab" data-act="cadj" data-k="${e[0]}" data-d="-1" style="padding:2px 9px">−</button> <b class="num" style="display:inline-block;min-width:22px;text-align:center">${q}</b> <button class="tab" data-act="cadj" data-k="${e[0]}" data-d="1" style="padding:2px 9px">+</button></td><td class="hint" style="text-align:right;white-space:nowrap">${d>0?'+'+d:d<0?d:'='} к «${c.ev==='k'?'без':'с кладовкой'}»</td></tr>`}).join('');
+  const txt='*Розетки и выключатели — 2-комнатная, '+nmv+'*\n'+lines.join('\n')+'\n\n_Ориентир по цене: '+money(tot)+'_';
+  return `<div class="tabs" style="margin-top:4px"><button class="tab ${c.ev==='k'?'on':''}" data-act="cev" data-v="k">С кладовкой</button><button class="tab ${c.ev==='n'?'on':''}" data-act="cev" data-v="n">Без кладовки</button></div>
+  <div class="card"><h3>${nmv}</h3><table style="width:100%;border-collapse:collapse">${rows}</table><div class="row" style="margin-top:10px"><b>Ориентир по цене</b><b class="num">${money(tot)}</b></div><div class="hint">Цены — по накладной со скидкой (115 000 ₸ вместо 145 350 ₸)</div><div style="display:flex;gap:8px;margin-top:10px">${cpBtn(txt)}<button class="tab" data-act="creset">сбросить правки</button></div></div>
+  <div class="card"><h3>Схема · 87 м², с кладовкой</h3>${planSvg()}<div class="hint" style="margin-top:8px">● одинарные розетки (27) · ◉ двойные (5) · ▢ цифра — клавиш в посту выключателей · б — бра · П — подсветка · пунктир — кладовка и переделка стены. Схема нарисована по твоему плану, если что-то не на месте, скажи.</div></div>`}
+ if(c.sec==='ceil'){const k=c.ceil,nn=k.rooms.map(r=>({...r,a:nm(r.l)*nm(r.w)}));
+  const area=Math.round((nn.reduce((s,r)=>s+r.a,0)+nm(k.bath))*100)/100,per=nn.filter(r=>r.fl).reduce((s,r)=>s+(nm(r.l)+nm(r.w))*2,0);
+  const L=[['Обычный натяжной',f2(area)+' м² × '+money(nm(k.rUse)).replace(' ₸',''),area*nm(k.rUse)],['Парящий (периметр '+f2(per)+' м)',f2(per)+' м × '+money(nm(k.rFl)).replace(' ₸',''),per*nm(k.rFl)],['Трек',nm(k.trk)+' м × '+money(nm(k.rTrk)).replace(' ₸',''),nm(k.trk)*nm(k.rTrk)],['Споты',nm(k.spots)+' шт × '+money(nm(k.rSp)).replace(' ₸',''),nm(k.spots)*nm(k.rSp)],['Вставка','',nm(k.ins)]];
+  if(nm(k.disc))L.push(['Скидка','',-nm(k.disc)]);
+  const tot=L.reduce((s,x)=>s+x[2],0);
+  const txt='*Расчёт натяжного потолка*\nПлощадь: '+f2(area)+' м² ('+f2(area-nm(k.bath))+' + ванная '+f2(nm(k.bath))+')\n'+L.map(x=>'▫️ '+x[0]+(x[1]?': '+x[1]:'')+' = *'+money(x[2])+'*').join('\n')+'\n\n*Итого: '+money(tot)+'*';
+  return `<div class="card"><h3>Результат</h3><div class="row"><span class="mut">Общая площадь</span><b class="num">${f2(area)} м²</b></div><div class="row"><span class="mut">Периметр парящего</span><b class="num">${f2(per)} м</b></div>${L.map(x=>`<div class="row" style="padding:5px 0;border-top:1px solid var(--line)"><span>${esc(x[0])}${x[1]?`<div class="hint">${esc(x[1])}</div>`:''}</span><b class="num">${money(x[2])}</b></div>`).join('')}<div class="row" style="padding:8px 0;border-top:2px solid var(--line)"><b>Итого</b><b class="num">${money(tot)}</b></div><div style="margin-top:6px">${cpBtn(txt)}</div></div>
+  <div class="card"><h3>Материалы исполнителя</h3><div class="hint">Закупил Туржан сам: трек 8 м × 3 800, блок питания 2 × 4 500, лампа 60 см 8 × 1 700, соединитель 2 × 1 000, заглушка 4 × 250 — итого 56 000 ₸.</div></div>`}
+ if(c.sec==='tile'){const k=c.tile,res=nm(k.res)/100;let tm=0,tp=0;
+  const rows=k.rows.map(r=>{const [a,b]=tileSz(r.t),area=Math.max(0,nm(r.a)*nm(r.b)*nm(r.k)-nm(r.o)),pcs=Math.ceil(area*(1+res)/(a*b));tm+=area*(1+res);tp+=pcs;return {n:r.n,area,need:area*(1+res),pcs,t:r.t}});
+  const txt='*Расчёт кафеля* (запас '+f2(res*100,0)+'%)\n'+rows.map(r=>'• '+r.n+': '+f2(r.area)+' м² → с запасом '+f2(r.need)+' м², плитка '+r.t+' = *'+r.pcs+' шт*').join('\n')+'\n\n*Всего: '+f2(tm)+' м², '+tp+' шт*';
+  return `<div class="card"><h3>Результат</h3>${rows.map(r=>`<div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span>${esc(r.n)}<div class="hint">${f2(r.area)} м² + запас = ${f2(r.need)} м² · ${r.t}</div></span><b class="num">${r.pcs} шт</b></div>`).join('')}<div class="row" style="padding:8px 0;border-top:2px solid var(--line)"><b>Всего</b><b class="num">${f2(tm)} м² · ${tp} шт</b></div><div style="margin-top:6px">${cpBtn(txt)}</div></div>
+  <div class="card"><h3>Для справки: Самал 18-30</h3><div class="hint">Стены ванной 25,2 м² (35 шт 120×60), пол ванной 3,85 м² (19 шт 45×45), пол прихожей 1,82 м² (9 шт 45×45).</div></div>`}
+ if(c.sec==='wall'){const k=c.wall,h=nm(k.h),sl=h+0.1+nm(k.rep)/100,per=Math.max(1,Math.floor(nm(k.rl)/sl));let tr=0,ta=0;
+  const rows=c.ceil.rooms.map((r,i)=>{if(!k.use[i])return null;const p=(nm(r.l)+nm(r.w))*2,strips=Math.ceil(p/nm(k.rw)),rolls=Math.ceil(strips/per),area=p*h-nm(k.op[i]);tr+=rolls;ta+=area;return {n:r.n,p,strips,rolls,area}}).filter(Boolean);
+  const txt='*Расчёт обоев* (рулон '+f2(nm(k.rw))+'×'+f2(nm(k.rl))+' м, высота '+f2(h)+' м)\n'+rows.map(r=>'• '+r.n+': периметр '+f2(r.p)+' м, '+r.strips+' полос = *'+r.rolls+' рул.*').join('\n')+'\n\n*Всего: '+tr+' рулонов*';
+  return `<div class="card"><h3>Результат</h3><div class="hint">Полос из рулона: ${per} (длина полосы ${f2(sl)} м)</div>${rows.map(r=>`<div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span>${esc(r.n)}<div class="hint">периметр ${f2(r.p)} м · ${r.strips} полос · ${f2(r.area)} м²</div></span><b class="num">${r.rolls} рул.</b></div>`).join('')}<div class="row" style="padding:8px 0;border-top:2px solid var(--line)"><b>Всего</b><b class="num">${tr} рулонов</b></div><div style="margin-top:6px">${cpBtn(txt)}</div></div><div class="card"><h3>Для справки: Самал 18-30</h3><div class="hint">Куплено 19 рулонов: зал 6 (60944-02), прихожая 4 (7064-11), спальня и кухня 9 (9294-17).</div></div>`}
+ if(c.sec==='plin'){const k=c.plin,len=nm(k.len),res=nm(k.res)/100;let tl=0;
+  const rows=c.ceil.rooms.map((r,i)=>{if(!k.use[i])return null;const p=(nm(r.l)+nm(r.w))*2-nm(k.doors[i])*nm(k.door);tl+=p;return {n:r.n,p}}).filter(Boolean);
+  const pcs=Math.ceil(tl*(1+res)/len);
+  const txt='*Расчёт плинтуса* (штука '+f2(len)+' м, запас '+f2(res*100,0)+'%)\n'+rows.map(r=>'• '+r.n+': '+f2(r.p)+' м').join('\n')+'\n\n*Всего: '+f2(tl)+' м → '+pcs+' шт*'+(nm(k.corn)?'\nУглов/заглушек: '+nm(k.corn)+' шт':'');
+  return `<div class="card"><h3>Результат</h3>${rows.map(r=>`<div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span>${esc(r.n)}</span><b class="num">${f2(r.p)} м</b></div>`).join('')}<div class="row" style="padding:8px 0;border-top:2px solid var(--line)"><b>Всего</b><b class="num">${f2(tl)} м → ${pcs} шт</b></div><div style="margin-top:6px">${cpBtn(txt)}</div></div><div class="card"><h3>Для справки: Самал 18-30</h3><div class="hint">Куплено 31 шт плинтуса А701 белый.</div></div>`}
+ return ''}
+function cset(path,v,isNum){const c=cs(),p=path.split('.');let o=c;for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p[p.length-1]]=isNum?nm(v):v;save()}
+document.addEventListener('input',e=>{const t=e.target;if(S.tab!=='calc')return;
+ if(t.dataset.ci){cset(t.dataset.ci,t.value,true);$('#calcout').innerHTML=calcOut(cs())}
+ else if(t.dataset.cs){cset(t.dataset.cs,t.value,false);$('#calcout').innerHTML=calcOut(cs())}
+ else if(t.dataset.ck){cset(t.dataset.ck,t.checked?1:0,false);$('#calcout').innerHTML=calcOut(cs())}});
+document.addEventListener('change',e=>{const t=e.target;if(S.tab==='calc'&&t.dataset.cs){cset(t.dataset.cs,t.value,false);$('#calcout').innerHTML=calcOut(cs())}});
+/* ===== /Расчёты ===== */
+
+const TABS=[['home','Обзор','home'],['objects','Объекты','objects'],['exp','Расходы','exp'],['tax','Налоги','tax'],['mat','Материалы','mat'],['ana','Анализ','ana'],['goal','Цель','goal'],['calc','Расчёты','calc']];
 function render(keep){
   const y=window.scrollY;let h;
   if(S.tab==='newobj')h=vNewObj();
@@ -862,7 +954,8 @@ function render(keep){
   else if(S.tab==='ana')h=vAnalytics();
   else if(S.tab==='tax')h=vTax();
   else if(S.tab==='goal')h=vGoal();
-  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v90 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
+  else if(S.tab==='calc')h=vCalc();
+  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v92 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
   $('#app').innerHTML=h;
   $('#nav').innerHTML=TABS.map(t=>`<button class="${S.tab===t[0]||(S.tab==='newobj'&&t[0]==='objects')?'on':''}" data-act="tab" data-t="${t[0]}"><svg viewBox="0 0 24 24">${ICONS[t[2]]}</svg>${t[1]}</button>`).join('');
   window.scrollTo(0,keep?y:0);
@@ -1073,7 +1166,14 @@ document.addEventListener('click',e=>{
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');if(!el)return;
   const a=el.dataset.act;
-  if(a==='tab'){S.tab=el.dataset.t;if(S.tab==='objects')S.obj=null;if(S.tab==='ana')S.ana.year=null;render()}
+  if(a==='csec'){cs().sec=el.dataset.s;save();render();window.scrollTo(0,0)}
+  else if(a==='cback'){cs().sec='';save();render();window.scrollTo(0,0)}
+  else if(a==='cev'){cs().ev=el.dataset.v;save();render(true)}
+  else if(a==='cadj'){const c=cs(),k=el.dataset.k;c.adj[k]=(c.adj[k]||0)+(+el.dataset.d);save();$('#calcout').innerHTML=calcOut(c)}
+  else if(a==='creset'){cs().adj={};save();$('#calcout').innerHTML=calcOut(cs())}
+  else if(a==='tadd'){cs().tile.rows.push({n:'Новая зона',a:1,b:1,k:1,o:0,t:'60x60'});save();render(true)}
+  else if(a==='tdel'){cs().tile.rows.pop();save();render(true)}
+  else if(a==='tab'){S.tab=el.dataset.t;if(S.tab==='objects')S.obj=null;if(S.tab==='ana')S.ana.year=null;render()}
   else if(a==='go'){S.tab=el.dataset.t;S.obj=null;if(el.dataset.sub){S.ana.sub=el.dataset.sub;S.ana.year=null}render()}
   else if(a==='itemgo'){S.tab='objects';S.obj=el.dataset.id;S.otab='items';S.of=el.dataset.g||'';S.os=el.dataset.s||'';S.oq='';S.olim=60;render()}
   else if(a==='clros'){S.os='';render(true)}
