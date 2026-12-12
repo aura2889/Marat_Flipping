@@ -181,7 +181,7 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 </div>
 <div id="app"></div>
 <nav id="nav"></nav>
-<script src="data.enc.js?v=92"></script>
+<script src="data.enc.js?v=93"></script>
 <script>
 (function(){
 'use strict';
@@ -888,7 +888,7 @@ function vCalc(){
   h=`<div class="top"><div><div class="brand">Расчёты</div><div class="sub">Типовые наборы и калькуляторы · копируются в WhatsApp</div></div></div>`+CSEC.map(x=>`<div class="card" data-act="csec" data-s="${x[0]}" style="cursor:pointer;display:flex;gap:14px;align-items:center"><div style="font-size:28px">${x[1]}</div><div style="flex:1"><div style="font-weight:700">${x[2]}</div><div class="hint">${x[3]}</div></div><div style="color:var(--mut)">›</div></div>`).join('');
   return h}
  const s=CSEC.find(x=>x[0]===c.sec);
- h=`<div class="top"><div><div class="brand" style="font-size:22px">${s[1]} ${s[2]}</div></div><button class="tab" data-act="cback">‹ Все расчёты</button></div><div id="calcin">${calcIn(c)}</div><div id="calcout">${calcOut(c)}</div>`;
+ h=`<div class="top"><div><div class="brand" style="font-size:22px">${s[1]} ${s[2]}</div></div></div><div id="calcin">${calcIn(c)}</div><div id="calcout">${calcOut(c)}</div><button class="tab" data-act="cback" style="margin:4px 0 24px">‹ Все расчёты</button>`;
  return h}
 function numIn(path,v,w){return `<input data-ci="${path}" inputmode="decimal" value="${String(v).replace('.',',')}" ${w?`style="width:${w}"`:''}>`}
 function calcIn(c){
@@ -955,7 +955,7 @@ function render(keep){
   else if(S.tab==='tax')h=vTax();
   else if(S.tab==='goal')h=vGoal();
   else if(S.tab==='calc')h=vCalc();
-  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v92 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
+  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v93 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
   $('#app').innerHTML=h;
   $('#nav').innerHTML=TABS.map(t=>`<button class="${S.tab===t[0]||(S.tab==='newobj'&&t[0]==='objects')?'on':''}" data-act="tab" data-t="${t[0]}"><svg viewBox="0 0 24 24">${ICONS[t[2]]}</svg>${t[1]}</button>`).join('');
   window.scrollTo(0,keep?y:0);
@@ -1140,6 +1140,7 @@ function cpCopy(txt,b,mark){
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fb);else fb();
 }
 function addCopy(){
+  if(S.tab==='calc')return;
   document.querySelectorAll('#app .card,#app .hero,#app .goalhero').forEach(c=>{
     if(c.dataset.cp||c.querySelector('.cp')||c.querySelector('input,select,textarea'))return;
     c.dataset.cp='1';
