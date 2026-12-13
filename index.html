@@ -181,7 +181,7 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 </div>
 <div id="app"></div>
 <nav id="nav"></nav>
-<script src="data.enc.js?v=94"></script>
+<script src="data.enc.js?v=95"></script>
 <script>
 (function(){
 'use strict';
@@ -854,6 +854,7 @@ function vGoal(){
 const ICONS={calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0"/>',goal:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',tax:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',objects:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4"/>',exp:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',mat:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',ana:'<path d="M3 17l5-5 4 4 8-9"/><path d="M15 7h5v5"/>'};
 /* ===== Расчёты по ремонту ===== */
 const PLAN={g:[[211, 545], [379, 552], [385, 552], [276, 551], [287, 551], [297, 551], [356, 551], [154, 560], [473, 560], [215, 568], [489, 635], [505, 638], [437, 650], [658, 713], [629, 743], [108, 758], [257, 770], [269, 770], [243, 775], [214, 783], [118, 789], [450, 796], [575, 1028], [473, 1077], [226, 1094], [467, 1250], [289, 1268]],d:[[542, 544], [89, 567], [621, 723], [193, 755], [394, 1051]],s:[[417, 670, 4], [493, 685, 4], [427, 812, 5], [536, 974, 2], [445, 1098, 3]],b:[[527, 548], [175, 735], [474, 744], [606, 884], [410, 1036], [259, 1050], [311, 1257], [491, 1250]],p:[[621,1023]]};
+const ESH={r1:'Розетка одинарная',r2:'Розетка двойная',v1:'Выключатель одинарный',v2:'Выключатель двойной',v3:'Выключатель тройной',f1:'Рамка одинарная СТ',f2:'Рамка двойная СТ',f3:'Рамка тройная СТ',p1:'Рамка одинарная Пп'};
 const ELEC=[
  ['r1','Розетка Aurum 1-местная с заземлением',27,25,593],['r2','Розетка Aurum 2-местная с заземлением',5,6,1187],
  ['v1','Выключатель Aurum 1-клавишный',0,1,514],['v2','Выключатель Aurum 2-клавишный',6,7,633],['v3','Выключатель Aurum 3-клавишный',3,1,870],
@@ -908,8 +909,8 @@ function calcOut(c){
  if(c.sec==='elec'){
   const ix=c.ev==='k'?2:3,jx=c.ev==='k'?3:2,nmv=c.ev==='k'?'С кладовкой (87 м², как Централ)':'Без кладовки (77 м², как Самал)';
   let tot=0,lines=[];
-  const rows=ELEC.map(e=>{const q=Math.max(0,e[ix]+(c.adj[e[0]]||0)),d=q-e[jx];tot+=q*e[4];if(q)lines.push('• '+e[1]+' — '+q+' шт');return `<tr><td style="padding:6px 0">${esc(e[1])}</td><td style="text-align:center;white-space:nowrap"><button class="tab" data-act="cadj" data-k="${e[0]}" data-d="-1" style="padding:2px 9px">−</button> <b class="num" style="display:inline-block;min-width:22px;text-align:center">${q}</b> <button class="tab" data-act="cadj" data-k="${e[0]}" data-d="1" style="padding:2px 9px">+</button></td><td class="hint" style="text-align:right;white-space:nowrap">${d>0?'+'+d:d<0?d:'='} к «${c.ev==='k'?'без':'с кладовкой'}»</td></tr>`}).join('');
-  const txt='*Розетки и выключатели — 2-комнатная, '+nmv+'*\n'+lines.join('\n')+'\n\n_Ориентир по цене: '+money(tot)+'_';
+  const rows=ELEC.map(e=>{const q=Math.max(0,e[ix]+(c.adj[e[0]]||0)),d=q-e[jx];tot+=q*e[4];if(q)lines.push(ESH[e[0]]+' — '+q);return `<tr><td style="padding:6px 0">${esc(e[1])}</td><td style="text-align:center;white-space:nowrap"><button class="tab" data-act="cadj" data-k="${e[0]}" data-d="-1" style="padding:2px 9px">−</button> <b class="num" style="display:inline-block;min-width:22px;text-align:center">${q}</b> <button class="tab" data-act="cadj" data-k="${e[0]}" data-d="1" style="padding:2px 9px">+</button></td><td class="hint" style="text-align:right;white-space:nowrap">${d>0?'+'+d:d<0?d:'='} к «${c.ev==='k'?'без':'с кладовкой'}»</td></tr>`}).join('');
+  const txt='*Aurum, '+(c.ev==='k'?'с кладовкой, 87 м²':'без кладовки, 77 м²')+'*\n_розетки — с заземлением; СТ — со стеклом, Пп — без стекла_\n'+lines.join('\n')+'\n\nОриентир: '+money(tot);
   return `<div class="tabs" style="margin-top:4px"><button class="tab ${c.ev==='k'?'on':''}" data-act="cev" data-v="k">С кладовкой</button><button class="tab ${c.ev==='n'?'on':''}" data-act="cev" data-v="n">Без кладовки</button></div>
   <div class="card"><h3>${nmv}</h3><table style="width:100%;border-collapse:collapse">${rows}</table><div class="row" style="margin-top:10px"><b>Ориентир по цене</b><b class="num">${money(tot)}</b></div><div class="hint">Цены — по накладной со скидкой (115 000 ₸ вместо 145 350 ₸)</div><div style="display:flex;gap:8px;margin-top:10px">${cpBtn(txt)}<button class="tab" data-act="creset">сбросить правки</button></div></div>
   <div class="card"><h3>Схема · 87 м², с кладовкой</h3>${planSvg()}<div class="hint" style="margin-top:8px">● одинарные розетки (27) · ◉ двойные (5) · ▢ цифра — клавиш в посту выключателей · б — бра · П — подсветка · пунктир — кладовка и переделка стены. Схема нарисована по твоему плану, если что-то не на месте, скажи.</div></div>`}
@@ -955,7 +956,7 @@ function render(keep){
   else if(S.tab==='tax')h=vTax();
   else if(S.tab==='goal')h=vGoal();
   else if(S.tab==='calc')h=vCalc();
-  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v94 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
+  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v95 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
   $('#app').innerHTML=h;
   $('#nav').innerHTML=TABS.map(t=>`<button class="${S.tab===t[0]||(S.tab==='newobj'&&t[0]==='objects')?'on':''}" data-act="tab" data-t="${t[0]}"><svg viewBox="0 0 24 24">${ICONS[t[2]]}</svg>${t[1]}</button>`).join('');
   window.scrollTo(0,keep?y:0);
