@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
-<style>
+<style>.sgb{font-size:11px;color:var(--em);border:1px solid var(--line);border-radius:8px;padding:1px 7px;background:#fff;margin-left:4px}
 :root{
   --bg:#f7f3ea;--bg2:#f0eadb;--card:#fffdf8;--line:#e8dfca;--ink:#17261f;--mut:#65746a;--dim:#8d998f;
   --em:#0f4a37;--em2:#176b50;--gold:#b88a2a;--gold2:#e6c26b;--good:#1d8a57;--bad:#c4392b;--warn:#b7791f;
@@ -181,7 +181,7 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 </div>
 <div id="app"></div>
 <nav id="nav"></nav>
-<script src="data.enc.js?v=107"></script>
+<script src="data.enc.js?v=108"></script>
 <script>
 (function(){
 'use strict';
@@ -445,6 +445,11 @@ function objSum(o,c){
   if(o.shared)h+=`<div class="note">Мебель Маэка и Самала 192 закупалась общим списком на ${money(o.shared.reduce((s,i)=>s+i.a,0))}. Детализация (${o.shared.length} поз.) есть в поиске материалов; в суммы объектов входят только строки «Мебель».</div>`;
   return h;
 }
+function sgPanel(i){
+  const all=allObjects(),parts=[];let tot=0,line=0;
+  all.forEach(o=>{let a=0;(o.items||[]).forEach(x=>{if(x.sg===i.sg&&!x.x){a+=x.a;if(i.sgl&&x.sgl===i.sgl)line+=x.a}});if(a){parts.push([o.name,a]);tot+=a}});
+  if(!i.sgl){line=0;all.forEach(o=>(o.items||[]).forEach(x=>{if(x.sg===i.sg&&x.n===i.n&&!x.x)line+=x.a}))}
+  return `<div class="card" style="margin:8px 0 2px;background:#faf6ec"><div class="hint"><b>${esc(i.sgn||'Общий чек')}</b></div><div class="row" style="padding:4px 0"><span>Эта позиция целиком</span><b class="num">${money(line)}</b></div><div class="row" style="padding:4px 0"><span>Весь чек</span><b class="num">${money(tot)}</b></div>${parts.map(p=>`<div class="row hint" style="padding:2px 0"><span>→ ${esc(p[0])}</span><span class="num">${money(p[1])}</span></div>`).join('')}</div>`}
 function objItems(o,c){
   const g=S.of,q=norm(S.oq);
   let items=o.items.map((i,ix)=>Object.assign({ix},i)).filter(i=>!i.x&&(!g||i.g===g)&&(!S.os||i.s===S.os)&&(!q||norm(i.n+' '+i.t+' '+i.s).indexOf(q)>-1)).sort((a,b)=>(b.d||'').localeCompare(a.d||'')||b.ix-a.ix);
@@ -458,7 +463,7 @@ function objItems(o,c){
   <input id="oq" placeholder="Поиск по расходам объекта" value="${esc(S.oq)}" style="margin-bottom:10px">
   <div class="tabs"><button class="tab ${!g?'on':''}" data-act="of" data-g="">Все</button>${GROUPS.filter(x=>c.byG[x]).map(x=>`<button class="tab ${g===x?'on':''}" data-act="of" data-g="${x}">${x}</button>`).join('')}</div>
   ${S.os?`<div style="margin-bottom:8px"><button class="tab on" data-act="clros">${esc(S.os)} ✕</button></div>`:''}<div class="row hint" style="margin-bottom:6px"><span>${items.length} поз.</span><span class="num">итого ${money(sum)}</span></div><div class="card">`;
-  h+=shown.map(i=>`<div class="li"><div class="row"><span class="grow">${i.at&&items.some(p=>p.n===i.at)?'<span style="padding-left:14px;color:var(--mut)">+ </span>':''}${esc(i.n)}${!i.at&&attS[i.n]?` <span class="hint">· с доставкой ${money(i.a+attS[i.n])}</span>`:''}${i.est?' <span class="est">ОЦЕНКА</span>':''}</span><span class="num">${money(i.a)}</span><button class="cpi" type="button" aria-label="Копировать" data-cpt="${esc(rowCopy(i,o.name))}">⧉</button></div><div class="row hint"><span><i class="dot" style="background:${GCOL[i.g]}"></i>${i.g} › ${esc(i.s)}${i.q?` · ${i.q} ${esc(i.u||'')} × ${money(i.p)}`:''}${i.d?' · '+fdate(i.d):''}</span>${i.add?`<button class="x" data-act="delitem" data-id="${o.id}" data-i="${i.add}">×</button>`:''}</div></div>`).join('')||'<div class="mut">Расходов пока нет</div>';
+  h+=shown.map(i=>`<div class="li"><div class="row"><span class="grow">${i.at&&items.some(p=>p.n===i.at)?'<span style="padding-left:14px;color:var(--mut)">+ </span>':''}${esc(i.n)}${i.sg?` <button class="sgb" type="button" data-act="sg" data-sg="${i.sg}">÷ общий</button>`:''}${!i.at&&attS[i.n]?` <span class="hint">· с доставкой ${money(i.a+attS[i.n])}</span>`:''}${i.est?' <span class="est">ОЦЕНКА</span>':''}</span><span class="num">${money(i.a)}</span><button class="cpi" type="button" aria-label="Копировать" data-cpt="${esc(rowCopy(i,o.name))}">⧉</button></div><div class="row hint"><span><i class="dot" style="background:${GCOL[i.g]}"></i>${i.g} › ${esc(i.s)}${i.q?` · ${i.q} ${esc(i.u||'')} × ${money(i.p)}`:''}${i.d?' · '+fdate(i.d):''}</span>${i.add?`<button class="x" data-act="delitem" data-id="${o.id}" data-i="${i.add}">×</button>`:''}</div>${i.sg&&S.sgo===i.sg?sgPanel(i):''}</div>`).join('')||'<div class="mut">Расходов пока нет</div>';
   h+=`</div>`;
   if(items.length>shown.length)h+=`<button class="btn ghost block" data-act="more">Показать ещё (${items.length-shown.length})</button>`;
   return h;
@@ -956,7 +961,7 @@ function render(keep){
   else if(S.tab==='tax')h=vTax();
   else if(S.tab==='goal')h=vGoal();
   else if(S.tab==='calc')h=vCalc();
-  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v107 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
+  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v108 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
   $('#app').innerHTML=h;
   $('#nav').innerHTML=TABS.map(t=>`<button class="${S.tab===t[0]||(S.tab==='newobj'&&t[0]==='objects')?'on':''}" data-act="tab" data-t="${t[0]}"><svg viewBox="0 0 24 24">${ICONS[t[2]]}</svg>${t[1]}</button>`).join('');
   window.scrollTo(0,keep?y:0);
@@ -1168,6 +1173,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');if(!el)return;
   const a=el.dataset.act;
+  if(a==='sg'){S.sgo=S.sgo===el.dataset.sg?'':el.dataset.sg;render();return}
   if(a==='csec'){cs().sec=el.dataset.s;save();render();window.scrollTo(0,0)}
   else if(a==='cback'){cs().sec='';save();render();window.scrollTo(0,0)}
   else if(a==='cev'){cs().ev=el.dataset.v;save();render(true)}
