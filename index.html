@@ -181,7 +181,7 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 </div>
 <div id="app"></div>
 <nav id="nav"></nav>
-<script src="data.enc.js?v=116"></script>
+<script src="data.enc.js?v=118"></script>
 <script>
 (function(){
 'use strict';
@@ -521,8 +521,8 @@ function vExpenses(){
 }
 function drillList(items,by){
   const lk=S.exp.scope==='all';
-  items=items.slice().sort((a,b)=>b.a-a.a);
-  return `<div style="background:var(--bg2);border-radius:12px;padding:6px 10px;margin:6px 0">${items.slice(0,80).map(i=>`<div style="padding:5px 0;border-bottom:1px solid var(--line)${lk?';cursor:pointer':''}"${lk?` data-act="itemgo" data-id="${i.oid}" data-g="${esc(i.g)}" data-s="${esc(i.s)}"`:''}><div class="row"><span class="grow">${esc(i.n)}</span><span class="num">${money(i.a)}</span><button class="cpi" type="button" aria-label="Копировать" data-cpt="${esc(rowCopy(i))}">⧉</button></div><div class="hint">${esc(i.o)}${by==='g'?' › '+esc(i.s):''}${lk?' ›':''}</div></div>`).join('')}${items.length>80?`<div class="hint" style="padding:6px 0">…и ещё ${items.length-80} (смотрите в карточке объекта)</div>`:''}</div>`;
+  items=items.slice().sort(S.exp.dt?((a,b)=>(b.d||'').localeCompare(a.d||'')||b.a-a.a):((a,b)=>b.a-a.a));
+  return `<div style="background:var(--bg2);border-radius:12px;padding:6px 10px;margin:6px 0"><div class="tabs" style="margin:2px 0 6px"><button class="tab ${!S.exp.dt?'on':''}" data-act="dsort" data-v="">По сумме</button><button class="tab ${S.exp.dt?'on':''}" data-act="dsort" data-v="1">📅 По дате</button></div>${items.slice(0,80).map(i=>`<div style="padding:5px 0;border-bottom:1px solid var(--line)${lk?';cursor:pointer':''}"${lk?` data-act="itemgo" data-id="${i.oid}" data-g="${esc(i.g)}" data-s="${esc(i.s)}"`:''}><div class="row"><span class="grow">${esc(i.n)}</span><span class="num">${money(i.a)}</span><button class="cpi" type="button" aria-label="Копировать" data-cpt="${esc(rowCopy(i))}">⧉</button></div><div class="hint">${esc(i.o)}${by==='g'?' › '+esc(i.s):''}${lk?' ›':''}</div></div>`).join('')}${items.length>80?`<div class="hint" style="padding:6px 0">…и ещё ${items.length-80} (смотрите в карточке объекта)</div>`:''}</div>`;
 }
 
 /* ---------- MATERIALS ---------- */
@@ -545,6 +545,17 @@ function vMaterials(oid){
   let h=(oid?'':`<div class="top"><div><div class="brand">Материалы</div><div class="sub">история цен: сколько и за сколько покупали</div></div></div>`)+`
   <div style="position:relative;margin-bottom:10px"><input id="mq" placeholder="Поиск: ротбонд, иранский, кафель*клей…" value="${esc(M.q)}" style="margin-bottom:0;padding-right:44px" autocomplete="off">${M.q?`<button data-act="mqclr" aria-label="Очистить" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:var(--bg2);color:var(--mut);font-size:20px;line-height:1;cursor:pointer">×</button>`:''}</div>
   <div class="tabs"><button class="tab ${!M.g?'on':''}" data-act="mg" data-g="">Все группы</button>${GROUPS.filter(g=>!oid||P.some(i=>i.g===g)).map(g=>`<button class="tab ${M.g===g?'on':''}" data-act="mg" data-g="${g}">${g}</button>`).join('')}</div>`;
+  h+=`<div class="tabs"><button class="tab ${!M.dt?'on':''}" data-act="msort" data-v="">По видам</button><button class="tab ${M.dt?'on':''}" data-act="msort" data-v="1">📅 По дате: новые сверху</button></div>`;
+  if(M.dt){
+    const tm=norm(M.q).split(/\s+/).filter(Boolean).map(t=>new RegExp(t.replace(/[.+?^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*')));
+    const L=P.filter(i=>!i.x&&(!M.g||i.g===M.g)&&tm.every(r=>r.test(norm(i.n+' '+i.t+' '+i.s+' '+i.g)))).sort((a,b)=>(b.d||'').localeCompare(a.d||'')||b.ord-a.ord);
+    const dated=L.filter(i=>i.d).length;
+    h+=`<div class="hint" style="margin:4px 0 8px">${L.length} покупок · ${money(L.reduce((x,i)=>x+i.a,0))}${L.length>dated?` · без даты: ${L.length-dated} (внизу)`:''}</div>`;
+    let last='';
+    h+=L.slice(0,150).map(i=>{const k=i.d?fdate(i.d):'Без даты';const hd=k!==last?`<div class="h2" style="margin:12px 0 4px">${k}</div>`:'';last=k;return hd+`<div style="padding:7px 0;border-top:1px solid var(--line)${oid?'':';cursor:pointer'}"${oid?'':` data-act="itemgo" data-id="${i.oid}" data-g="${esc(i.g)}" data-s="${esc(i.s)}"`}><div class="row"><span class="grow">${esc(i.n)}</span><span class="num">${money(i.a)}</span><button class="cpi" type="button" aria-label="Копировать" data-cpt="${esc(rowCopy(i))}">⧉</button></div><div class="hint">${oid?'':esc(i.o)+' › '}${esc(i.g)} › ${esc(i.s)}${i.q?` · ${i.q} ${esc(i.u||'')} × ${money(i.p)}`:''}</div></div>`}).join('')||'<div class="mut">Ничего не найдено</div>';
+    if(L.length>150)h+=`<div class="hint">Показаны 150 последних — уточните поиск или группу.</div>`;
+    return h;
+  }
   if(!M.q&&!M.g){
     h+=`<div class="hint" style="margin-bottom:8px">Часто покупаемое — нажмите:</div><div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px">${pop.map(t=>`<button class="tab" data-act="mq" data-q="${esc(t)}">${esc(t)} · ${cntTag[t]}</button>`).join('')}</div><div class="note">Введите название — покажу все покупки по объектам: сумма, количество, цена за единицу и динамику. Знак * — любые символы.</div>`;
     return h;
@@ -961,7 +972,7 @@ function render(keep){
   else if(S.tab==='tax')h=vTax();
   else if(S.tab==='goal')h=vGoal();
   else if(S.tab==='calc')h=vCalc();
-  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v116 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
+  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v118 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
   $('#app').innerHTML=h;
   $('#nav').innerHTML=TABS.map(t=>`<button class="${S.tab===t[0]||(S.tab==='newobj'&&t[0]==='objects')?'on':''}" data-act="tab" data-t="${t[0]}"><svg viewBox="0 0 24 24">${ICONS[t[2]]}</svg>${t[1]}</button>`).join('');
   window.scrollTo(0,keep?y:0);
@@ -1197,6 +1208,8 @@ document.addEventListener('click',e=>{
   else if(a==='scope'){S.exp.scope=el.dataset.id;S.exp.drill=null;render(true)}
   else if(a==='by'){S.exp.by=el.dataset.b;S.exp.drill=null;render(true)}
   else if(a==='drill'){S.exp.drill=S.exp.drill===el.dataset.k?null:el.dataset.k;render(true)}
+  else if(a==='dsort'){S.exp.dt=el.dataset.v?1:0;render()}
+  else if(a==='msort'){curM().dt=el.dataset.v?1:0;render()}
   else if(a==='mg'){curM().g=el.dataset.g;render(true)}
   else if(a==='mqclr'){curM().q='';render(true);const q=$('#mq');if(q)q.focus()}
   else if(a==='mq'){curM().q=el.dataset.q;render()}
