@@ -181,7 +181,7 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 </div>
 <div id="app"></div>
 <nav id="nav"></nav>
-<script src="data.enc.js?v=126"></script>
+<script src="data.enc.js?v=128"></script>
 <script>
 (function(){
 'use strict';
@@ -424,8 +424,29 @@ function contractBlock(o){
     const paid=contractPaid(o,k),left=k.sum-paid;
     return `<div style="margin:10px 0 2px;cursor:pointer" data-act="itemgo" data-id="${o.id}" data-g="Работы" data-s="${esc(k.subs[0])}"><div class="row"><span><i class="dot" style="background:${k.col}"></i><b>${esc(k.n)}</b></span><span class="num"><b>${money(paid)}</b> <span class="mut">из ${money(k.sum)}</span></span></div><div class="bar" style="margin-top:5px"><i style="width:${Math.min(100,paid/k.sum*100)}%;background:${k.col}"></i></div><div class="row" style="margin-top:6px"><span class="mut">${pct(paid,k.sum)} оплачено</span><span class="num ${left<0?'bad':''}"><b>${left<0?'сверх договора '+money(-left):'осталось '+money(left)}</b></span></div></div>`}).join('');
 }
+function rlFor(sell){return sell<=40e6?0.5e6:sell<=50e6?0.7e6:0.8e6}
+function planSolve(buy,bD,R,M,cash){
+  let rl=0.5e6,sell=0,tax=0;
+  for(let k=0;k<6;k++){
+    if(cash){tax=0;sell=M+buy+R+rl}
+    else{sell=(M+buy+R+rl-TAX_RATE*bD)/(1-TAX_RATE);if(sell<=bD){sell=M+buy+R+rl;tax=0}else tax=TAX_RATE*(sell-bD)}
+    const n=rlFor(sell);if(n===rl)break;rl=n}
+  return {sell,tax,rl,m:sell-(buy+R+rl+tax)}
+}
+function planCard(o,c){
+  const d=o.deal||{},R=num(d.repairEst);
+  if(o.status==='sold'||R==null||c.buy==null)return '';
+  const M=num(d.marginT)!=null?num(d.marginT):4e6,B=num(d.cashBonus)!=null?num(d.cashBonus):1e6,bD=c.bD!=null?c.bD:c.buy;
+  const a=planSolve(c.buy,bD,R,M,false),b=planSolve(c.buy,bD,R,M+B,true);
+  const up=x=>Math.ceil(x/1e5)*1e5;
+  const row=(t,v,cls)=>`<tr><td>${t}</td><td class="r num ${cls||''}">${v}</td></tr>`;
+  const blk=(ttl,p,sub)=>{const pr=up(p.sell),tx=Math.max(0,sub(pr)),mm=pr-(c.buy+R+rlFor(pr)+tx);return `<div style="margin:10px 0 2px"><b>${ttl}</b></div><table>${row('Цена продажи (расчёт)',mln(p.sell,2))}${row('Выставить (округл.)',money(pr),'good')}${row('Риелтор',money(rlFor(pr)))}${row('Налог',tx?money(tx):'нет')}${row('Маржа',(mm>=0?'+':'−')+money(Math.abs(mm)))}${c.area?row('Цена за м²',money(pr/c.area)):''}</table>`};
+  return `<div class="card"><h3>🎯 План продажи</h3><div class="hint" style="margin-bottom:6px">Ремонт по оценке ${mln(R,1)} · целевая маржа ${mln(M,1)} · покупка ${mln(c.buy,1)} (в ДКП ${mln(bD,1)})${c.total?` · уже потрачено ${mln(c.total,2)}`:''}</div>
+  ${blk('Обычная продажа (ДКП = цена)',a,x=>Math.round(TAX_RATE*(x-bD)))}
+  ${a.tax>0?blk('За наличку (в ДКП как при покупке, маржа +'+mln(B,1)+')',b,x=>0):'<div class="hint" style="margin-top:10px">Налога нет (ДКП при покупке выше цены продажи) — вариант «за наличку» не нужен.</div>'}
+  <div class="hint" style="margin-top:8px">Риелтор: до 40 млн — 0,5; 40–50 млн — 0,7; выше 50 млн — 0,8. Налог 10% с разницы ДКП. Оценку ремонта меняй во вкладке «Сделка».</div></div>`}
 function objSum(o,c){
-  let h=passport(o,c);
+  let h=passport(o,c)+planCard(o,c);
   if(c.partial&&o.status==='sold')h+=`<div class="note warn">Расходы на ремонт по этому объекту пока не привязаны — маржа ниже завышена (без ремонта).</div>`;
   if(contractList(o).length)h+=`<div class="card"><h3>Договоры с мастерами</h3>${contractBlock(o)}</div>`;
   h+=`<div class="card"><h3>Результат сделки</h3>${pnl(o,c)}
@@ -482,6 +503,7 @@ function objDeal(o,c){
    <div class="grid2">${f('buy','Купил за, ₸ (факт)',d.buy)}${f('sell','Продал за, ₸ (факт)',d.sell)}</div>
    <div class="grid2">${f('buyDkp','Покупка в ДКП, ₸',d.buyDkp,'если иная')}${f('sellDkp','Продажа в ДКП, ₸',d.sellDkp,'если иная')}</div>
    <div class="grid2">${f('realtor','Риелтор, ₸',d.realtor,'0')}${f('tax','Налог вручную, ₸',d.tax,'авто')}</div>
+   <div class="grid2">${f('repairEst','Ремонт, оценка, ₸',d.repairEst,'для плана продажи')}${f('marginT','Целевая маржа, ₸',d.marginT,'4 000 000')}</div>
    <div class="grid2">${f('extra','Прочие затраты, ₸',d.extra,'коммуналка и др.')}<div><label>Месяц покупки</label><input type="month" data-deal="buyDate" value="${esc(d.buyDate||'')}"></div></div>
    <div class="grid2"><div><label>Дата продажи</label><input type="text" inputmode="numeric" data-deal="sellDate" value="${esc(d.sellDate||'')}" placeholder="2026-10-24 (или ГГГГ-ММ)"></div><div></div></div>
    <div class="hint" style="margin-top:8px">Налог по умолчанию: 10% × (продажа в ДКП − покупка в ДКП). Если в ДКП цены те же, что фактические, поля ДКП можно не заполнять.</div></div>
@@ -983,7 +1005,7 @@ function render(keep){
   else if(S.tab==='tax')h=vTax();
   else if(S.tab==='goal')h=vGoal();
   else if(S.tab==='calc')h=vCalc();
-  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v126 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
+  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v128 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
   $('#app').innerHTML=h;
   $('#nav').innerHTML=TABS.map(t=>`<button class="${S.tab===t[0]||(S.tab==='newobj'&&t[0]==='objects')?'on':''}" data-act="tab" data-t="${t[0]}"><svg viewBox="0 0 24 24">${ICONS[t[2]]}</svg>${t[1]}</button>`).join('');
   window.scrollTo(0,keep?y:0);
