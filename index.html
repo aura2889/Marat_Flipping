@@ -107,6 +107,7 @@ table{width:100%;border-collapse:collapse}
 td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px}
 td.r,th.r{text-align:right}
 th{color:var(--mut);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px}
+tr.mrg td{background:linear-gradient(90deg,#dcf3e4,#effaf2);color:#0b7a3d;font-weight:800;font-size:1.06em;border-top:2px solid #2f9e5e;border-bottom:2px solid #2f9e5e}tr.mrg.neg td{background:linear-gradient(90deg,#fbe3e0,#fdf1ef);color:#b3261e;border-color:#d9534f}tr.mrg td:first-child{border-radius:10px 0 0 10px;padding-left:10px}tr.mrg td:last-child{border-radius:0 10px 10px 0;padding-right:10px}
 tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 .note{background:linear-gradient(180deg,#fffaf0,#fbf3de);border:1px solid #efdfb4;border-radius:13px;padding:10px 12px;color:#6b5a2c;font-size:13px;margin-bottom:13px}
 .note.warn{color:#8a5a0c}
@@ -181,7 +182,7 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 </div>
 <div id="app"></div>
 <nav id="nav"></nav>
-<script src="data.enc.js?v=128"></script>
+<script src="data.enc.js?v=129"></script>
 <script>
 (function(){
 'use strict';
@@ -414,7 +415,7 @@ function pnl(o,c){
    ${c.extra?L('Прочие затраты',money(c.extra)):''}
    ${L('Всего затрат',money(c.costs),'',1)}
    ${L('Цена продажи',c.sell!=null?money(c.sell):'<span class="warn">заполнить</span>')}
-   ${L('Маржа (чистая)',c.margin==null?'—':(c.margin>=0?'+':'−')+money(Math.abs(c.margin)),c.margin==null?'':c.margin>=0?'good':'bad',1)}
+   <tr class="mrg ${c.margin!=null&&c.margin<0?'neg':''}"><td>Маржа (чистая)</td><td class="r num">${c.margin==null?'—':(c.margin>=0?'+':'−')+money(Math.abs(c.margin))}</td></tr>
   </table>`;
 }
 function contractList(o){return o.contracts||(o.contract?[{n:'Бригада по договору',sum:o.contract,subs:['Ремонтная бригада','Под ключ'],col:'#8c6a1e'}]:[])}
@@ -440,7 +441,7 @@ function planCard(o,c){
   const a=planSolve(c.buy,bD,R,M,false),b=planSolve(c.buy,bD,R,M+B,true);
   const up=x=>Math.ceil(x/1e5)*1e5;
   const row=(t,v,cls)=>`<tr><td>${t}</td><td class="r num ${cls||''}">${v}</td></tr>`;
-  const blk=(ttl,p,sub)=>{const pr=up(p.sell),tx=Math.max(0,sub(pr)),mm=pr-(c.buy+R+rlFor(pr)+tx);return `<div style="margin:10px 0 2px"><b>${ttl}</b></div><table>${row('Цена продажи (расчёт)',mln(p.sell,2))}${row('Выставить (округл.)',money(pr),'good')}${row('Риелтор',money(rlFor(pr)))}${row('Налог',tx?money(tx):'нет')}${row('Маржа',(mm>=0?'+':'−')+money(Math.abs(mm)))}${c.area?row('Цена за м²',money(pr/c.area)):''}</table>`};
+  const blk=(ttl,p,sub)=>{const pr=up(p.sell),tx=Math.max(0,sub(pr)),mm=pr-(c.buy+R+rlFor(pr)+tx);return `<div style="margin:10px 0 2px"><b>${ttl}</b></div><table>${row('Цена продажи (расчёт)',mln(p.sell,2))}${row('Выставить (округл.)',money(pr),'good')}${row('Риелтор',money(rlFor(pr)))}${row('Налог',tx?money(tx):'нет')}<tr class="mrg ${mm<0?'neg':''}"><td>Маржа</td><td class="r num">${(mm>=0?'+':'−')+money(Math.abs(mm))}</td></tr>${c.area?row('Цена за м²',money(pr/c.area)):''}</table>`};
   return `<div class="card"><h3>🎯 План продажи</h3><div class="hint" style="margin-bottom:6px">Ремонт по оценке ${mln(R,1)} · целевая маржа ${mln(M,1)} · покупка ${mln(c.buy,1)} (в ДКП ${mln(bD,1)})${c.total?` · уже потрачено ${mln(c.total,2)}`:''}</div>
   ${blk('Обычная продажа (ДКП = цена)',a,x=>Math.round(TAX_RATE*(x-bD)))}
   ${a.tax>0?blk('За наличку (в ДКП как при покупке, маржа +'+mln(B,1)+')',b,x=>0):'<div class="hint" style="margin-top:10px">Налога нет (ДКП при покупке выше цены продажи) — вариант «за наличку» не нужен.</div>'}
@@ -483,8 +484,13 @@ function objItems(o,c){
   let h=calcCard+`<details class="card" style="border-top:1px solid var(--line)"><summary class="gold" style="padding:0"><b>+ Добавить расход</b></summary>${addForm(o)}</details>
   <input id="oq" placeholder="Поиск по расходам объекта" value="${esc(S.oq)}" style="margin-bottom:10px">
   <div class="tabs"><button class="tab ${!g?'on':''}" data-act="of" data-g="">Все</button>${GROUPS.filter(x=>c.byG[x]).map(x=>`<button class="tab ${g===x?'on':''}" data-act="of" data-g="${x}">${x}</button>`).join('')}</div>
-  ${S.os?`<div style="margin-bottom:8px"><button class="tab on" data-act="clros">${esc(S.os)} ✕</button></div>`:''}<div class="row hint" style="margin-bottom:6px"><span>${items.length} поз.</span><span class="num">итого ${money(sum)}</span></div><div class="card">`;
-  h+=shown.map(i=>`<div class="li"><div class="row"><span class="grow">${i.at&&items.some(p=>p.n===i.at)?'<span style="padding-left:14px;color:var(--mut)">+ </span>':''}${esc(i.n)}${i.sg?` <button class="sgb" type="button" data-act="sg" data-sg="${i.sg}">÷ общий</button>`:''}${!i.at&&attS[i.n]?` <span class="hint">· с доставкой ${money(i.a+attS[i.n])}</span>`:''}${i.est?' <span class="est">ОЦЕНКА</span>':''}</span><span class="num">${money(i.a)}</span><button class="cpi" type="button" aria-label="Копировать" data-cpt="${esc(rowCopy(i,o.name))}">⧉</button></div><div class="row hint"><span><i class="dot" style="background:${GCOL[i.g]}"></i>${i.g} › ${esc(i.s)}${i.q?` · ${i.q} ${esc(i.u||'')} × ${money(i.p)}`:''}${i.d?' · '+fdate(i.d):''}</span>${i.add?`<button class="x" data-act="delitem" data-id="${o.id}" data-i="${i.add}">×</button>`:''}</div>${i.sg&&S.sgo===i.sg?sgPanel(i):''}</div>`).join('')||'<div class="mut">Расходов пока нет</div>';
+  ${g?(()=>{const sc={};o.items.forEach(i=>{if(!i.x&&i.g===g)sc[i.s]=(sc[i.s]||0)+1});const sk=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]);return sk.length>1?`<div class="hint" style="margin:2px 0 4px">Подгруппа:</div><div class="tabs"><button class="tab ${!S.os?'on':''}" data-act="osub" data-s="">Все</button>${sk.map(k=>`<button class="tab ${S.os===k?'on':''}" data-act="osub" data-s="${esc(k)}">${esc(k)} · ${sc[k]}</button>`).join('')}</div>`:''})():(S.os?`<div style="margin-bottom:8px"><button class="tab on" data-act="clros">${esc(S.os)} ✕</button></div>`:'')}
+  <div class="tabs"><button class="tab ${!S.odt?'on':''}" data-act="odt" data-v="">По порядку</button><button class="tab ${S.odt?'on':''}" data-act="odt" data-v="1">📅 По дням</button></div><div class="row hint" style="margin-bottom:6px"><span>${items.length} поз.</span><span class="num">итого ${money(sum)}</span></div><div class="card">`;
+  let lastD='x';
+  const dayHead=i=>{if(!S.odt)return '';const k=i.d||'';if(k===lastD)return '';lastD=k;const day=items.filter(z=>(z.d||'')===k);const tot=day.reduce((a,z)=>a+z.a,0);
+    const txt='*'+o.name+' — '+(k?fdate(k):'без даты')+'*\n'+day.map(z=>'• '+z.n+(z.q?' — '+String(z.q).replace('.',',')+' '+(z.u||'')+' × '+money(z.p)+' = *'+money(z.a)+'*':' — *'+money(z.a)+'*')).join('\n')+'\n\n*Итого: '+money(tot)+'*';
+    return `</div><div class="row" style="margin:14px 0 4px"><b>${k?fdate(k):'Без даты'} <span class="hint">· ${day.length} поз. · ${money(tot)}</span></b><button class="cpi" type="button" style="width:auto;padding:3px 10px" data-cpt="${esc(txt)}">⧉ Копировать день</button></div><div class="card" style="margin-top:0">`};
+  h+=shown.map(i=>dayHead(i)+`<div class="li"><div class="row"><span class="grow">${i.at&&items.some(p=>p.n===i.at)?'<span style="padding-left:14px;color:var(--mut)">+ </span>':''}${esc(i.n)}${i.sg?` <button class="sgb" type="button" data-act="sg" data-sg="${i.sg}">÷ общий</button>`:''}${!i.at&&attS[i.n]?` <span class="hint">· с доставкой ${money(i.a+attS[i.n])}</span>`:''}${i.est?' <span class="est">ОЦЕНКА</span>':''}</span><span class="num">${money(i.a)}</span><button class="cpi" type="button" aria-label="Копировать" data-cpt="${esc(rowCopy(i,o.name))}">⧉</button></div><div class="row hint"><span><i class="dot" style="background:${GCOL[i.g]}"></i>${i.g} › ${esc(i.s)}${i.q?` · ${i.q} ${esc(i.u||'')} × ${money(i.p)}`:''}${i.d?' · '+fdate(i.d):''}</span>${i.add?`<button class="x" data-act="delitem" data-id="${o.id}" data-i="${i.add}">×</button>`:''}</div>${i.sg&&S.sgo===i.sg?sgPanel(i):''}</div>`).join('')||'<div class="mut">Расходов пока нет</div>';
   h+=`</div>`;
   if(items.length>shown.length)h+=`<button class="btn ghost block" data-act="more">Показать ещё (${items.length-shown.length})</button>`;
   return h;
@@ -745,7 +751,7 @@ function calcOut(){
   if(buy==null||sell==null)return '<div class="hint">Введите цену покупки и продажи.</div>';
   const rep=num(C.repair)!=null?num(C.repair):0,rl=num(C.realtor)||0,bD=num(C.buyDkp)!=null?num(C.buyDkp):buy,sD=num(C.sellDkp)!=null?num(C.sellDkp):sell;
   const tax=Math.max(0,Math.round(TAX_RATE*(sD-bD))),costs=buy+rep+rl+tax,m=sell-costs;
-  return `<table><tr><td>Затраты (покупка + ремонт + риелтор)</td><td class="r num">${money(buy+rep+rl)}</td></tr><tr><td>Налог</td><td class="r num">${money(tax)}</td></tr><tr class="total"><td>Маржа</td><td class="r num ${m>=0?'good':'bad'}">${m>=0?'+':'−'}${money(Math.abs(m))}</td></tr><tr><td>ROI</td><td class="r num">${(m/costs*100).toFixed(1).replace('.',',')}%</td></tr></table>`;
+  return `<table><tr><td>Затраты (покупка + ремонт + риелтор)</td><td class="r num">${money(buy+rep+rl)}</td></tr><tr><td>Налог</td><td class="r num">${money(tax)}</td></tr><tr class="mrg ${m<0?'neg':''}"><td>Маржа</td><td class="r num">${m>=0?'+':'−'}${money(Math.abs(m))}</td></tr><tr><td>ROI</td><td class="r num">${(m/costs*100).toFixed(1).replace('.',',')}%</td></tr></table>`;
 }
 
 /* ---------- GOAL ---------- */
@@ -1005,7 +1011,7 @@ function render(keep){
   else if(S.tab==='tax')h=vTax();
   else if(S.tab==='goal')h=vGoal();
   else if(S.tab==='calc')h=vCalc();
-  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v128 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
+  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v129 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
   $('#app').innerHTML=h;
   $('#nav').innerHTML=TABS.map(t=>`<button class="${S.tab===t[0]||(S.tab==='newobj'&&t[0]==='objects')?'on':''}" data-act="tab" data-t="${t[0]}"><svg viewBox="0 0 24 24">${ICONS[t[2]]}</svg>${t[1]}</button>`).join('');
   window.scrollTo(0,keep?y:0);
@@ -1230,6 +1236,8 @@ document.addEventListener('click',e=>{
   else if(a==='go'){S.tab=el.dataset.t;S.obj=null;if(el.dataset.sub){S.ana.sub=el.dataset.sub;S.ana.year=null}render()}
   else if(a==='itemgo'){S.tab='objects';S.obj=el.dataset.id;S.otab='items';S.of=el.dataset.g||'';S.os=el.dataset.s||'';S.oq='';S.olim=60;render()}
   else if(a==='clros'){S.os='';render(true)}
+  else if(a==='osub'){S.os=el.dataset.s;S.olim=60;render(true)}
+  else if(a==='odt'){S.odt=el.dataset.v?1:0;S.olim=60;render(true)}
   else if(a==='matgo'){S.tab='mat';S.obj=null;S.mat.q=el.dataset.q;S.mat.g='';render()}
   else if(a==='expgo'){S.tab='exp';S.obj=null;S.exp.scope=el.dataset.id;S.exp.by=el.dataset.b||'s';S.exp.drill=el.dataset.k;render()}
   else if(a==='open'){S.os='';S.tab='objects';S.obj=el.dataset.id;S.otab='sum';S.of='';S.oq='';S.olim=60;S.omat={q:'',g:''};render()}
