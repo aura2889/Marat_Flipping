@@ -182,7 +182,7 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 </div>
 <div id="app"></div>
 <nav id="nav"></nav>
-<script src="data.enc.js?v=129"></script>
+<script src="data.enc.js?v=130"></script>
 <script>
 (function(){
 'use strict';
@@ -237,7 +237,7 @@ function allObjects(){
   arr.forEach(o=>{if(o.id==='maek'||o.id==='samal-park-192')o.shared=D.shared});
   const rk=o=>o.status==='active'?0:(o.status==='personal'?3:(o.status==='sold'?2:1));
   const dt=o=>(o.status==='sold'?(o.deal&&o.deal.sellDate):o.start)||'';
-  return arr.sort((a,b)=>rk(a)-rk(b)||(dt(b)<dt(a)?-1:dt(b)>dt(a)?1:0)||b.ord-a.ord);
+  return arr.sort((a,b)=>rk(a)-rk(b)||(a.status==='active'&&b.status==='active'?0:(dt(b)<dt(a)?-1:dt(b)>dt(a)?1:0))||b.ord-a.ord);
 }
 function calc(o){
   const its=o.items.filter(i=>!i.x);
@@ -1011,7 +1011,7 @@ function render(keep){
   else if(S.tab==='tax')h=vTax();
   else if(S.tab==='goal')h=vGoal();
   else if(S.tab==='calc')h=vCalc();
-  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v129 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
+  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v130 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
   $('#app').innerHTML=h;
   $('#nav').innerHTML=TABS.map(t=>`<button class="${S.tab===t[0]||(S.tab==='newobj'&&t[0]==='objects')?'on':''}" data-act="tab" data-t="${t[0]}"><svg viewBox="0 0 24 24">${ICONS[t[2]]}</svg>${t[1]}</button>`).join('');
   window.scrollTo(0,keep?y:0);
