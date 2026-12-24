@@ -26,7 +26,9 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)
 body{background:linear-gradient(180deg,#faf6ec 0,#f4efe2 100%) fixed;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 button,input,select,textarea{font:inherit;color:inherit}
 h1,h2,h3{margin:0;font-weight:700}
-#app{max-width:780px;margin:0 auto;padding:16px 16px 24px}
+#app{max-width:780px;margin:0 auto;padding:calc(46px + env(safe-area-inset-top)) 16px 24px}
+#rfsh{position:fixed;left:8px;top:calc(8px + env(safe-area-inset-top));z-index:30;height:32px;padding:0 12px 0 10px;border-radius:16px;border:1px solid var(--line);background:rgba(255,252,243,.94);color:var(--em);font:700 13px/1 inherit;font-family:inherit;box-shadow:var(--shadow);cursor:pointer;display:flex;align-items:center;gap:5px}
+#rfsh:active{transform:scale(.95)}#rfsh.spin span{display:inline-block;animation:rf .7s linear infinite}@keyframes rf{to{transform:rotate(360deg)}}
 .top{display:flex;align-items:center;justify-content:space-between;margin:2px 0 16px}
 .brand{font-family:var(--serif);font-size:25px;letter-spacing:.1px;font-weight:600}
 .brand b{color:var(--gold);font-style:italic;font-weight:600}
@@ -180,9 +182,10 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
     <label class="rem"><input type="checkbox" id="rem"> Запомнить на этом телефоне</label>
   </div>
 </div>
+<button id="rfsh" type="button" title="Обновить приложение"><span>⟳</span> Обновить</button>
 <div id="app"></div>
 <nav id="nav"></nav>
-<script src="data.enc.js?v=148"></script>
+<script src="data.enc.js?v=149"></script>
 <script>
 (function(){
 'use strict';
@@ -1039,7 +1042,7 @@ function render(keep){
   else if(S.tab==='tax')h=vTax();
   else if(S.tab==='goal')h=vGoal();
   else if(S.tab==='calc')h=vCalc();
-  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v148 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
+  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v149 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
   $('#app').innerHTML=h;
   $('#nav').innerHTML=TABS.map(t=>`<button class="${S.tab===t[0]||(S.tab==='newobj'&&t[0]==='objects')?'on':''}" data-act="tab" data-t="${t[0]}"><svg viewBox="0 0 24 24">${ICONS[t[2]]}</svg>${t[1]}</button>`).join('');
   window.scrollTo(0,keep?y:0);
@@ -1398,6 +1401,9 @@ drawSky();
   let pin=null;try{pin=sessionStorage.getItem('fl.pin')||localStorage.getItem('fl.pin')}catch(_){}
   if(pin&&window.crypto&&crypto.subtle){try{const data=await decrypt(pin);startApp(data);}catch(e){try{sessionStorage.removeItem('fl.pin');localStorage.removeItem('fl.pin')}catch(_){}}}
   if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+  document.getElementById('rfsh').addEventListener('click',async e=>{const b=e.currentTarget;b.classList.add('spin');
+   try{if('serviceWorker' in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(_){}
+   location.replace(location.pathname+'?r='+Date.now())})
 })();
 })();
 </script>
