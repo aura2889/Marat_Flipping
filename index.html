@@ -182,7 +182,7 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 </div>
 <div id="app"></div>
 <nav id="nav"></nav>
-<script src="data.enc.js?v=143"></script>
+<script src="data.enc.js?v=144"></script>
 <script>
 (function(){
 'use strict';
@@ -983,19 +983,21 @@ function calcOut(c){
   const W=P*h,pA=Math.max(0,W-door-dA-oth),[ta,tb]=tileSz(k.tw),pN=Math.ceil(pA*(1+res)/(ta*tb)-1e-9),pN0=Math.ceil(pA/(ta*tb)-1e-9);
   const F=ev(k.fl),[fa,fb]=tileSz(k.tf),fN=Math.ceil(F*(1+res)/(fa*fb)-1e-9),fN0=Math.ceil(F/(fa*fb)-1e-9);
   const by={};const addT=(t,n)=>{by[t]=(by[t]||0)+n};addT(k.tw,pN);addT(k.tw,dNr);addT(k.tf,fN);
-  const txt='*🛁 Ванная — кафель*\nЗапас '+f2(res*100,0)+'%\n\n'
+  const rp='С запасом '+f2(res*100,0)+'%: ',tw=k.tw.replace('x','×'),tf=k.tf.replace('x','×');
+  const txt='*🛁 Ванная — кафель*\n\n'
    +'*Стены*\nПериметр '+f2(P)+' м × высота '+f2(h)+' м = '+f2(W)+' м²\n\n'
-   +'*1. Стены обычные, '+k.tw.replace('x','×')+'*\n'+f2(W)+' − дверь '+f2(door)+' − декор '+f2(dA)+(oth?' − прочее '+f2(oth):'')+' = '+f2(pA)+' м²\nБез запаса: '+pN0+' шт\n👉 *'+pN+' шт*\n\n'
-   +'*2. Декор, '+k.tw.replace('x','×')+'*\n'+dr.map(r=>'▫️ '+r.n+' ('+f2(r.l)+'×'+f2(r.h)+' м): '+r.L.n+' шт').join('\n')+'\nБез запаса: '+dN+' шт\n👉 *'+dNr+' шт*\n\n'
-   +'*3. Пол, '+k.tf.replace('x','×')+'*\n'+f2(F)+' м²\nБез запаса: '+fN0+' шт\n👉 *'+fN+' шт*\n\n'
-   +'*ИТОГО*\n▫️ Стены обычные '+k.tw.replace('x','×')+': *'+pN+' шт* (без запаса '+pN0+')\n▫️ Декор '+k.tw.replace('x','×')+': *'+dNr+' шт* (без запаса '+dN+')\n▫️ Пол '+k.tf.replace('x','×')+': *'+fN+' шт* (без запаса '+fN0+')';
+   +'*1. Стены обычные, '+tw+'*\n'+f2(W)+' − дверь '+f2(door)+' − декор '+f2(dA)+(oth?' − прочее '+f2(oth):'')+' = '+f2(pA)+' м²\n👉 *'+pN0+' шт*\n'+rp+pN+' шт\n\n'
+   +'*2. Декор, '+tw+'*\n'+dr.map(r=>'▫️ '+r.n+' ('+f2(r.l)+'×'+f2(r.h)+' м): '+r.L.n+' шт').join('\n')+'\n👉 *'+dN+' шт*\n'+rp+dNr+' шт\n\n'
+   +'*3. Пол, '+tf+'*\n'+f2(F)+' м²\n👉 *'+fN0+' шт*\n'+rp+fN+' шт\n\n'
+   +'*ИТОГО*\n▫️ Стены обычные '+tw+': *'+pN0+' шт*\n▫️ Декор '+tw+': *'+dN+' шт*\n▫️ Пол '+tf+': *'+fN0+' шт*\n\n'
+   +'*С запасом '+f2(res*100,0)+'%*\n▫️ Стены обычные: '+pN+' шт\n▫️ Декор: '+dNr+' шт\n▫️ Пол: '+fN+' шт';
   return `<div class="card"><h3>Результат</h3>
   <div class="row" style="padding:6px 0"><span>Периметр<div class="hint">${f2(P)} м × ${f2(h)} м = ${f2(W)} м² стен</div></span><b class="num">${f2(P)} м</b></div>
-  <div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span>Стены обычные · ${esc(k.tw)}<div class="hint">${f2(W)} − дверь ${f2(door)} − декор ${f2(dA)}${oth?' − прочее '+f2(oth):''} = ${f2(pA)} м² · без запаса ${pN0} шт</div></span><b class="num">${pN} шт</b></div>
-  <div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span>Декор<div class="hint">${dr.map(r=>esc(r.n)+': '+f2(r.l)+'×'+f2(r.h)+' м = '+r.L.c+'×'+r.L.r+' = '+r.L.n+' шт').join('<br>')}<br>без запаса ${dN} шт · ${f2(dA)} м²</div></span><b class="num">${dNr} шт</b></div>
-  <div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span>Пол · ${esc(k.tf)}<div class="hint">${f2(F)} м² · без запаса ${fN0} шт</div></span><b class="num">${fN} шт</b></div>
+  <div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span>Стены обычные · ${esc(k.tw)}<div class="hint">${f2(W)} − дверь ${f2(door)} − декор ${f2(dA)}${oth?' − прочее '+f2(oth):''} = ${f2(pA)} м² · с запасом ${pN} шт</div></span><b class="num">${pN0} шт</b></div>
+  <div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span>Декор<div class="hint">${dr.map(r=>esc(r.n)+': '+f2(r.l)+'×'+f2(r.h)+' м = '+r.L.c+'×'+r.L.r+' = '+r.L.n+' шт').join('<br>')}<br>${f2(dA)} м² · с запасом ${dNr} шт</div></span><b class="num">${dN} шт</b></div>
+  <div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span>Пол · ${esc(k.tf)}<div class="hint">${f2(F)} м² · с запасом ${fN} шт</div></span><b class="num">${fN0} шт</b></div>
   <div style="margin-top:6px">${cpBtn(txt)}</div></div>
-  <div class="card"><h3>Как считается</h3><div class="hint">Декор — по раскладке плитками (колонки × ряды, выбирается лучший поворот), запас добавляется к итогу. Обычные стены и пол — по площади. Дверь вычитается из обычной стены.</div></div>`}
+  <div class="card"><h3>Как считается</h3><div class="hint">Декор — по раскладке плитками (колонки × ряды, выбирается лучший поворот), основное число — без запаса, с запасом — строкой ниже. Обычные стены и пол — по площади. Дверь вычитается из обычной стены.</div></div>`}
  if(c.sec==='tile'){const k=c.tile,res=nm(k.res)/100;let tm=0,tp=0;
   const rows=k.rows.map(r=>{const [a,b]=tileSz(r.t),area=Math.max(0,nm(r.a)*nm(r.b)*nm(r.k)-nm(r.o)),pcs=Math.ceil(area*(1+res)/(a*b));tm+=area*(1+res);tp+=pcs;return {n:r.n,area,need:area*(1+res),pcs,t:r.t}});
   const txt='*Расчёт кафеля* (запас '+f2(res*100,0)+'%)\n'+rows.map(r=>'• '+r.n+': '+f2(r.area)+' м² → с запасом '+f2(r.need)+' м², плитка '+r.t+' = *'+r.pcs+' шт*').join('\n')+'\n\n*Всего: '+f2(tm)+' м², '+tp+' шт*';
@@ -1038,7 +1040,7 @@ function render(keep){
   else if(S.tab==='tax')h=vTax();
   else if(S.tab==='goal')h=vGoal();
   else if(S.tab==='calc')h=vCalc();
-  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v143 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
+  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v144 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
   $('#app').innerHTML=h;
   $('#nav').innerHTML=TABS.map(t=>`<button class="${S.tab===t[0]||(S.tab==='newobj'&&t[0]==='objects')?'on':''}" data-act="tab" data-t="${t[0]}"><svg viewBox="0 0 24 24">${ICONS[t[2]]}</svg>${t[1]}</button>`).join('');
   window.scrollTo(0,keep?y:0);
