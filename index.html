@@ -185,7 +185,7 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 <button id="rfsh" type="button" title="Обновить приложение"><span>⟳</span></button>
 <div id="app"></div>
 <nav id="nav"></nav>
-<script src="data.enc.js?v=153"></script>
+<script src="data.enc.js?v=154"></script>
 <script>
 (function(){
 'use strict';
@@ -950,7 +950,7 @@ function calcIn(c){
   <div class="card"><h3>Расценки</h3><div class="grid2"><div><label>Обычный, ₸/м²</label>${numIn('ceil.rUse',k.rUse)}</div><div><label>Парящий, ₸/м (периметр)</label>${numIn('ceil.rFl',k.rFl)}</div><div><label>Трек, м</label>${numIn('ceil.trk',k.trk)}</div><div><label>Трек, ₸/м</label>${numIn('ceil.rTrk',k.rTrk)}</div><div><label>Споты, шт</label>${numIn('ceil.spots',k.spots)}</div><div><label>Споты, ₸/шт</label>${numIn('ceil.rSp',k.rSp)}</div><div><label>Вставка, ₸</label>${numIn('ceil.ins',k.ins)}</div></div></div>`}
  if(c.sec==='bath'){const k=c.bath;if(!k.hall)k.hall={l:3,w:1.35,t:'45x45'};return `<div class="card"><h3>Стены</h3><label>Длины стен, м (через + или пробел) — периметр</label><input data-cs="bath.w" inputmode="decimal" value="${esc(k.w)}"><div class="grid2"><div><label>Высота, м</label>${numIn('bath.h',k.h)}</div><div><label>Плитка на стены</label>${tsel('bath.tw',k.tw)}</div><div><label>Дверь: ширина, м</label>${numIn('bath.dw',k.dw)}</div><div><label>Дверь: высота, м</label>${numIn('bath.dh',k.dh)}</div></div><label>Ещё вычесть, м² (окно, ниша, под шкафом)</label>${numIn('bath.oth',k.oth)}</div>
   <div class="card"><h3>Декор (вычитается из стен)</h3>${k.dec.map((r,i)=>`<div style="border-top:1px solid var(--line);padding:8px 0"><input data-cs="bath.dec.${i}.n" value="${esc(r.n)}" style="margin-bottom:6px"><div style="display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:6px"><div><label>Ширина, м</label>${numIn('bath.dec.'+i+'.l',r.l)}</div><div><label>Высота, м</label>${numIn('bath.dec.'+i+'.h',r.h)}</div><div><label>Плитка</label>${tsel('bath.dec.'+i+'.t',r.t)}</div></div></div>`).join('')}<div style="display:flex;gap:8px;margin-top:8px"><button class="tab" data-act="badd">+ декор</button><button class="tab" data-act="bdel">− последний</button></div></div>
-  <div class="card"><h3>Пол</h3><label>Площадь, м² (число или формула 2,5*1,93 + 1,1*0,9)</label><input data-cs="bath.fl" inputmode="decimal" value="${esc(k.fl)}"><div class="grid2"><div><label>Плитка на пол</label>${tsel('bath.tf',k.tf)}</div><div><label>Запас, %</label>${numIn('bath.res',k.res)}</div></div></div>
+  <div class="card"><h3>Пол</h3><label>Пол: прямоугольники через + (длина*ширина), напр. 2,5*1,93 + 1,1*0,9</label><input data-cs="bath.fl" inputmode="decimal" value="${esc(k.fl)}"><div class="grid2"><div><label>Плитка на пол</label>${tsel('bath.tf',k.tf)}</div><div><label>Запас, %</label>${numIn('bath.res',k.res)}</div></div></div>
   <div class="card"><h3>Прихожая — пол</h3><div style="display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:6px"><div><label>Длина, м</label>${numIn('bath.hall.l',k.hall.l)}</div><div><label>Ширина, м</label>${numIn('bath.hall.w',k.hall.w)}</div><div><label>Плитка</label>${tsel('bath.hall.t',k.hall.t)}</div></div></div>`}
  if(c.sec==='tile'){const k=c.tile;return `<div class="card"><h3>Зоны</h3><div class="hint" style="margin-bottom:6px">Площадь = А × Б × кол-во − проёмы. Для стен: А — периметр, Б — высота.</div>${k.rows.map((r,i)=>`<div style="border-top:1px solid var(--line);padding:8px 0"><input data-cs="tile.rows.${i}.n" value="${esc(r.n)}" style="margin-bottom:6px"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"><div><label>А, м</label>${numIn('tile.rows.'+i+'.a',r.a)}</div><div><label>Б, м</label>${numIn('tile.rows.'+i+'.b',r.b)}</div><div><label>Кол-во</label>${numIn('tile.rows.'+i+'.k',r.k)}</div><div><label>Проёмы м²</label>${numIn('tile.rows.'+i+'.o',r.o)}</div></div><label>Размер плитки, см</label><select data-cs="tile.rows.${i}.t">${['120x60','60x60','60x30','45x45','30x30','30x60','Другой'].map(t=>`<option ${r.t===t?'selected':''}>${t}</option>`).join('')}</select></div>`).join('')}
   <div style="display:flex;gap:8px;margin-top:8px"><button class="tab" data-act="tadd">+ зона</button><button class="tab" data-act="tdel">− последняя</button></div><label>Запас, %</label>${numIn('tile.res',k.res)}</div>`}
@@ -961,6 +961,10 @@ function calcIn(c){
  return ''}
 function ev(s){let x=String(s==null?'':s).replace(/,/g,'.').replace(/;/g,'+').replace(/[^0-9.+\-*/() ]/g,'').trim().replace(/\s*([+\-*/()])\s*/g,'$1').replace(/\s+/g,'+');if(!x)return 0;try{const v=Function('"use strict";return ('+x+')')();return isFinite(v)&&v>0?v:0}catch(e){return 0}}
 function lay(l,h,t){const [a,b]=tileSz(t);if(l<=0||h<=0)return {n:0,c:0,r:0};const c1=Math.ceil(l/a-1e-9),r1=Math.ceil(h/b-1e-9),c2=Math.ceil(l/b-1e-9),r2=Math.ceil(h/a-1e-9);return c1*r1<=c2*r2?{n:c1*r1,c:c1,r:r1}:{n:c2*r2,c:c2,r:r2}}
+function flo(str,t){const x=String(str==null?'':str).replace(/,/g,'.');const parts=[];let A=0,n=0,pl=0;
+ x.split(/\s*[+;]\s*/).forEach(tm=>{if(!tm.trim())return;const m=tm.match(/^\s*(\d*\.?\d+)\s*[*×xх]\s*(\d*\.?\d+)\s*$/);
+  if(m){const a=+m[1],b=+m[2],L=lay(a,b,t);A+=a*b;n+=L.n;parts.push({a,b,L})}else{const v=ev(tm);pl+=v;A+=v}});
+ const [ta,tb]=tileSz(t);if(pl>0)n+=Math.ceil(pl/(ta*tb)-1e-9);return {A,n,parts,pl}}
 const TSZ=['120x60','60x60','60x30','45x45','30x30','30x60','Другой'];
 const tsel=(path,v)=>`<select data-cs="${path}">${TSZ.map(t=>`<option ${v===t?'selected':''}>${t}</option>`).join('')}</select>`;
 function tileSz(t){const m=/(\d+)x(\d+)/.exec(t);return m?[+m[1]/100,+m[2]/100]:[.6,.6]}
@@ -982,28 +986,28 @@ function calcOut(c){
   return `<div class="card"><h3>Результат</h3><div class="row"><span class="mut">Общая площадь</span><b class="num">${f2(area)} м²</b></div><div class="row"><span class="mut">Периметр парящего</span><b class="num">${f2(per)} м</b></div>${L.map(x=>`<div class="row" style="padding:5px 0;border-top:1px solid var(--line)"><span>${esc(x[0])}${x[1]?`<div class="hint">${esc(x[1])}</div>`:''}</span><b class="num">${money(x[2])}</b></div>`).join('')}<div class="row" style="padding:8px 0;border-top:2px solid var(--line)"><b>Итого</b><b class="num">${money(tot)}</b></div><div style="margin-top:6px">${cpBtn(txt)}</div></div>
   <div class="card"><h3>Материалы исполнителя</h3><div class="hint">Закупил Туржан сам: трек 8 м × 3 800, блок питания 2 × 4 500, лампа 60 см 8 × 1 700, соединитель 2 × 1 000, заглушка 4 × 250 — итого 56 000 ₸.</div></div>`}
  if(c.sec==='bath'){const k=c.bath;if(!k.hall)k.hall={l:3,w:1.35,t:'45x45'};const res=nm(k.res)/100,P=ev(k.w),h=nm(k.h),door=nm(k.dw)*nm(k.dh),oth=nm(k.oth);
-  const H=nm(k.hall.l)*nm(k.hall.w),[ha,hb]=tileSz(k.hall.t),hN=Math.ceil(H*(1+res)/(ha*hb)-1e-9),hN0=Math.ceil(H/(ha*hb)-1e-9),th=k.hall.t.replace('x','×');
+  const H=nm(k.hall.l)*nm(k.hall.w),HL=lay(nm(k.hall.l),nm(k.hall.w),k.hall.t),hN0=HL.n,hN=Math.ceil(hN0*(1+res)-1e-9),th=k.hall.t.replace('x','×');
   const dr=k.dec.map(r=>{const L=lay(nm(r.l),nm(r.h),r.t);return {n:r.n,a:nm(r.l)*nm(r.h),L,t:r.t,l:nm(r.l),h:nm(r.h)}});
   const dA=dr.reduce((s,r)=>s+r.a,0),dN=dr.reduce((s,r)=>s+r.L.n,0),dNr=Math.ceil(dN*(1+res)-1e-9);
   const W=P*h,pA=Math.max(0,W-door-dA-oth),[ta,tb]=tileSz(k.tw),pN=Math.ceil(pA*(1+res)/(ta*tb)-1e-9),pN0=Math.ceil(pA/(ta*tb)-1e-9);
-  const F=ev(k.fl),[fa,fb]=tileSz(k.tf),fN=Math.ceil(F*(1+res)/(fa*fb)-1e-9),fN0=Math.ceil(F/(fa*fb)-1e-9);
+  const FL=flo(k.fl,k.tf),F=FL.A,fN0=FL.n,fN=Math.ceil(fN0*(1+res)-1e-9);const fDet=FL.parts.map(r=>f2(r.a)+'×'+f2(r.b)+' м = '+r.L.c+'×'+r.L.r+' = '+r.L.n+' шт');if(FL.pl>0)fDet.push(f2(FL.pl)+' м² по площади');
   const by={};const addT=(t,n)=>{by[t]=(by[t]||0)+n};addT(k.tw,pN);addT(k.tw,dNr);addT(k.tf,fN);
   const tw=k.tw.replace('x','×'),tf=k.tf.replace('x','×');
   const txt='*🛁 Ванная — кафель*\nПериметр '+f2(P)+' × '+f2(h)+' м = '+f2(W)+' м²\n\n'
    +'*Стены '+tw+': '+pN0+' шт*\n'+f2(W)+' − '+f2(door)+' (дверь) − '+f2(dA)+(oth?' − '+f2(oth)+' (прочее)':'')+' = '+f2(pA)+' м²\n\n'
    +'*Декор '+tw+': '+dN+' шт*\n'+dr.map(r=>'▫️ '+f2(r.l)+'×'+f2(r.h)+' м — '+r.L.n+' шт').join('\n')+'\n\n'
-   +'*Пол ванной '+tf+': '+fN0+' шт*\n'+f2(F)+' м²\n\n'
-   +'*Прихожая, пол '+th+': '+hN0+' шт*\n'+f2(nm(k.hall.l))+' × '+f2(nm(k.hall.w))+' м = '+f2(H)+' м²\n\n'
+   +'*Пол ванной '+tf+': '+fN0+' шт*\n'+(fDet.length>1?fDet.map(x=>'▫️ '+x.replace(/ = \d+×\d+ = /,' — ')).join('\n'):f2(F)+' м² ('+fDet[0].replace(/^.* = (\d+)×(\d+) = (\d+) шт$/,'$1×$2 плиток')+')')+'\n\n'
+   +'*Прихожая, пол '+th+': '+hN0+' шт*\n'+f2(nm(k.hall.l))+' × '+f2(nm(k.hall.w))+' м = '+f2(H)+' м² ('+HL.c+'×'+HL.r+' плиток)\n\n'
    +'*ИТОГО*\n▫️ Стены обычные '+tw+': *'+pN0+' шт*\n▫️ Декор '+tw+': *'+dN+' шт*\n▫️ Пол ванной '+tf+': *'+fN0+' шт*\n▫️ Пол прихожей '+th+': *'+hN0+' шт*\n\n'
    +'*С запасом '+f2(res*100,0)+'%*\n▫️ Стены обычные: '+pN+' шт\n▫️ Декор: '+dNr+' шт\n▫️ Пол ванной: '+fN+' шт\n▫️ Пол прихожей: '+hN+' шт';
   return `<div class="card"><h3>Результат</h3>
   <div class="row" style="padding:6px 0"><span>Периметр<div class="hint">${f2(P)} м × ${f2(h)} м = ${f2(W)} м² стен</div></span><b class="num">${f2(P)} м</b></div>
   <div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span>Стены обычные · ${esc(k.tw)}<div class="hint">${f2(W)} − дверь ${f2(door)} − декор ${f2(dA)}${oth?' − прочее '+f2(oth):''} = ${f2(pA)} м² · с запасом ${pN} шт</div></span><b class="num">${pN0} шт</b></div>
   <div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span>Декор<div class="hint">${dr.map(r=>esc(r.n)+': '+f2(r.l)+'×'+f2(r.h)+' м = '+r.L.c+'×'+r.L.r+' = '+r.L.n+' шт').join('<br>')}<br>${f2(dA)} м² · с запасом ${dNr} шт</div></span><b class="num">${dN} шт</b></div>
-  <div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span>Пол ванной · ${esc(k.tf)}<div class="hint">${f2(F)} м² · с запасом ${fN} шт</div></span><b class="num">${fN0} шт</b></div>
-  <div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span>Прихожая, пол · ${esc(k.hall.t)}<div class="hint">${f2(nm(k.hall.l))} × ${f2(nm(k.hall.w))} м = ${f2(H)} м² · с запасом ${hN} шт</div></span><b class="num">${hN0} шт</b></div>
+  <div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span>Пол ванной · ${esc(k.tf)}<div class="hint">${f2(F)} м² · раскрой: ${fDet.join('; ')}<br>с запасом ${fN} шт</div></span><b class="num">${fN0} шт</b></div>
+  <div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span>Прихожая, пол · ${esc(k.hall.t)}<div class="hint">${f2(nm(k.hall.l))} × ${f2(nm(k.hall.w))} м = ${f2(H)} м² · раскрой ${HL.c}×${HL.r} = ${HL.n} шт<br>с запасом ${hN} шт</div></span><b class="num">${hN0} шт</b></div>
   <div style="margin-top:6px">${cpBtn(txt)}</div></div>
-  <div class="card"><h3>Как считается</h3><div class="hint">Декор — по раскладке плитками (колонки × ряды, выбирается лучший поворот), основное число — без запаса, с запасом — строкой ниже. Обычные стены и пол — по площади. Дверь вычитается из обычной стены.</div></div>`}
+  <div class="card"><h3>Как считается</h3><div class="hint">Декор — по раскладке плитками (колонки × ряды, выбирается лучший поворот), основное число — без запаса, с запасом — строкой ниже. Пол — раскроем: колонки × ряды (лишний кусок обрезается), для Г-образного пола пиши прямоугольники через «+»: 2,5*1,93 + 1,1*0,9. Обычные стены — по площади. Дверь вычитается из обычной стены.</div></div>`}
  if(c.sec==='tile'){const k=c.tile,res=nm(k.res)/100;let tm=0,tp=0;
   const rows=k.rows.map(r=>{const [a,b]=tileSz(r.t),area=Math.max(0,nm(r.a)*nm(r.b)*nm(r.k)-nm(r.o)),pcs=Math.ceil(area*(1+res)/(a*b));tm+=area*(1+res);tp+=pcs;return {n:r.n,area,need:area*(1+res),pcs,t:r.t}});
   const txt='*Расчёт кафеля* (запас '+f2(res*100,0)+'%)\n'+rows.map(r=>'• '+r.n+': '+f2(r.area)+' м² → с запасом '+f2(r.need)+' м², плитка '+r.t+' = *'+r.pcs+' шт*').join('\n')+'\n\n*Всего: '+f2(tm)+' м², '+tp+' шт*';
@@ -1046,7 +1050,7 @@ function render(keep){
   else if(S.tab==='tax')h=vTax();
   else if(S.tab==='goal')h=vGoal();
   else if(S.tab==='calc')h=vCalc();
-  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v153 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
+  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v154 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
   $('#app').innerHTML=h;
   $('#nav').innerHTML=TABS.map(t=>`<button class="${S.tab===t[0]||(S.tab==='newobj'&&t[0]==='objects')?'on':''}" data-act="tab" data-t="${t[0]}"><svg viewBox="0 0 24 24">${ICONS[t[2]]}</svg>${t[1]}</button>`).join('');
   window.scrollTo(0,keep?y:0);
