@@ -185,7 +185,7 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 <button id="rfsh" type="button" title="Обновить приложение"><span>⟳</span></button>
 <div id="app"></div>
 <nav id="nav"></nav>
-<script src="data.enc.js?v=151"></script>
+<script src="data.enc.js?v=152"></script>
 <script>
 (function(){
 'use strict';
@@ -1028,10 +1028,10 @@ let NAVK=null,NAVR=false;
 function navSnap(){let sec='';try{sec=cs().sec||''}catch(e){}return {tab:S.tab,obj:S.obj,otab:S.otab,of:S.of,os:S.os,es:S.exp.scope,eb:S.exp.by,ed:S.exp.drill,mg:S.mat.g,ms:S.mat.s||'',asub:S.ana.sub,ay:S.ana.year,sec}}
 function navSync(){try{const sn=navSnap(),k=JSON.stringify(sn);if(NAVK===null){history.replaceState({n:sn},'');NAVK=k;return}
   if(k!==NAVK){NAVK=k;if(!NAVR)history.pushState({n:sn},'')}NAVR=false}catch(e){}}
+function navApply(n){S.tab=n.tab;S.obj=n.obj;S.otab=n.otab;S.of=n.of;S.os=n.os;S.exp.scope=n.es;S.exp.by=n.eb;S.exp.drill=n.ed;S.mat.g=n.mg;S.mat.s=n.ms;S.ana.sub=n.asub;S.ana.year=n.ay;
+  try{cs().sec=n.sec}catch(_){}}
 window.addEventListener('popstate',e=>{const n=e.state&&e.state.n;if(!n)return;
-  S.tab=n.tab;S.obj=n.obj;S.otab=n.otab;S.of=n.of;S.os=n.os;S.exp.scope=n.es;S.exp.by=n.eb;S.exp.drill=n.ed;S.mat.g=n.mg;S.mat.s=n.ms;S.ana.sub=n.asub;S.ana.year=n.ay;
-  try{cs().sec=n.sec}catch(_){}
-  NAVR=true;NAVK=JSON.stringify(n);render()});
+  navApply(n);NAVR=true;NAVK=JSON.stringify(n);render()});
 function render(keep){
   const y=window.scrollY;let h;
   if(S.tab==='newobj')h=vNewObj();
@@ -1042,7 +1042,7 @@ function render(keep){
   else if(S.tab==='tax')h=vTax();
   else if(S.tab==='goal')h=vGoal();
   else if(S.tab==='calc')h=vCalc();
-  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v151 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
+  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v152 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
   $('#app').innerHTML=h;
   $('#nav').innerHTML=TABS.map(t=>`<button class="${S.tab===t[0]||(S.tab==='newobj'&&t[0]==='objects')?'on':''}" data-act="tab" data-t="${t[0]}"><svg viewBox="0 0 24 24">${ICONS[t[2]]}</svg>${t[1]}</button>`).join('');
   window.scrollTo(0,keep?y:0);
@@ -1371,7 +1371,9 @@ async function decrypt(pin){
 }
 function startApp(data){
   D=data;RULES=(D.rules||[]).map(r=>({rx:new RegExp(r[0],'i'),g:r[1],s:r[2],t:r[3],y:r[4]}));
-  $('#cover').classList.add('hide');render();
+  $('#cover').classList.add('hide');
+  let ry=0;try{const r=JSON.parse(localStorage.getItem('fl.restore')||'null');localStorage.removeItem('fl.restore');if(r&&r.n&&Date.now()-r.t<60000){navApply(r.n);ry=r.y||0}}catch(_){}
+  render();if(ry)setTimeout(()=>window.scrollTo(0,ry),60);
 }
 let buf='',busy=false;
 function paint(){document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('f',i<buf.length))}
@@ -1401,7 +1403,7 @@ drawSky();
   let pin=null;try{pin=sessionStorage.getItem('fl.pin')||localStorage.getItem('fl.pin')}catch(_){}
   if(pin&&window.crypto&&crypto.subtle){try{const data=await decrypt(pin);startApp(data);}catch(e){try{sessionStorage.removeItem('fl.pin');localStorage.removeItem('fl.pin')}catch(_){}}}
   if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-  document.getElementById('rfsh').addEventListener('click',async e=>{const b=e.currentTarget;b.classList.add('spin');
+  document.getElementById('rfsh').addEventListener('click',async e=>{const b=e.currentTarget;b.classList.add('spin');try{localStorage.setItem('fl.restore',JSON.stringify({n:navSnap(),y:window.scrollY,t:Date.now()}))}catch(_){}
    try{if('serviceWorker' in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(_){}
    location.replace(location.pathname+'?r='+Date.now())})
 })();
