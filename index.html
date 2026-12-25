@@ -28,8 +28,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 h1,h2,h3{margin:0;font-weight:700}
 #app{max-width:780px;margin:0 auto;padding:16px 16px 24px}
 #rfsh{position:fixed;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:30;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(255,252,243,.94);color:var(--em);font-size:18px;line-height:1;font-family:inherit;box-shadow:var(--shadow);cursor:pointer;display:flex;align-items:center;justify-content:center}
+#rfsh.inrow{position:static;flex:none;margin-left:8px;width:34px;height:34px}
+.top>:first-child{margin-right:auto}
 #rfsh:active{transform:scale(.95)}#rfsh.spin span{display:inline-block;animation:rf .7s linear infinite}@keyframes rf{to{transform:rotate(360deg)}}
-.top{display:flex;align-items:center;justify-content:space-between;margin:2px 0 16px;padding-right:42px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:2px 0 16px}
 .brand{font-family:var(--serif);font-size:25px;letter-spacing:.1px;font-weight:600}
 .brand b{color:var(--gold);font-style:italic;font-weight:600}
 .sub{color:var(--mut);font-size:13px}
@@ -185,7 +187,7 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 <button id="rfsh" type="button" title="Обновить приложение"><span>⟳</span></button>
 <div id="app"></div>
 <nav id="nav"></nav>
-<script src="data.enc.js?v=156"></script>
+<script src="data.enc.js?v=157"></script>
 <script>
 (function(){
 'use strict';
@@ -570,8 +572,8 @@ function rowCopy(i,on){
   return '• '+i.n+q+'\n_'+(i.o||on||'')+(i.d?' · '+fdate(i.d):'')+'_';
 }
 function vMaterials(oid){
-  const M=oid?S.omat:S.mat,P=allPurchases().filter(i=>i.y!=='work'&&i.y!=='delivery'&&(!oid||i.oid===oid));
-  const cntTag={};P.forEach(i=>{if(!i.x)cntTag[i.t]=(cntTag[i.t]||0)+1});
+  const M=oid?S.omat:S.mat,Pall=allPurchases().filter(i=>!oid||i.oid===oid),P0=Pall.filter(i=>i.y!=='work'&&i.y!=='delivery'),P=M.dt?Pall:P0;
+  const cntTag={};P0.forEach(i=>{if(!i.x)cntTag[i.t]=(cntTag[i.t]||0)+1});
   const pop=Object.keys(cntTag).filter(t=>cntTag[t]>=(oid?2:3)).sort((a,b)=>cntTag[b]-cntTag[a]).slice(0,18);
   let h=(oid?'':`<div class="top"><div><div class="brand">Материалы</div><div class="sub">история цен: сколько и за сколько покупали</div></div></div>`)+`
   <div style="position:relative;margin-bottom:10px"><input id="mq" placeholder="Поиск: ротбонд, иранский, кафель*клей…" value="${esc(M.q)}" style="margin-bottom:0;padding-right:44px" autocomplete="off">${M.q?`<button data-act="mqclr" aria-label="Очистить" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:var(--bg2);color:var(--mut);font-size:20px;line-height:1;cursor:pointer">×</button>`:''}</div>
@@ -584,9 +586,9 @@ function vMaterials(oid){
     const tm=norm(M.q).split(/\s+/).filter(Boolean).map(t=>new RegExp(t.replace(/[.+?^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*')));
     const L=P.filter(i=>!i.x&&(!M.g||i.g===M.g)&&(!M.s||i.s===M.s)&&tm.every(r=>r.test(norm(i.n+' '+i.t+' '+i.s+' '+i.g)))).sort((a,b)=>(b.d||'').localeCompare(a.d||'')||b.ord-a.ord);
     const dated=L.filter(i=>i.d).length;
-    h+=`<div class="hint" style="margin:4px 0 8px">${L.length} покупок · ${money(L.reduce((x,i)=>x+i.a,0))}${L.length>dated?` · без даты: ${L.length-dated} (внизу)`:''}</div>`;
+    h+=`<div class="hint" style="margin:4px 0 8px">${L.length} записей · ${money(L.reduce((x,i)=>x+i.a,0))}${L.length>dated?` · без даты: ${L.length-dated} (внизу)`:''}</div>`;
     let last='';
-    h+=L.slice(0,150).map(i=>{const k=i.d?fdate(i.d):'Без даты';const hd=k!==last?`<div class="h2" style="margin:12px 0 4px">${k}</div>`:'';last=k;return hd+`<div style="padding:7px 0;border-top:1px solid var(--line)${oid?'':';cursor:pointer'}"${oid?'':` data-act="itemgo" data-id="${i.oid}" data-g="${esc(i.g)}" data-s="${esc(i.s)}"`}><div class="row"><span class="grow">${esc(i.n)}</span><span class="num">${money(i.a)}</span><button class="cpi" type="button" aria-label="Копировать" data-cpt="${esc(rowCopy(i))}">⧉</button></div><div class="hint">${oid?'':esc(i.o)+' › '}${esc(i.g)} › ${esc(i.s)}${i.q?` · ${i.q} ${esc(i.u||'')} × ${money(i.p)}`:''}</div></div>`}).join('')||'<div class="mut">Ничего не найдено</div>';
+    h+=L.slice(0,150).map(i=>{const k=i.d?fdate(i.d):'Без даты';const hd=k!==last?`<div class="h2" style="margin:12px 0 4px">${k}</div>`:'';last=k;return hd+`<div style="padding:7px 0;border-top:1px solid var(--line)${oid?'':';cursor:pointer'}"${oid?'':` data-act="itemgo" data-id="${i.oid}" data-g="${esc(i.g)}" data-s="${esc(i.s)}"`}><div class="row"><span class="grow">${esc(i.n)}</span><span class="num">${money(i.a)}</span><button class="cpi" type="button" aria-label="Копировать" data-cpt="${esc(rowCopy(i))}">⧉</button></div><div class="hint">${oid?'':esc(i.o)+' › '}${esc(i.g)} › ${esc(i.s)}${i.q?` · ${i.q} ${esc(i.u||'')} × ${money(i.p)}`:''}${i.y&&i.y!=='material'?` · <b>${esc(TYPES[i.y]||i.y)}</b>`:''}</div></div>`}).join('')||'<div class="mut">Ничего не найдено</div>';
     if(L.length>150)h+=`<div class="hint">Показаны 150 последних — уточните поиск или группу.</div>`;
     return h;
   }
@@ -960,7 +962,12 @@ function calcIn(c){
   <div class="card"><div class="grid2"><div><label>Длина штуки, м</label>${numIn('plin.len',k.len)}</div><div><label>Ширина проёма, м</label>${numIn('plin.door',k.door)}</div><div><label>Запас, %</label>${numIn('plin.res',k.res)}</div><div><label>Углов/заглушек, шт</label>${numIn('plin.corn',k.corn)}</div></div></div>`}
  return ''}
 function ev(s){let x=String(s==null?'':s).replace(/,/g,'.').replace(/;/g,'+').replace(/[^0-9.+\-*/() ]/g,'').trim().replace(/\s*([+\-*/()])\s*/g,'$1').replace(/\s+/g,'+');if(!x)return 0;try{const v=Function('"use strict";return ('+x+')')();return isFinite(v)&&v>0?v:0}catch(e){return 0}}
-function lay(l,h,t){const [a,b]=tileSz(t);if(l<=0||h<=0)return {n:0,c:0,r:0};const c1=Math.ceil(l/a-1e-9),r1=Math.ceil(h/b-1e-9),c2=Math.ceil(l/b-1e-9),r2=Math.ceil(h/a-1e-9);return c1*r1<=c2*r2?{n:c1*r1,c:c1,r:r1}:{n:c2*r2,c:c2,r:r2}}
+function lay1(l,h,a,b){const e=1e-9,cF=Math.floor(l/a+e),rl=l-cF*a,rF=Math.floor(h/b+e),rw=h-rF*b,hl=rl>1e-6,hw=rw>1e-6;let n=cF*rF;
+ if(hl&&rF>0)n+=Math.ceil(rF/Math.max(1,Math.floor(a/rl+e)));
+ if(hw&&cF>0)n+=Math.ceil(cF/Math.max(1,Math.floor(b/rw+e)));
+ if(hl&&hw)n+=1;if(n===0)n=1;
+ return {n,c:Math.ceil(l/a-1e-6),r:Math.ceil(h/b-1e-6)}}
+function lay(l,h,t){const [a,b]=tileSz(t);if(l<=0||h<=0)return {n:0,c:0,r:0};const x=lay1(l,h,a,b),y=lay1(l,h,b,a);return x.n<=y.n?x:y}
 function flo(str,t){const x=String(str==null?'':str).replace(/,/g,'.');const parts=[];let A=0,n=0,pl=0;
  x.split(/\s*[+;]\s*/).forEach(tm=>{if(!tm.trim())return;const m=tm.match(/^\s*(\d*\.?\d+)\s*[*×xх]\s*(\d*\.?\d+)\s*$/);
   if(m){const a=+m[1],b=+m[2],L=lay(a,b,t);A+=a*b;n+=L.n;parts.push({a,b,L})}else{const v=ev(tm);pl+=v;A+=v}});
@@ -990,13 +997,13 @@ function calcOut(c){
   const dr=k.dec.map(r=>{const L=lay(nm(r.l),nm(r.h),r.t);return {n:r.n,a:nm(r.l)*nm(r.h),L,t:r.t,l:nm(r.l),h:nm(r.h)}});
   const dA=dr.reduce((s,r)=>s+r.a,0),dN=dr.reduce((s,r)=>s+r.L.n,0),dNr=Math.ceil(dN*(1+res)-1e-9);
   const W=P*h,pA=Math.max(0,W-door-dA-oth),[ta,tb]=tileSz(k.tw),pN=Math.ceil(pA*(1+res)/(ta*tb)-1e-9),pN0=Math.ceil(pA/(ta*tb)-1e-9);
-  const FL=flo(k.fl,k.tf),F=FL.A,fN0=FL.n,fN=Math.ceil(fN0*(1+res)-1e-9);const fDet=FL.parts.map(r=>f2(r.a)+'×'+f2(r.b)+' м = '+r.L.c+'×'+r.L.r+' = '+r.L.n+' шт');if(FL.pl>0)fDet.push(f2(FL.pl)+' м² по площади');
+  const FL=flo(k.fl,k.tf),F=FL.A,fN0=FL.n,fN=Math.ceil(fN0*(1+res)-1e-9);const fDet=FL.parts.map(r=>f2(r.a)+'×'+f2(r.b)+' м = '+r.L.c+'×'+r.L.r+(r.L.n<r.L.c*r.L.r?' → '+r.L.n+' с подрезкой':'')+' = '+r.L.n+' шт');if(FL.pl>0)fDet.push(f2(FL.pl)+' м² по площади');
   const by={};const addT=(t,n)=>{by[t]=(by[t]||0)+n};addT(k.tw,pN);addT(k.tw,dNr);addT(k.tf,fN);
   const tw=k.tw.replace('x','×'),tf=k.tf.replace('x','×');
   const txt='*🛁 Ванная — кафель*\nПериметр '+f2(P)+' × '+f2(h)+' м = '+f2(W)+' м²\n\n'
    +'*Стены '+tw+': '+pN0+' шт*\n'+f2(W)+' − '+f2(door)+' (дверь) − '+f2(dA)+(oth?' − '+f2(oth)+' (прочее)':'')+' = '+f2(pA)+' м²\n\n'
    +'*Декор '+tw+': '+dN+' шт*\n'+dr.map(r=>'▫️ '+f2(r.l)+'×'+f2(r.h)+' м — '+r.L.n+' шт').join('\n')+'\n\n'
-   +'*Пол ванной '+tf+': '+fN0+' шт*\n'+(fDet.length>1?fDet.map(x=>'▫️ '+x.replace(/ = \d+×\d+ = /,' — ')).join('\n'):f2(F)+' м² ('+fDet[0].replace(/^.* = (\d+)×(\d+) = (\d+) шт$/,'$1×$2 плиток')+')')+'\n\n'
+   +'*Пол ванной '+tf+': '+fN0+' шт*\n'+(fDet.length>1?fDet.map(x=>'▫️ '+x.replace(/ = \d+×\d+( → \d+ с подрезкой)? = /,' — ')).join('\n'):f2(F)+' м² ('+fDet[0].replace(/^.* = (\d+)×(\d+)( → \d+ с подрезкой)? = (\d+) шт$/,'$1×$2 плиток')+')')+'\n\n'
    +'*Прихожая, пол '+th+': '+hN0+' шт*\n'+f2(nm(k.hall.l))+' × '+f2(nm(k.hall.w))+' м = '+f2(H)+' м² ('+HL.c+'×'+HL.r+' плиток)\n\n'
    +'*ИТОГО*\n▫️ Стены обычные '+tw+': *'+pN0+' шт*\n▫️ Декор '+tw+': *'+dN+' шт*\n▫️ Пол ванной '+tf+': *'+fN0+' шт*\n▫️ Пол прихожей '+th+': *'+hN0+' шт*\n\n'
    +'*С запасом '+f2(res*100,0)+'%*\n▫️ Стены обычные: '+pN+' шт\n▫️ Декор: '+dNr+' шт\n▫️ Пол ванной: '+fN+' шт\n▫️ Пол прихожей: '+hN+' шт';
@@ -1005,9 +1012,9 @@ function calcOut(c){
   <div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span>Стены обычные · ${esc(k.tw)}<div class="hint">${f2(W)} − дверь ${f2(door)} − декор ${f2(dA)}${oth?' − прочее '+f2(oth):''} = ${f2(pA)} м² · с запасом ${pN} шт</div></span><b class="num">${pN0} шт</b></div>
   <div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span>Декор<div class="hint">${dr.map(r=>esc(r.n)+': '+f2(r.l)+'×'+f2(r.h)+' м = '+r.L.c+'×'+r.L.r+' = '+r.L.n+' шт').join('<br>')}<br>${f2(dA)} м² · с запасом ${dNr} шт</div></span><b class="num">${dN} шт</b></div>
   <div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span>Пол ванной · ${esc(k.tf)}<div class="hint">${f2(F)} м² · раскрой: ${fDet.join('; ')}<br>с запасом ${fN} шт</div></span><b class="num">${fN0} шт</b></div>
-  <div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span>Прихожая, пол · ${esc(k.hall.t)}<div class="hint">${f2(nm(k.hall.l))} × ${f2(nm(k.hall.w))} м = ${f2(H)} м² · раскрой ${HL.c}×${HL.r} = ${HL.n} шт<br>с запасом ${hN} шт</div></span><b class="num">${hN0} шт</b></div>
+  <div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span>Прихожая, пол · ${esc(k.hall.t)}<div class="hint">${f2(nm(k.hall.l))} × ${f2(nm(k.hall.w))} м = ${f2(H)} м² · раскрой ${HL.c}×${HL.r}${HL.n<HL.c*HL.r?' → '+HL.n+' с подрезкой':''} = ${HL.n} шт<br>с запасом ${hN} шт</div></span><b class="num">${hN0} шт</b></div>
   <div style="margin-top:6px">${cpBtn(txt)}</div></div>
-  <div class="card"><h3>Как считается</h3><div class="hint">Декор — по раскладке плитками (колонки × ряды, выбирается лучший поворот), основное число — без запаса, с запасом — строкой ниже. Пол — раскроем: колонки × ряды (лишний кусок обрезается), для Г-образного пола пиши прямоугольники через «+»: 2,5*1,93 + 1,1*0,9. Обычные стены — по площади. Дверь вычитается из обычной стены.</div></div>`}
+  <div class="card"><h3>Как считается</h3><div class="hint">Декор — по раскладке плитками (целые + подрезка, лучший поворот), основное число — без запаса, с запасом — строкой ниже. Пол — раскроем: целые плитки + подрезка по краю; если остаток от плитки не меньше нужного куска (например, нужен кусок ≤ половины плитки), из одной плитки идёт два куска, для Г-образного пола пиши прямоугольники через «+»: 2,5*1,93 + 1,1*0,9. Обычные стены — по площади. Дверь вычитается из обычной стены.</div></div>`}
  if(c.sec==='tile'){const k=c.tile,res=nm(k.res)/100;let tm=0,tp=0;
   const rows=k.rows.map(r=>{const [a,b]=tileSz(r.t),area=Math.max(0,nm(r.a)*nm(r.b)*nm(r.k)-nm(r.o)),pcs=Math.ceil(area*(1+res)/(a*b));tm+=area*(1+res);tp+=pcs;return {n:r.n,area,need:area*(1+res),pcs,t:r.t}});
   const txt='*Расчёт кафеля* (запас '+f2(res*100,0)+'%)\n'+rows.map(r=>'• '+r.n+': '+f2(r.area)+' м² → с запасом '+f2(r.need)+' м², плитка '+r.t+' = *'+r.pcs+' шт*').join('\n')+'\n\n*Всего: '+f2(tm)+' м², '+tp+' шт*';
@@ -1034,7 +1041,9 @@ document.addEventListener('change',e=>{const t=e.target;if(S.tab==='calc'&&t.dat
 const TABS=[['home','Обзор','home'],['objects','Объекты','objects'],['exp','Расходы','exp'],['tax','Налоги','tax'],['mat','Материалы','mat'],['ana','Анализ','ana'],['goal','Цель','goal'],['calc','Расчёты','calc']];
 let NAVK=null,NAVR=false;
 function navSnap(){let sec='';try{sec=cs().sec||''}catch(e){}return {tab:S.tab,obj:S.obj,otab:S.otab,of:S.of,os:S.os,es:S.exp.scope,eb:S.exp.by,ed:S.exp.drill,mg:S.mat.g,ms:S.mat.s||'',asub:S.ana.sub,ay:S.ana.year,sec}}
-function navSync(){try{const sn=navSnap(),k=JSON.stringify(sn);if(NAVK===null){history.replaceState({n:sn},'');NAVK=k;return}
+function navStore(){try{sessionStorage.setItem('fl.nav',JSON.stringify({n:navSnap(),y:window.scrollY}))}catch(_){}}
+window.addEventListener('pagehide',navStore);document.addEventListener('visibilitychange',()=>{if(document.hidden)navStore()});let _st;window.addEventListener('scroll',()=>{clearTimeout(_st);_st=setTimeout(navStore,250)},{passive:true});
+function navSync(){try{navStore();const sn=navSnap(),k=JSON.stringify(sn);if(NAVK===null){history.replaceState({n:sn},'');NAVK=k;return}
   if(k!==NAVK){NAVK=k;if(!NAVR)history.pushState({n:sn},'')}NAVR=false}catch(e){}}
 function navApply(n){S.tab=n.tab;S.obj=n.obj;S.otab=n.otab;S.of=n.of;S.os=n.os;S.exp.scope=n.es;S.exp.by=n.eb;S.exp.drill=n.ed;S.mat.g=n.mg;S.mat.s=n.ms;S.ana.sub=n.asub;S.ana.year=n.ay;
   try{cs().sec=n.sec}catch(_){}}
@@ -1050,8 +1059,10 @@ function render(keep){
   else if(S.tab==='tax')h=vTax();
   else if(S.tab==='goal')h=vGoal();
   else if(S.tab==='calc')h=vCalc();
-  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v156 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
+  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v157 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
+  {const rb=document.getElementById('rfsh');if(rb){rb.classList.remove('inrow');document.body.appendChild(rb)}}
   $('#app').innerHTML=h;
+  {const rb=document.getElementById('rfsh'),tp=document.querySelector('#app .top');if(rb&&tp){tp.appendChild(rb);rb.classList.add('inrow')}}
   $('#nav').innerHTML=TABS.map(t=>`<button class="${S.tab===t[0]||(S.tab==='newobj'&&t[0]==='objects')?'on':''}" data-act="tab" data-t="${t[0]}"><svg viewBox="0 0 24 24">${ICONS[t[2]]}</svg>${t[1]}</button>`).join('');
   window.scrollTo(0,keep?y:0);
   navSync();
@@ -1380,7 +1391,7 @@ async function decrypt(pin){
 function startApp(data){
   D=data;RULES=(D.rules||[]).map(r=>({rx:new RegExp(r[0],'i'),g:r[1],s:r[2],t:r[3],y:r[4]}));
   $('#cover').classList.add('hide');
-  let ry=0;try{const r=JSON.parse(localStorage.getItem('fl.restore')||'null');localStorage.removeItem('fl.restore');if(r&&r.n&&Date.now()-r.t<60000){navApply(r.n);ry=r.y||0}}catch(_){}
+  let ry=0;try{const r=JSON.parse(sessionStorage.getItem('fl.nav')||'null');if(r&&r.n){navApply(r.n);ry=r.y||0}}catch(_){}
   render();if(ry)setTimeout(()=>window.scrollTo(0,ry),60);
 }
 let buf='',busy=false;
@@ -1411,7 +1422,7 @@ drawSky();
   let pin=null;try{pin=sessionStorage.getItem('fl.pin')||localStorage.getItem('fl.pin')}catch(_){}
   if(pin&&window.crypto&&crypto.subtle){try{const data=await decrypt(pin);startApp(data);}catch(e){try{sessionStorage.removeItem('fl.pin');localStorage.removeItem('fl.pin')}catch(_){}}}
   if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-  document.getElementById('rfsh').addEventListener('click',async e=>{const b=e.currentTarget;b.classList.add('spin');try{localStorage.setItem('fl.restore',JSON.stringify({n:navSnap(),y:window.scrollY,t:Date.now()}))}catch(_){}
+  document.getElementById('rfsh').addEventListener('click',async e=>{const b=e.currentTarget;b.classList.add('spin');navStore();
    try{if('serviceWorker' in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(_){}
    location.replace(location.pathname+'?r='+Date.now())})
 })();
