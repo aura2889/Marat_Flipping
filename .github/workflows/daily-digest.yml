@@ -1,7 +1,7 @@
 name: Ежедневная сводка в WhatsApp
 on:
   schedule:
-    - cron: '0 5 * * *'   # 05:00 UTC = 10:00 по Актау (UTC+5)
+        - cron: '40 23 * * *'   # 23:40 UTC = 04:40 по Актау)
   workflow_dispatch:
     inputs:
       date:
