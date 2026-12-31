@@ -222,7 +222,7 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 <button id="rfsh" type="button" title="Обновить приложение"><span>⟳</span></button>
 <div id="app"></div>
 <nav id="nav"></nav>
-<script src="data.enc.js?v=175"></script>
+<script src="data.enc.js?v=176"></script>
 <script>
 (function(){
 'use strict';
@@ -1116,7 +1116,7 @@ function waterfall(o,c){
 function scenarios(o,c){
   if(o.status==='sold'||c.buy==null)return '';
   const plan=num((o.deal||{}).sellPlan);
-  const d=o.deal||{},bD=c.bD!=null?c.bD:c.buy,R=c.total+(c.extra||0);
+  const d=o.deal||{},bD=c.bD!=null?c.bD:c.buy,est=num(d.repairEst),Rr=Math.max(est||0,c.total),R=Rr+(c.extra||0);
   const mt=num(d.marginT)!=null?num(d.marginT):4e6;
   const ms=[...new Set([0,2e6,mt,mt+2e6])].sort((a,b)=>a-b);
   const up=x=>Math.ceil(x/1e5)*1e5;
@@ -1126,7 +1126,7 @@ function scenarios(o,c){
     return {M,pr,rl,tx,mg,roi:cost?mg/cost:null,sqm:c.area?pr/c.area:null};
   });
   if(plan){const rl=rlFor(plan),tx=Math.max(0,Math.round(TAX_RATE*(plan-bD))),cost=c.buy+R+rl+tx,mg=plan-cost;rows.push({M:'plan',pr:plan,rl,tx,mg,roi:cost?mg/cost:null,sqm:c.area?plan/c.area:null})}
-  return `<div class="card"><h3>Сценарии продажи</h3><div class="hint" style="margin-bottom:8px">Что получится при разной цене. Расчёт по текущим расходам (${money(c.total)}), риелтор по шкале, налог 10% с разницы ДКП (покупка в ДКП ${money(bD)}).</div>
+  return `<div class="card"><h3>Сценарии продажи</h3><div class="hint" style="margin-bottom:8px">Что получится при разной цене. Ремонт в расчёте: <b>${money(Rr)}</b> (${est&&est>=c.total?'оценка ремонта; уже потрачено '+money(c.total):'потрачено; оценка не задана или меньше факта'}). Риелтор по шкале, налог 10% с разницы ДКП (покупка в ДКП ${money(bD)}).</div>
   <div class="scn">${rows.map(r=>`<div class="sc ${r.M===0?'be':''} ${r.M===mt||r.M==='plan'?'tg':''}"><div class="st">${r.M==='plan'?'Ваш план':r.M===0?'Безубыток':r.M===mt?'Целевая маржа':'Маржа от '+mln1(r.M)}</div><div class="sp num">${money(r.pr)}</div><div class="row"><span>Прибыль</span><span class="num ${r.mg>=0?'good':'bad'}"><b>${sm2(r.mg)}</b></span></div><div class="row"><span>ROI</span><span class="num">${pc1(r.roi)}</span></div><div class="row"><span>Риелтор + налог</span><span class="num">${money(r.rl+r.tx)}</span></div>${r.sqm?`<div class="row"><span>Цена за м²</span><span class="num">${money(r.sqm)}</span></div>`:''}</div>`).join('')}</div></div>`;
 }
 function objHero(o,c){
@@ -1169,7 +1169,7 @@ function render(keep){
   else if(S.tab==='tax')h=vTax();
   else if(S.tab==='goal')h=vGoal();
   else if(S.tab==='calc')h=vCalc();
-  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v175 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
+  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v176 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
   {const rb=document.getElementById('rfsh');if(rb){rb.classList.remove('inrow');document.body.appendChild(rb)}}
   $('#app').innerHTML=h;
   {const rb=document.getElementById('rfsh'),tp=document.querySelector('#app .top');if(rb&&tp){tp.appendChild(rb);rb.classList.add('inrow')}}
