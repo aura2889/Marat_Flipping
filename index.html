@@ -160,6 +160,109 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 #cover .z>*{animation:rise .8s both}
 #cover .z>*:nth-child(2){animation-delay:.1s}#cover .z>*:nth-child(3){animation-delay:.2s}#cover .z>*:nth-child(4){animation-delay:.3s}
 @media (max-height:700px){#cover .quote,#cover .three{display:none}.pad button{height:48px}}
+/* ===== NEW DESIGN ===== */
+.uisw{display:flex;align-items:center;gap:6px;margin:-6px 0 14px;font-size:13px;color:var(--mut)}
+.uisw span{margin-right:auto;font-weight:600}
+.uisw button{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:99px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.uisw button.on{background:var(--em);border-color:var(--em);color:#fff}
+html[data-ui=new]{--bg:#f6f2e8;--card:#fff;--line:#ebe4d2;--radius:16px;--shadow:0 1px 2px rgba(23,38,31,.05),0 8px 24px -16px rgba(23,60,45,.22)}
+html[data-ui=new] body{background:var(--bg);font-variant-numeric:tabular-nums;font-size:15px;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+html[data-ui=new] .brand{font-family:var(--sans);font-weight:800;font-size:24px;letter-spacing:-.4px}
+html[data-ui=new] .brand b{font-style:normal;color:var(--gold)}
+html[data-ui=new] .h2{font-family:var(--sans);font-size:12.5px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:var(--em);margin:26px 0 10px}
+html[data-ui=new] .h2:after{background:var(--line)}
+html[data-ui=new] .card{box-shadow:var(--shadow);border-color:var(--line);padding:16px}
+html[data-ui=new] .card h3{font-size:12.5px;letter-spacing:1px;text-transform:uppercase;color:var(--mut);font-weight:800;margin-bottom:12px}
+html[data-ui=new] .num{font-variant-numeric:tabular-nums}
+html[data-ui=new] .hint{font-size:12.5px}
+html[data-ui=new] td,html[data-ui=new] th{font-size:14.5px}
+html[data-ui=new] th{font-size:12px}
+html[data-ui=new] nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.94);box-shadow:0 14px 34px -14px rgba(15,74,55,.45);padding-bottom:0;overflow:hidden}
+html[data-ui=new] nav button{font-size:10px}
+html[data-ui=new] nav button.on{color:var(--em);background:linear-gradient(180deg,rgba(15,74,55,.0),rgba(15,74,55,.07))}
+html[data-ui=new] .tab{font-size:14px}
+html[data-ui=new] .chip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:3px 10px}
+html[data-ui=new] .chip:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+html[data-ui=new] .btn{box-shadow:none}
+.hero2{border-radius:20px;padding:20px 18px 16px;color:#fff;background:linear-gradient(135deg,#145c44 0%,#0f4a37 60%,#0b3a2b 100%);border:1px solid #0b3a2b;position:relative;overflow:hidden;cursor:pointer;box-shadow:0 18px 36px -22px rgba(11,58,43,.9)}
+.hero2:after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.hero2 .l{font-size:12.5px;letter-spacing:1.2px;text-transform:uppercase;color:#cfe0d6;font-weight:700}
+.hero2 .v{font-size:clamp(34px,11vw,48px);font-weight:800;letter-spacing:-1px;margin:8px 0 2px;color:#f6d98b;line-height:1.05;white-space:nowrap}
+.hero2 .s{font-size:13px;color:#cfe0d6}
+.hero2 .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;border-top:1px solid rgba(255,255,255,.15);padding-top:12px}
+.hero2 .mini b{display:block;font-size:17px;font-weight:800}
+.hero2 .mini span{font-size:12px;color:#b9cdc2}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;text-align:left;box-shadow:var(--shadow);cursor:pointer;display:block}
+.kpi span{display:block;font-size:12.5px;color:var(--mut);font-weight:700}
+.kpi b{display:block;font-size:24px;font-weight:800;margin:4px 0 2px;letter-spacing:-.5px;color:var(--ink)}
+.kpi em{display:block;font-style:normal;font-size:12px;color:var(--dim);line-height:1.3}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px;box-shadow:var(--shadow);cursor:pointer}
+.pc:active{transform:scale(.99)}
+.pn{font-weight:800;font-size:17px;letter-spacing:-.2px}
+.pbig{font-size:28px;font-weight:800;letter-spacing:-.6px;margin:10px 0 6px}
+.pbig small{display:block;font-size:12.5px;color:var(--mut);font-weight:600;letter-spacing:0}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:12px 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pg span{display:block;font-size:12px;color:var(--mut);font-weight:600}.pg b{font-size:16px;font-weight:800}
+.pf{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pf span{font-size:12.5px;font-weight:800;color:var(--mut)}.pf b{font-size:20px;font-weight:800;margin-right:auto}
+.pf .roi{font-weight:700;color:var(--mut)}
+.pf.pos b{color:var(--good)}.pf.neg b{color:var(--bad)}.pf.pos span:first-child{color:var(--good)}.pf.neg span:first-child{color:var(--bad)}
+.bar.thick{height:12px}
+.mcols{display:flex;align-items:flex-end;gap:6px;overflow-x:auto;padding:4px 0 2px;min-height:150px}
+.mc{flex:1;min-width:34px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.mc .mv{font-size:12px;font-weight:800;margin-bottom:4px;white-space:nowrap}
+.mc .mb{width:100%;max-width:38px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--gold2),var(--gold))}.mc .mb.neg{background:var(--bad)}
+.mc .ml{font-size:12px;color:var(--mut);margin-top:5px;text-align:center;line-height:1.2}
+.exact{border-top:1px solid var(--line);margin-top:10px}.exact summary{font-size:13px;font-weight:700;color:var(--em);padding:10px 0}.exact .row{padding:4px 0;font-size:14px}
+.yv{padding:8px 0 10px;border-bottom:1px solid var(--line);cursor:pointer}.yv:last-child{border:0}
+.yb{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:8px;margin:6px 0;font-size:12.5px;color:var(--mut)}
+.yb i{display:block;height:12px;border-radius:99px;min-width:4px}.yb i.inc{background:var(--em2)}.yb i.exp{background:var(--gold)}.yb b{color:var(--ink);font-size:14px}
+.rk{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.rk:last-child{border:0}
+.rk .rn{width:26px;height:26px;border-radius:50%;background:var(--em);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.rk .bar{margin:6px 0 4px}
+.row.sm{padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}.row.sm:last-child{border:0}.row.sm b{text-align:right}
+.op{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.op:last-child{border:0}.op .t{font-weight:700;font-size:14.5px}
+.dn{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center}
+.ring{width:132px;height:132px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.ring>div{width:84px;height:84px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-size:15px;font-weight:800}.ring span{font-size:12px;color:var(--mut)}
+.dl{min-width:0}.dr{display:grid;grid-template-columns:12px 1fr auto;gap:2px 8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:13.5px}
+.dr:last-child{border:0}.dr i{width:11px;height:11px;border-radius:3px}.dr .dn1{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dr .dp{display:none}.dr .dv{grid-column:2/4;text-align:right;color:var(--mut);font-size:13px}.dr .dv:after{content:""}
+@media(max-width:520px){.dn{grid-template-columns:1fr;justify-items:center}.dl{width:100%}.dr{grid-template-columns:12px 1fr auto auto}.dr .dp{display:block;font-weight:800;color:var(--mut)}.dr .dv{grid-column:auto;color:var(--ink);font-weight:700}}
+.phero{border-radius:20px;padding:18px;color:#fff;background:linear-gradient(135deg,#145c44,#0b3a2b);position:relative;overflow:hidden;margin-bottom:12px;box-shadow:0 18px 36px -22px rgba(11,58,43,.9)}
+.phero:after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.phero .pl{font-size:12.5px;letter-spacing:1.2px;text-transform:uppercase;color:#cfe0d6;font-weight:700}
+.phero .pv{font-size:clamp(30px,10vw,42px);font-weight:800;letter-spacing:-1px;color:#f6d98b;margin:6px 0 12px;white-space:nowrap}.phero .pv.neg{color:#ffb4a8}
+.phero .pm{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid rgba(255,255,255,.15);padding-top:12px}
+.phero .pm span{display:block;font-size:12px;color:#b9cdc2}.phero .pm b{font-size:16px;font-weight:800}
+.wf{display:flex;flex-direction:column;gap:4px}
+.wr{display:grid;grid-template-columns:104px 1fr auto;align-items:center;gap:8px;padding:5px 0;font-size:13.5px}
+.wr .wl{font-weight:700;color:var(--mut);line-height:1.2}.wr.tot .wl{color:var(--ink);font-weight:800}
+.wr .wt{position:relative;height:18px;background:var(--bg2);border-radius:6px}
+.wr .wb{position:absolute;top:0;bottom:0;border-radius:6px}
+.wb.cost{background:#c7b88e}.wb.sum{background:var(--em)}.wb.sell{background:var(--em2)}.wb.gain{background:var(--gold)}.wb.loss{background:var(--bad)}
+.wr .wv{font-weight:800;text-align:right;white-space:nowrap}
+.wr.pos .wv{color:var(--good)}.wr.neg .wv{color:var(--bad)}
+.wr.tot{border-top:1px dashed var(--line);margin-top:2px;padding-top:8px}
+.scn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.sc{min-width:0;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13.5px;background:#fffdf8}
+.sc .st{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
+.sc .sp{font-size:17px;font-weight:800;margin:4px 0 8px}
+.sc .row{padding:2px 0;gap:6px;font-size:13px;align-items:baseline}.sc .row>span:first-child{color:var(--mut)}
+.sc.tg{border-color:var(--gold);background:#fffaf0}.sc.be{background:#faf7f0}
+@media(max-width:380px){.scn{grid-template-columns:1fr}}
+.alld{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 14px}
+.alld>summary{padding:15px 0;font-weight:800;font-size:14px;color:var(--em)}
+.alld[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+.alld .card{box-shadow:none;border-color:var(--line)}
+.cmpt{display:flex;flex-direction:column}
+.cr{display:grid;grid-template-columns:1fr 70px 96px 48px;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:center;cursor:pointer}
+.cr.hd{font-size:12px;color:var(--mut);font-weight:800;text-transform:uppercase;cursor:default}.cr:last-child{border:0}
+.cr .r{text-align:right}.cn{font-weight:700}
+.bt,.wt2{font-style:normal;font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:99px;margin-left:4px;white-space:nowrap}
+.bt{background:#eef8f1;color:var(--good);border:1px solid #b5dcc6}.wt2{background:#fdf1ef;color:var(--bad);border:1px solid #f0c3bd}
 </style>
 </head>
 <body>
@@ -187,7 +290,7 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 <button id="rfsh" type="button" title="Обновить приложение"><span>⟳</span></button>
 <div id="app"></div>
 <nav id="nav"></nav>
-<script src="data.enc.js?v=173"></script>
+<script src="data.enc.js?v=174"></script>
 <script>
 (function(){
 'use strict';
@@ -393,7 +496,7 @@ function vObject(){
   let h=`<button class="back" data-act="tab" data-t="objects">← Объекты</button>
   <div class="row"><div class="grow"><div class="brand" style="font-size:26px">${esc(o.name)}</div><div class="sub">${esc(o.adr||'')}</div></div>${chip(o.status)}<button class="cp rep" data-rep="${esc(o.id)}">Отчёт</button></div>
   <div class="tabs" style="margin-top:12px">${[['sum','Итоги'],['items','Расходы'],['search','🔍 Поиск']].concat(o.status==='active'?[['stage','🧭 Дальше']]:[]).concat([['deal','Сделка']]).map(t=>`<button class="tab ${S.otab===t[0]?'on':''}" data-act="otab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>`;
-  if(S.otab==='sum')h+=objSum(o,c);else if(S.otab==='items')h+=objItems(o,c);else if(S.otab==='stage'&&o.status==='active')h+=objStage(o,c);else if(S.otab==='search')h+=`<div class="hint" style="margin-bottom:8px">Поиск материалов только по объекту «${esc(o.name)}»</div>`+vMaterials(o.id);else h+=objDeal(o,c);
+  if(S.otab==='sum')h+=(NEW()?objSumN(o,c):objSum(o,c));else if(S.otab==='items')h+=objItems(o,c);else if(S.otab==='stage'&&o.status==='active')h+=objStage(o,c);else if(S.otab==='search')h+=`<div class="hint" style="margin-bottom:8px">Поиск материалов только по объекту «${esc(o.name)}»</div>`+vMaterials(o.id);else h+=objDeal(o,c);
   return h;
 }
 function passport(o,c){
@@ -1049,17 +1152,169 @@ function navApply(n){S.tab=n.tab;S.obj=n.obj;S.otab=n.otab;S.of=n.of;S.os=n.os;S
   try{cs().sec=n.sec}catch(_){}}
 window.addEventListener('popstate',e=>{const n=e.state&&e.state.n;if(!n)return;
   navApply(n);NAVR=true;NAVK=JSON.stringify(n);render()});
+/* ================= НОВЫЙ ДИЗАЙН (режим «Новый») ================= */
+let UI='old';try{UI=localStorage.getItem('fl.ui')==='new'?'new':'old'}catch(_){}
+const NEW=()=>UI==='new';
+function setUI(v){UI=v;try{localStorage.setItem('fl.ui',v)}catch(_){}document.documentElement.setAttribute('data-ui',v)}
+document.documentElement.setAttribute('data-ui',UI);
+const uiSw=()=>`<div class="uisw" role="group" aria-label="Дизайн"><span>Дизайн</span><button class="${UI==='old'?'on':''}" data-act="ui" data-v="old">Прежний</button><button class="${UI==='new'?'on':''}" data-act="ui" data-v="new">Новый</button></div>`;
+const sm2=n=>n==null?'—':(n>=0?'+':'−')+money(Math.abs(n));
+const pc1=x=>x==null?'—':(x*100).toFixed(1).replace('.',',')+'%';
+const MONF=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+const mlab=k=>MON[+k.slice(5,7)-1]+' '+k.slice(2,4);
+const stDot=st=>`<span class="chip ${st}">${ST[st]||st}</span>`;
+function donut(map,total,idAttr){
+  const ks=Object.keys(map).filter(k=>map[k]>0).sort((a,b)=>map[b]-map[a]);
+  let acc=0;const seg=ks.map(k=>{const a=acc/total*100;acc+=map[k];return `${GCOL[k]||'#9aa59d'} ${a.toFixed(2)}% ${(acc/total*100).toFixed(2)}%`});
+  return `<div class="dn"><div class="ring" style="background:conic-gradient(${seg.join(',')})"><div><b>${mln1(total)}</b><span>всего</span></div></div>
+  <div class="dl">${ks.map(k=>`<div class="dr" ${idAttr(k)}><i style="background:${GCOL[k]||'#9aa59d'}"></i><span class="dn1">${esc(k)}</span><span class="dp">${pct(map[k],total)}</span><span class="num dv">${money(map[k])}</span></div>`).join('')}</div></div>`;
+}
+function monthsBars(items,key){ // items: [{k:'YYYY-MM',v}]
+  const m={};items.forEach(x=>{m[x.k]=(m[x.k]||0)+x.v});
+  const ks=Object.keys(m).sort().slice(-12);if(!ks.length)return '';
+  const mx=Math.max(1,...ks.map(k=>Math.abs(m[k])));
+  return `<div class="mcols">${ks.map(k=>`<div class="mc"><div class="mv">${(m[k]/1e6).toFixed(1).replace('.',',')}</div><div class="mb ${m[k]<0?'neg':''}" style="height:${Math.max(4,Math.abs(m[k])/mx*110)}px"></div><div class="ml">${MON[+k.slice(5,7)-1]}<br>${k.slice(2,4)}</div></div>`).join('')}</div>
+  <details class="exact"><summary>Точные значения</summary>${ks.slice().reverse().map(k=>`<div class="row"><span>${MONF[+k.slice(5,7)-1]} ${k.slice(0,4)}</span><span class="num"><b>${key==='m'?sm2(m[k]):money(m[k])}</b></span></div>`).join('')}</details>`;
+}
+function waterfall(o,c){
+  if(c.buy==null)return `<div class="note">Недостаточно данных: не указана цена покупки (вкладка «Сделка»).</div>`;
+  const steps=[['Покупка',c.buy,'cost'],['Ремонт и мебель',c.total,'cost'],['Риелтор',c.realtor,'cost'],['Налог',c.tax||0,'cost'],c.extra?['Прочие затраты',c.extra,'cost']:null].filter(Boolean);
+  const hasS=c.sell!=null;
+  const mx=Math.max(c.costs,hasS?c.sell:0,1);let acc=0;
+  const P=v=>(v/mx*100).toFixed(2);
+  let h=`<div class="wf">`;
+  steps.forEach(s=>{h+=`<div class="wr"><span class="wl">${s[0]}</span><span class="wt"><i class="wb cost" style="left:${P(acc)}%;width:${Math.max(.8,+P(s[1]))}%"></i></span><span class="num wv">${money(s[1])}</span></div>`;acc+=s[1]});
+  h+=`<div class="wr tot"><span class="wl">Себестоимость</span><span class="wt"><i class="wb sum" style="left:0;width:${P(c.costs)}%"></i></span><span class="num wv">${money(c.costs)}</span></div>`;
+  if(hasS){
+    h+=`<div class="wr"><span class="wl">Цена продажи</span><span class="wt"><i class="wb sell" style="left:0;width:${P(c.sell)}%"></i></span><span class="num wv">${money(c.sell)}</span></div>`;
+    const lo=Math.min(c.sell,c.costs),w=Math.abs(c.margin);
+    h+=`<div class="wr tot ${c.margin<0?'neg':'pos'}"><span class="wl">${c.margin<0?'▼ Убыток':'▲ Чистая прибыль'}</span><span class="wt"><i class="wb ${c.margin<0?'loss':'gain'}" style="left:${P(lo)}%;width:${Math.max(.8,+P(w))}%"></i></span><span class="num wv">${sm2(c.margin)}</span></div>`;
+  }else h+=`<div class="hint" style="margin-top:8px">Цена продажи ещё не указана — прибыль появится после ввода (вкладка «Сделка»). Ориентиры — в сценариях ниже.</div>`;
+  return h+`</div>`;
+}
+function scenarios(o,c){
+  if(o.status==='sold'||c.buy==null)return '';
+  const d=o.deal||{},bD=c.bD!=null?c.bD:c.buy,R=c.total+(c.extra||0);
+  const mt=num(d.marginT)!=null?num(d.marginT):4e6;
+  const ms=[...new Set([0,2e6,mt,mt+2e6])].sort((a,b)=>a-b);
+  const up=x=>Math.ceil(x/1e5)*1e5;
+  const rows=ms.map(M=>{
+    const p=planSolve(c.buy,bD,R,M,false),pr=up(p.sell),rl=rlFor(pr),tx=Math.max(0,Math.round(TAX_RATE*(pr-bD)));
+    const cost=c.buy+R+rl+tx,mg=pr-cost;
+    return {M,pr,rl,tx,mg,roi:cost?mg/cost:null,sqm:c.area?pr/c.area:null};
+  });
+  return `<div class="card"><h3>Сценарии продажи</h3><div class="hint" style="margin-bottom:8px">Что получится при разной цене. Расчёт по текущим расходам (${money(c.total)}), риелтор по шкале, налог 10% с разницы ДКП (покупка в ДКП ${money(bD)}).</div>
+  <div class="scn">${rows.map(r=>`<div class="sc ${r.M===0?'be':''} ${r.M===mt?'tg':''}"><div class="st">${r.M===0?'Безубыток':r.M===mt?'Целевая маржа':'Маржа от '+mln1(r.M)}</div><div class="sp num">${money(r.pr)}</div><div class="row"><span>Прибыль</span><span class="num ${r.mg>=0?'good':'bad'}"><b>${sm2(r.mg)}</b></span></div><div class="row"><span>ROI</span><span class="num">${pc1(r.roi)}</span></div><div class="row"><span>Риелтор + налог</span><span class="num">${money(r.rl+r.tx)}</span></div>${r.sqm?`<div class="row"><span>Цена за м²</span><span class="num">${money(r.sqm)}</span></div>`:''}</div>`).join('')}</div></div>`;
+}
+function objSumN(o,c){
+  const d=o.deal||{},bud=num(o.budget)!=null?num(o.budget):num(d.repairEst);
+  const hasM=c.margin!=null&&!c.partial;
+  let h=`<div class="phero"><div class="pl">${hasM?(c.margin<0?'Убыток по объекту':'Чистая прибыль по объекту'):'Вложено в объект'}</div>
+   <div class="pv num ${hasM&&c.margin<0?'neg':''}">${hasM?sm2(c.margin):money((c.buy||0)+c.total)}</div>
+   <div class="pm"><div><span>ROI</span><b>${c.roi!=null&&!c.partial?pc1(c.roi):'—'}</b></div><div><span>Себестоимость</span><b>${c.buy!=null?mln(c.costs):'нет цены покупки'}</b></div><div><span>Цена продажи</span><b>${c.sell!=null?mln(c.sell):'не указана'}</b></div><div><span>Маржа / м²</span><b>${c.area&&hasM?money(c.margin/c.area):'—'}</b></div></div></div>`;
+  if(c.partial&&o.status==='sold')h+=`<div class="note warn">Расходы на ремонт по этому объекту не привязаны — прибыль завышена (без ремонта).</div>`;
+  h+=`<div class="card"><h3>Путь денег: от покупки до прибыли</h3>${waterfall(o,c)}</div>`;
+  h+=`<div class="card"><h3>План и факт по ремонту</h3>`+(bud?(()=>{const over=c.total>bud,left=bud-c.total;return `<div class="row"><span class="hint">Смета</span><span class="num"><b>${money(bud)}</b></span></div><div class="row"><span class="hint">Потрачено</span><span class="num"><b>${money(c.total)}</b></span></div><div class="bar thick" style="margin:8px 0 6px"><i style="width:${Math.min(100,c.total/bud*100)}%;background:${over?'var(--bad)':'var(--em2)'}"></i></div><div class="row"><span class="${over?'bad':'good'}"><b>${over?'▲ Перерасход':'✓ Остаток бюджета'}</b></span><span class="num ${over?'bad':'good'}"><b>${money(Math.abs(left))}</b> <span class="mut">· ${pct(c.total,bud)}</span></span></div>`})():`<div class="hint">Смета не задана — «недостаточно данных». Укажите оценку ремонта во вкладке «Сделка».</div>`)+(contractList(o).length?`<div style="margin-top:12px;border-top:1px solid var(--line);padding-top:4px">${contractBlock(o)}</div>`:'')+`</div>`;
+  if(c.total){
+    h+=`<div class="card"><h3>На что ушли деньги</h3>${donut(c.byG,c.total,k=>`data-act="itemgo" data-id="${o.id}" data-g="${esc(k)}" data-s=""`)}</div>`;
+    const its=o.items.filter(i=>!i.x),dated=its.filter(i=>i.d&&/^\d{4}-\d\d/.test(i.d)),nod=its.length-dated.length;
+    if(dated.length){const ds=dated.map(i=>i.d).sort();h+=`<div class="card"><h3>Хронология расходов</h3><div class="hint" style="margin-bottom:6px">${fdate(ds[0])} → ${fdate(ds[ds.length-1])} · по месяцам, млн ₸${nod?` · без даты: ${nod} поз.`:''}</div>${monthsBars(dated.map(i=>({k:i.d.slice(0,7),v:i.a})),'')}</div>`}
+  }
+  h+=scenarios(o,c);
+  h+=`<details class="alld"><summary>Паспорт, таблицы и детали по группам</summary>${objSum(o,c)}</details>`;
+  return h;
+}
+function uiRowN(r){
+  const o=r.o,c=r.c,hasM=c.margin!=null&&!c.partial;
+  return `<div class="pc" data-act="open" data-id="${o.id}"><div class="row"><div class="grow"><div class="pn">${esc(o.name)}</div><div class="sub">${o.area?o.area+' м²':'площадь не указана'}${o.start?' · с '+fdate(o.start):''}</div></div>${stDot(o.status)}</div>
+  <div class="pg"><div><span>Покупка</span><b class="num">${c.buy!=null?mln(c.buy):'—'}</b></div><div><span>Ремонт</span><b class="num">${c.total?mln(c.total):'—'}</b></div><div><span>Себестоимость</span><b class="num">${c.buy!=null?mln(c.costs):'—'}</b></div><div><span>Продажа</span><b class="num">${c.sell!=null?mln(c.sell):'—'}</b></div></div>
+  <div class="pf ${hasM?(c.margin<0?'neg':'pos'):''}"><span>${hasM?(c.margin<0?'▼ Убыток':'▲ Маржа'):'Маржа'}</span><b class="num">${hasM?sm2(c.margin):'нет данных'}</b><span class="roi">ROI ${c.roi!=null&&!c.partial?pc1(c.roi):'—'}</span></div></div>`;
+}
+function vObjectsN(){
+  let rows=rowsAll();
+  const cnt={all:rows.length,active:rows.filter(r=>r.o.status==='active').length,sold:rows.filter(r=>r.o.status==='sold').length};
+  if(S.ofl==='active')rows=rows.filter(r=>r.o.status==='active');else if(S.ofl==='sold')rows=rows.filter(r=>r.o.status==='sold');
+  let h=`<div class="top"><div><div class="brand">Объекты</div><div class="sub">${cnt.all} в портфеле</div></div><button class="btn small" data-act="newobj">+ Объект</button></div>
+  <div class="tabs">${[['all','Все'],['active','В ремонте'],['sold','Проданные']].map(t=>`<button class="tab ${S.ofl===t[0]?'on':''}" data-act="ofl" data-f="${t[0]}">${t[1]} · ${cnt[t[0]]}</button>`).join('')}</div>`;
+  const flip=rows.filter(r=>r.o.status!=='personal');
+  h+=flip.map(uiRowN).join('')||'<div class="card mut">Пусто</div>';
+  const cmp=rowsFlip().filter(r=>r.c.valid);
+  if(cmp.length>1&&S.ofl!=='active'){
+    const best=cmp.reduce((a,b)=>b.c.roi>a.c.roi?b:a),worst=cmp.reduce((a,b)=>b.c.roi<a.c.roi?b:a);
+    h+=`<div class="h2">Сравнение сделок</div><div class="card cmpw"><div class="cmpt"><div class="cr hd"><span>Объект</span><span class="r">Продажа</span><span class="r">Прибыль</span><span class="r">ROI</span></div>${cmp.slice().sort((a,b)=>b.c.margin-a.c.margin).map(r=>`<div class="cr" data-act="open" data-id="${r.o.id}"><span class="cn">${esc(r.o.name)}${r===best?' <em class="bt">лучшая</em>':r===worst?' <em class="wt2">слабая</em>':''}</span><span class="r num">${mln1(r.c.sell)}</span><span class="r num ${r.c.margin>=0?'good':'bad'}"><b>${sm2(r.c.margin).replace(' ₸','')}</b></span><span class="r num">${(r.c.roi*100).toFixed(0)}%</span></div>`).join('')}</div></div>`;
+  }
+  return h;
+}
+function vHomeN(){
+  const s=stats(),rows=s.rows,act=rows.filter(r=>r.o.status==='active');
+  const sum=(a,f)=>a.reduce((t,r)=>t+f(r),0);
+  const inv=sum(rows,r=>(r.c.buy||0)+r.c.total),noBuy=rows.filter(r=>r.c.buy==null).length;
+  const invAct=sum(act,r=>(r.c.buy||0)+r.c.total),ft=sum(rows,r=>r.c.ft);
+  const avgM=s.val.length?s.earned/s.val.length:null;
+  let h=`<div class="top"><div><div class="brand">Flip <b>Ledger</b></div><div class="sub">Портфель недвижимости · Актау</div></div><button class="btn ghost small" data-act="lock">Закрыть</button></div>${uiSw()}`;
+  h+=`<div class="hero2" data-act="go" data-t="ana" data-sub="dyn"><div class="l">Чистая прибыль · все сделки</div><div class="v num">${s.val.length?sm2(s.earned):'—'}</div><div class="s">${s.val.length} сделок с расчётом${s.first?' · с '+fdate(s.first):''}</div>
+   <div class="mini"><div><b>${s.avgRoi!=null?pc1(s.avgRoi):'—'}</b><span>средний ROI</span></div><div><b>${avgM!=null?mln(avgM):'—'}</b><span>маржа на сделку</span></div><div><b>${mln1(s.revenue)}</b><span>выручка</span></div></div></div>`;
+  h+=`<div class="kpis">
+   <button class="kpi" data-act="go" data-t="objects"><span>Объекты</span><b class="num">${rows.length}</b><em>в ремонте ${act.length} · продано ${s.sold.length}</em></button>
+   <button class="kpi" data-act="go" data-t="objects"><span>Вложено всего</span><b class="num">${mln1(inv)}</b><em>покупка + расходы${noBuy?' · у '+noBuy+' нет цены покупки':''}</em></button>
+   <button class="kpi" data-act="go" data-t="objects"><span>Сейчас в работе</span><b class="num">${mln1(invAct)}</b><em>${act.length} объекта в ремонте</em></button>
+   <button class="kpi" data-act="go" data-t="exp"><span>Расходы на ремонт</span><b class="num">${mln1(s.spent)}</b><em>в т.ч. мебель и техника ${mln1(ft)}</em></button>
+   <button class="kpi" data-act="go" data-t="tax"><span>Налоги</span><b class="num">${mln(s.tax)}</b><em>уплачено по сделкам</em></button>
+   <button class="kpi" data-act="go" data-t="ana" data-sub="seg"><span>Риелторы</span><b class="num">${mln(s.realtor)}</b><em>комиссии</em></button></div>`;
+  if(s.partial||s.missing||s.unrec)h+=`<div class="note">`+(s.partial?`У <b>${s.partial}</b> проданного объекта нет привязанных расходов — их маржа в итоги не входит.<br>`:'')+(s.unrec?`<b>${s.unrec}</b> позиций без чёткой группы — подскажите, куда отнести.`:'')+`</div>`;
+  h+=`<div class="h2">Сейчас в ремонте</div>`;
+  if(!act.length)h+=`<div class="card"><div class="mut">Нет объектов в ремонте. <button class="btn small" data-act="newobj" style="margin-left:6px">+ Объект</button></div></div>`;
+  act.forEach(r=>{
+    const o=r.o,c=r.c,d=o.deal||{},bud=num(o.budget)!=null?num(o.budget):num(d.repairEst);
+    let days='';if(o.start){const dd=Math.round((Date.now()-new Date(o.start))/86400000);if(dd>=0)days=`${dd} дн.`}
+    h+=`<div class="pc" data-act="open" data-id="${o.id}"><div class="row"><div class="grow"><div class="pn">${esc(o.name)}</div><div class="sub">${o.area?o.area+' м² · ':''}${o.start?'с '+fdate(o.start):'старт не указан'}${days?' · '+days:''}</div></div>${stDot('active')}</div>
+     <div class="pbig num">${money(c.total)}<small>потрачено · ${c.n} поз.</small></div>
+     ${bud?`<div class="row hint"><span>Смета ${money(bud)}</span><span class="${c.total>bud?'bad':''}"><b>${c.total>bud?'▲ ':''}${pct(c.total,bud)}</b></span></div><div class="bar thick" style="margin-top:5px"><i style="width:${Math.min(100,c.total/bud*100)}%;background:${c.total>bud?'var(--bad)':'var(--em2)'}"></i></div>`:`<div class="hint">смета не задана</div>`}
+     <div class="hint" style="margin-top:8px">${c.buy!=null?'Куплена за '+money(c.buy)+' · себестоимость сейчас '+money(c.buy+c.total):'цена покупки не указана'}</div>
+     ${contractBlock(o)}</div>`;
+  });
+  // прибыль по месяцам
+  const mi=s.val.filter(r=>r.o.deal.sellDate).map(r=>({k:r.o.deal.sellDate.slice(0,7),v:r.c.margin}));
+  if(mi.length)h+=`<div class="h2">Прибыль по месяцам</div><div class="card"><div class="hint" style="margin-bottom:4px">по месяцу продажи, млн ₸</div>${monthsBars(mi,'m')}</div>`;
+  // доходы и расходы по годам
+  const years=Object.keys(s.yrs).filter(y=>y!=='—').sort();
+  if(years.length){
+    const yd=years.map(y=>{const v=s.yrs[y].filter(r=>r.c.valid);return {y,rev:sum(v,r=>r.c.sell),cost:sum(v,r=>r.c.costs),mg:sum(v,r=>r.c.margin),n:v.length}}).filter(x=>x.n);
+    const mx=Math.max(1,...yd.map(x=>Math.max(x.rev,x.cost)));
+    h+=`<div class="h2">Доходы и расходы</div><div class="card">${yd.map(x=>`<div class="yv" data-act="year" data-y="${x.y}"><div class="row"><b>${x.y}</b><span class="hint">${x.n} сделок</span></div><div class="yb"><span>Выручка</span><i class="inc" style="width:${x.rev/mx*100}%"></i><b class="num">${mln1(x.rev)}</b></div><div class="yb"><span>Затраты</span><i class="exp" style="width:${x.cost/mx*100}%"></i><b class="num">${mln1(x.cost)}</b></div><div class="row"><span class="hint">Чистая прибыль</span><span class="num ${x.mg>=0?'good':'bad'}"><b>${sm2(x.mg)}</b></span></div></div>`).join('')}</div>`;
+  }
+  // рейтинг
+  if(s.val.length){
+    const top=s.val.slice().sort((a,b)=>b.c.margin-a.c.margin).slice(0,5),mx=Math.max(1,top[0].c.margin);
+    h+=`<div class="h2">Самые прибыльные</div><div class="card">${top.map((r,i)=>`<div class="rk" data-act="open" data-id="${r.o.id}"><span class="rn">${i+1}</span><div class="grow"><div class="row"><span class="t">${esc(r.o.name)}</span><span class="num good"><b>${sm2(r.c.margin)}</b></span></div><div class="bar"><i style="width:${Math.max(3,r.c.margin/mx*100)}%;background:var(--gold)"></i></div><div class="hint">ROI ${pc1(r.c.roi)}${r.c.area?' · '+money(r.c.margin/r.c.area)+'/м²':''}</div></div></div>`).join('')}</div>`;
+  }
+  // сводка портфеля
+  const mo=s.val.filter(r=>r.c.months),sq=s.val.filter(r=>r.c.area);
+  h+=`<div class="h2">Сводка портфеля</div><div class="card"><div class="row sm"><span>Средний срок сделки</span><b class="num">${mo.length?(sum(mo,r=>r.c.months)/mo.length).toFixed(1).replace('.',',')+' мес.':'недостаточно данных'}</b></div>
+   <div class="row sm"><span>Средняя маржа на м²</span><b class="num">${sq.length?money(sum(sq,r=>r.c.margin/r.c.area)/sq.length):'недостаточно данных'}</b></div>
+   <div class="row sm"><span>Средняя прибыль в месяц</span><b class="num">${mo.length?mln(sum(mo,r=>r.c.perMonth)/mo.length):'недостаточно данных'}</b></div>
+   <div class="row sm"><span>Объектов в книге</span><b class="num">${rows.length} · продано ${s.sold.length} · в ремонте ${act.length}</b></div></div>`;
+  // последние операции
+  const ops=[];rows.forEach(r=>r.o.items.forEach(i=>{if(!i.x&&i.d)ops.push({i,o:r.o})}));
+  ops.sort((a,b)=>a.i.d<b.i.d?1:a.i.d>b.i.d?-1:0);
+  if(ops.length)h+=`<div class="h2">Последние операции</div><div class="card">${ops.slice(0,8).map(x=>`<div class="op" data-act="open" data-id="${x.o.id}"><div class="grow"><div class="t">${esc(x.i.n)}</div><div class="hint">${fdate(x.i.d)} · ${esc(x.o.name)} · ${esc(x.i.g)}</div></div><span class="num"><b>${money(x.i.a)}</b></span></div>`).join('')}</div>`;
+  const gm={};rows.forEach(r=>{for(const g in r.c.byG)gm[g]=(gm[g]||0)+r.c.byG[g]});
+  h+=`<div class="h2">Куда уходят деньги</div><div class="card">${donut(gm,s.spent,k=>`data-act="expgo" data-id="all" data-b="g" data-k="${esc(k)}"`)}</div>`;
+  h+=`<div class="h2">Данные</div><div class="card"><div class="hint" style="margin-bottom:8px">Цены сделок и расходы, введённые в приложении, хранятся на этом телефоне. Сохраняйте резервную копию.</div><div class="grid2"><button class="btn ghost" data-act="export">Скачать копию</button><button class="btn ghost" data-act="import">Загрузить копию</button></div><input type="file" id="impf" accept="application/json" style="display:none"></div>`;
+  return h;
+}
+
 function render(keep){
   const y=window.scrollY;let h;
   if(S.tab==='newobj')h=vNewObj();
-  else if(S.tab==='objects')h=S.obj?vObject():vObjects();
+  else if(S.tab==='objects')h=S.obj?vObject():(NEW()?vObjectsN():vObjects());
   else if(S.tab==='exp')h=vExpenses();
   else if(S.tab==='mat')h=vMaterials();
   else if(S.tab==='ana')h=vAnalytics();
   else if(S.tab==='tax')h=vTax();
   else if(S.tab==='goal')h=vGoal();
   else if(S.tab==='calc')h=vCalc();
-  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v173 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
+  else h=(NEW()?vHomeN():vHome().replace('</div><div class="hero"','</div>'+uiSw()+'<div class="hero"'))+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v174 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
   {const rb=document.getElementById('rfsh');if(rb){rb.classList.remove('inrow');document.body.appendChild(rb)}}
   $('#app').innerHTML=h;
   {const rb=document.getElementById('rfsh'),tp=document.querySelector('#app .top');if(rb&&tp){tp.appendChild(rb);rb.classList.add('inrow')}}
@@ -1284,6 +1539,7 @@ document.addEventListener('click',e=>{
   else if(a==='badd'){cs().bath.dec.push({n:'Декор',l:1,h:1,t:'120x60'});save();render(true)}
   else if(a==='bdel'){cs().bath.dec.pop();save();render(true)}
   else if(a==='tdel'){cs().tile.rows.pop();save();render(true)}
+  else if(a==='ui'){setUI(el.dataset.v);render(true)}
   else if(a==='tab'){S.tab=el.dataset.t;if(S.tab==='objects')S.obj=null;if(S.tab==='ana')S.ana.year=null;render()}
   else if(a==='go'){S.tab=el.dataset.t;S.obj=null;if(el.dataset.sub){S.ana.sub=el.dataset.sub;S.ana.year=null}render()}
   else if(a==='itemgo'){S.tab='objects';S.obj=el.dataset.id;S.otab='items';S.of=el.dataset.g||'';S.os=el.dataset.s||'';S.oq='';S.olim=60;render()}
