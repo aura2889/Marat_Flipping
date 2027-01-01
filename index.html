@@ -196,6 +196,7 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 .sc.tg{border-color:var(--gold);background:#fffaf0}.sc.be{background:#faf7f0}
 @media(max-width:380px){.scn{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="live.css?v=180">
 </head>
 <body>
 <div id="cover">
@@ -222,7 +223,7 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 <button id="rfsh" type="button" title="Обновить приложение"><span>⟳</span></button>
 <div id="app"></div>
 <nav id="nav"></nav>
-<script src="data.enc.js?v=178"></script>
+<script src="data.enc.js?v=180"></script>
 <script>
 (function(){
 'use strict';
@@ -489,7 +490,7 @@ function planCard(o,c){
   ${a.tax>0?blk('За наличку (в ДКП как при покупке, маржа +'+mln(B,1)+')',b,x=>0):'<div class="hint" style="margin-top:10px">Налога нет (ДКП при покупке выше цены продажи) — вариант «за наличку» не нужен.</div>'}
   <div class="hint" style="margin-top:8px">Риелтор: до 40 млн — 0,5; 40–50 млн — 0,7; выше 50 млн — 0,8. Налог 10% с разницы ДКП. Оценку ремонта меняй во вкладке «Сделка».</div></div>`}
 function objSum(o,c){
-  let h=objHero(o,c)+passport(o,c)+planCard(o,c)+scenarios(o,c);
+  let h=(LV()?LV().objTop(o,c):objHero(o,c))+passport(o,c)+planCard(o,c)+scenarios(o,c);
   if(c.partial&&o.status==='sold')h+=`<div class="note warn">Расходы на ремонт по этому объекту пока не привязаны — маржа ниже завышена (без ремонта).</div>`;
   if(contractList(o).length)h+=`<div class="card"><h3>Договоры с мастерами</h3>${contractBlock(o)}</div>`;
   h+=`<div class="card"><h3>Результат сделки</h3>${pnl(o,c)}
@@ -1159,20 +1160,32 @@ function homeExtra(s,part){
   if(ops.length)h+=`<div class="h2">Последние операции</div><div class="card">${ops.slice(0,8).map(x=>`<div class="op" data-act="open" data-id="${x.o.id}"><div class="grow"><div class="t">${esc(x.i.n)}</div><div class="hint">${fdate(x.i.d)} · ${esc(x.o.name)} · ${esc(x.i.g)}</div></div><span class="num"><b>${money(x.i.a)}</b></span></div>`).join('')}</div>`;
   return h;
 }
+/* ---- режим ✦ Живой ---- */
+let UI='old',TH='m';try{UI=localStorage.getItem('fl.ui')==='live'?'live':'old';TH=localStorage.getItem('fl.th')||'m'}catch(_){}
+document.documentElement.setAttribute('data-ui',UI);document.documentElement.setAttribute('data-th',TH);
+const LV=()=>UI==='live'&&window.FLL?window.FLL:null;
+function setUI(v){UI=v;try{localStorage.setItem('fl.ui',v)}catch(_){}document.documentElement.setAttribute('data-ui',v);if(v!=='live'&&window.FLL)window.FLL.off()}
+function cycTh(){TH={m:'d',d:'l',l:'m'}[TH]||'m';try{localStorage.setItem('fl.th',TH)}catch(_){}document.documentElement.setAttribute('data-th',TH);if(window.FLL)window.FLL.bg()}
+const uiSw=()=>`<div class="uisw" role="group" aria-label="Вид"><span>Вид</span><button class="${UI==='old'?'on':''}" data-act="ui" data-v="old">Прежний</button><button class="${UI==='live'?'on':''}" data-act="ui" data-v="live">✦ Живой</button></div>`;
+const dataBlock=()=>`<div class="h2">Данные</div><div class="card"><div class="hint" style="margin-bottom:8px">Цены сделок и расходы, введённые в приложении, хранятся на этом телефоне. Сохраняйте резервную копию.</div><div class="grid2"><button class="btn ghost" data-act="export">Скачать копию</button><button class="btn ghost" data-act="import">Загрузить копию</button></div><input type="file" id="impf" accept="application/json" style="display:none"></div>`;
+function openObj(id){S.os='';S.tab='objects';S.obj=id;S.otab='sum';S.of='';S.oq='';S.olim=60;S.omat={q:'',g:''};render()}
+window.FLAPI={S,calc,stats,allObjects,rowsAll,rowsFlip,money,mln,mln1,esc,num,fdate,GCOL,TAX_RATE,rlFor,planSolve,waterfall,monthsBars,homeExtra,taxPaid,uiSw,dataBlock,open:openObj,render:k=>render(k)};
 function render(keep){
   const y=window.scrollY;let h;
   if(S.tab==='newobj')h=vNewObj();
-  else if(S.tab==='objects')h=S.obj?vObject():vObjects();
+  else if(S.tab==='objects')h=S.obj?vObject():(LV()?LV().objects():vObjects());
   else if(S.tab==='exp')h=vExpenses();
   else if(S.tab==='mat')h=vMaterials();
   else if(S.tab==='ana')h=vAnalytics();
   else if(S.tab==='tax')h=vTax();
   else if(S.tab==='goal')h=vGoal();
   else if(S.tab==='calc')h=vCalc();
-  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v178 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
+  else h=(LV()?LV().home():vHome().replace('</div><div class="hero"','</div>'+uiSw()+'<div class="hero"'))+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v180 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
   {const rb=document.getElementById('rfsh');if(rb){rb.classList.remove('inrow');document.body.appendChild(rb)}}
   $('#app').innerHTML=h;
   {const rb=document.getElementById('rfsh'),tp=document.querySelector('#app .top');if(rb&&tp){tp.appendChild(rb);rb.classList.add('inrow')}}
+  {const tp=document.querySelector('#app .top');if(tp)tp.insertAdjacentHTML('beforeend',`<button class="tg34 ${UI==='live'?'on':''}" type="button" data-act="ui" data-v="${UI==='live'?'old':'live'}" title="${UI==='live'?'Вернуть прежний вид':'Живой вид'}">✦</button>${UI==='live'?'<button class="tg34" type="button" data-act="th" title="Тема">◐</button>':''}`)}
+  {const L=LV();if(L)L.after(S.tab)}
   $('#nav').innerHTML=TABS.map(t=>`<button class="${S.tab===t[0]||(S.tab==='newobj'&&t[0]==='objects')?'on':''}" data-act="tab" data-t="${t[0]}"><svg viewBox="0 0 24 24">${ICONS[t[2]]}</svg>${t[1]}</button>`).join('');
   window.scrollTo(0,keep?y:0);
   navSync();
@@ -1394,6 +1407,8 @@ document.addEventListener('click',e=>{
   else if(a==='badd'){cs().bath.dec.push({n:'Декор',l:1,h:1,t:'120x60'});save();render(true)}
   else if(a==='bdel'){cs().bath.dec.pop();save();render(true)}
   else if(a==='tdel'){cs().tile.rows.pop();save();render(true)}
+  else if(a==='ui'){setUI(el.dataset.v);render(true)}
+  else if(a==='th'){cycTh()}
   else if(a==='tab'){S.tab=el.dataset.t;if(S.tab==='objects')S.obj=null;if(S.tab==='ana')S.ana.year=null;render()}
   else if(a==='go'){S.tab=el.dataset.t;S.obj=null;if(el.dataset.sub){S.ana.sub=el.dataset.sub;S.ana.year=null}render()}
   else if(a==='itemgo'){S.tab='objects';S.obj=el.dataset.id;S.otab='items';S.of=el.dataset.g||'';S.os=el.dataset.s||'';S.oq='';S.olim=60;render()}
@@ -1538,5 +1553,6 @@ drawSky();
 })();
 })();
 </script>
+<script src="live.js?v=180"></script>
 </body>
 </html>
