@@ -196,7 +196,7 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 .sc.tg{border-color:var(--gold);background:#fffaf0}.sc.be{background:#faf7f0}
 @media(max-width:380px){.scn{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="live.css?v=180">
+<link rel="stylesheet" href="live.css?v=181">
 </head>
 <body>
 <div id="cover">
@@ -223,7 +223,7 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 <button id="rfsh" type="button" title="Обновить приложение"><span>⟳</span></button>
 <div id="app"></div>
 <nav id="nav"></nav>
-<script src="data.enc.js?v=180"></script>
+<script src="data.enc.js?v=181"></script>
 <script>
 (function(){
 'use strict';
@@ -1165,11 +1165,11 @@ let UI='old',TH='m';try{UI=localStorage.getItem('fl.ui')==='live'?'live':'old';T
 document.documentElement.setAttribute('data-ui',UI);document.documentElement.setAttribute('data-th',TH);
 const LV=()=>UI==='live'&&window.FLL?window.FLL:null;
 function setUI(v){UI=v;try{localStorage.setItem('fl.ui',v)}catch(_){}document.documentElement.setAttribute('data-ui',v);if(v!=='live'&&window.FLL)window.FLL.off()}
-function cycTh(){TH={m:'d',d:'l',l:'m'}[TH]||'m';try{localStorage.setItem('fl.th',TH)}catch(_){}document.documentElement.setAttribute('data-th',TH);if(window.FLL)window.FLL.bg()}
-const uiSw=()=>`<div class="uisw" role="group" aria-label="Вид"><span>Вид</span><button class="${UI==='old'?'on':''}" data-act="ui" data-v="old">Прежний</button><button class="${UI==='live'?'on':''}" data-act="ui" data-v="live">✦ Живой</button></div>`;
+function cycTh(){TH=TH==='d'?'m':'d';try{localStorage.setItem('fl.th',TH)}catch(_){}document.documentElement.setAttribute('data-th',TH);if(window.FLL)window.FLL.bg()}
+const uiSw=()=>`<div class="uisw" role="group" aria-label="Вид"><span>Вид</span><button class="${UI==='old'?'on':''}" data-act="ui" data-v="old">Прежний</button><button class="${UI==='live'?'on':''}" data-act="ui" data-v="live">Новый</button></div>`;
 const dataBlock=()=>`<div class="h2">Данные</div><div class="card"><div class="hint" style="margin-bottom:8px">Цены сделок и расходы, введённые в приложении, хранятся на этом телефоне. Сохраняйте резервную копию.</div><div class="grid2"><button class="btn ghost" data-act="export">Скачать копию</button><button class="btn ghost" data-act="import">Загрузить копию</button></div><input type="file" id="impf" accept="application/json" style="display:none"></div>`;
 function openObj(id){S.os='';S.tab='objects';S.obj=id;S.otab='sum';S.of='';S.oq='';S.olim=60;S.omat={q:'',g:''};render()}
-window.FLAPI={S,calc,stats,allObjects,rowsAll,rowsFlip,money,mln,mln1,esc,num,fdate,GCOL,TAX_RATE,rlFor,planSolve,waterfall,monthsBars,homeExtra,taxPaid,uiSw,dataBlock,open:openObj,render:k=>render(k)};
+window.FLAPI={contractBlock,S,calc,stats,allObjects,rowsAll,rowsFlip,money,mln,mln1,esc,num,fdate,GCOL,TAX_RATE,rlFor,planSolve,waterfall,monthsBars,homeExtra,taxPaid,uiSw,dataBlock,open:openObj,render:k=>render(k)};
 function render(keep){
   const y=window.scrollY;let h;
   if(S.tab==='newobj')h=vNewObj();
@@ -1180,11 +1180,11 @@ function render(keep){
   else if(S.tab==='tax')h=vTax();
   else if(S.tab==='goal')h=vGoal();
   else if(S.tab==='calc')h=vCalc();
-  else h=(LV()?LV().home():vHome().replace('</div><div class="hero"','</div>'+uiSw()+'<div class="hero"'))+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v180 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
+  else h=(LV()?LV().home():vHome().replace('</div><div class="hero"','</div>'+uiSw()+'<div class="hero"'))+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v181 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
   {const rb=document.getElementById('rfsh');if(rb){rb.classList.remove('inrow');document.body.appendChild(rb)}}
   $('#app').innerHTML=h;
   {const rb=document.getElementById('rfsh'),tp=document.querySelector('#app .top');if(rb&&tp){tp.appendChild(rb);rb.classList.add('inrow')}}
-  {const tp=document.querySelector('#app .top');if(tp)tp.insertAdjacentHTML('beforeend',`<button class="tg34 ${UI==='live'?'on':''}" type="button" data-act="ui" data-v="${UI==='live'?'old':'live'}" title="${UI==='live'?'Вернуть прежний вид':'Живой вид'}">✦</button>${UI==='live'?'<button class="tg34" type="button" data-act="th" title="Тема">◐</button>':''}`)}
+  {const tp=document.querySelector('#app .top');if(tp)tp.insertAdjacentHTML('beforeend',`<button class="tg34 ${UI==='live'?'on':''}" type="button" data-act="ui" data-v="${UI==='live'?'old':'live'}" title="${UI==='live'?'Вернуть прежний вид':'Новый вид'}">✦</button>${UI==='live'?'<button class="tg34" type="button" data-act="th" title="Тема">◐</button>':''}`)}
   {const L=LV();if(L)L.after(S.tab)}
   $('#nav').innerHTML=TABS.map(t=>`<button class="${S.tab===t[0]||(S.tab==='newobj'&&t[0]==='objects')?'on':''}" data-act="tab" data-t="${t[0]}"><svg viewBox="0 0 24 24">${ICONS[t[2]]}</svg>${t[1]}</button>`).join('');
   window.scrollTo(0,keep?y:0);
@@ -1553,6 +1553,6 @@ drawSky();
 })();
 })();
 </script>
-<script src="live.js?v=180"></script>
+<script src="live.js?v=181"></script>
 </body>
 </html>
