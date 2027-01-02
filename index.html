@@ -195,8 +195,66 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 .sc .row{padding:2px 0;gap:6px;font-size:13px;align-items:baseline}.sc .row>span:first-child{color:var(--mut)}
 .sc.tg{border-color:var(--gold);background:#fffaf0}.sc.be{background:#faf7f0}
 @media(max-width:380px){.scn{grid-template-columns:1fr}}
+
+/* ===== сделки: этапы, полоса, кольцо ===== */
+:root{--c-buy:#1d5a45;--c-rep:#d4b060;--c-fee:#b9b3a3;--c-mg:#2eb77c;--c-loss:#d8483d}
+.stg{display:flex;gap:4px;margin:12px 0 2px}.stg span{flex:1;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--dim);padding:6px 8px;border-radius:10px;background:var(--bg2);min-width:0;white-space:nowrap;overflow:hidden}
+.stg i{font-style:normal;width:18px;height:18px;border-radius:50%;background:var(--line);color:var(--mut);font-size:11px;display:grid;place-content:center;flex:none}
+.stg .done{color:var(--good)}.stg .done i{background:var(--good);color:#fff}.stg .now{background:color-mix(in srgb,var(--gold) 16%,var(--card));color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--gold)}.stg .now i{background:var(--gold);color:#fff}
+@media(max-width:420px){.stg span{font-size:11px;padding:6px 5px;gap:4px}.stg i{width:16px;height:16px}}
+.dc-g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 4px;padding-top:12px;border-top:1px solid var(--line)}
+.dc-g span{display:block;font-size:11.5px;color:var(--mut);font-weight:700}.dc-g b{font-size:17px;font-weight:800}.dc-g .pos b{color:var(--good)}.dc-g .neg b{color:var(--bad)}
+@media(max-width:420px){.dc-g b{font-size:15px}.dc-g span{font-size:10.5px}}
+.wrk{cursor:pointer}.wrk .wk{font-size:12.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
+.ringw{display:flex;align-items:center;gap:16px;margin:10px 0 6px}.ringw svg{width:96px;height:96px;flex:none}
+.ringw .rt{fill:none;stroke:var(--bg2);stroke-width:12}.ringw .rv{fill:none;stroke:var(--good);stroke-width:12;stroke-linecap:round}
+.ringw b{display:block;font-size:28px;font-weight:800;letter-spacing:-.6px}.ringw span{font-size:13.5px;color:var(--mut)}
+.wkd{font-size:14px;color:var(--mut)}.wkd b{font-weight:800}
+.stk{display:flex;height:22px;border-radius:8px;overflow:hidden;background:var(--bg2);gap:2px}
+.s{display:block}.stk .s{height:100%;border-radius:3px;min-width:0}
+.s.buy{background:var(--c-buy)}.s.rep{background:var(--c-rep)}.s.fee{background:var(--c-fee)}.s.mg{background:var(--c-mg)}.s.loss{background:var(--c-loss)}
+.s.plan{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 3px,transparent 3px 7px)}
+.leg.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px 14px;margin:0 0 12px}.leg>div{display:flex;align-items:center;gap:7px;font-size:12.5px;min-width:0}.leg i{width:12px;height:12px;border-radius:4px;flex:none}.leg span{color:var(--mut)}
+.dch{display:flex;flex-direction:column;gap:12px}.dr{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
+.dr-h{display:flex;justify-content:space-between;gap:10px;margin-bottom:5px;font-size:14px}.dr-h .nm{font-weight:700}.dr-h b{font-weight:800}.dr .stk{height:18px}
+.calctabs{flex-wrap:wrap;overflow:visible}
+/* ===== оформление: тема / цвета / размер ===== */
+html{zoom:var(--zm,1)}
+html[data-theme=m]{--bg:#e8ecef;--bg2:#dce3e8;--card:#f6f8fa;--line:#cdd7de;--ink:#19252f;--mut:#566775;--dim:#84949f}
+html[data-theme=d]{--bg:#0e1512;--bg2:#17211c;--card:#16201b;--line:#27352e;--ink:#eef4ef;--mut:#9bab9f;--dim:#6f8076;--em:#3ccf9a;--em2:#2fb887;--gold:#e0b04e;--gold2:#f0c868;--good:#45d698;--bad:#ff7266;--warn:#ffa24a;--c-buy:#3ccf9a;--c-rep:#e0b04e;--c-fee:#6f8076;--c-mg:#7ee8b8;--c-loss:#ff7266;color-scheme:dark}
+html[data-heat=soft]{--good:#4a9a78;--bad:#c4665c;--gold:#b59a5c;--em:#2c6b58}
+html[data-heat=bright]{--good:#0e9f63;--bad:#e0281a;--gold:#d99a0a;--em:#0a7a55}
+html[data-theme=d][data-heat=soft]{--good:#6fcaa2;--bad:#e58a80;--gold:#cdb274;--em:#63c4a3}
+html[data-theme=d][data-heat=bright]{--good:#2cf0a0;--bad:#ff5142;--gold:#ffc53a;--em:#1fe0a8}
+html[data-theme=d] body,html[data-theme=m] body{background:var(--bg)}
+html[data-theme=d] input,html[data-theme=d] select,html[data-theme=d] textarea{background:var(--card);color:var(--ink);border-color:var(--line)}
+html[data-theme=d] select option{background:var(--card);color:var(--ink)}
+html[data-theme=d] .note{background:rgba(224,176,78,.1);border-color:rgba(224,176,78,.35);color:var(--gold2)}
+html[data-theme=d] .chip{background:rgba(255,255,255,.06);color:var(--mut);border-color:var(--line)}
+html[data-theme=d] .chip.sold{color:var(--good);background:rgba(69,214,152,.12);border-color:rgba(69,214,152,.4)}
+html[data-theme=d] .chip.active{color:var(--gold2);background:rgba(224,176,78,.12);border-color:rgba(224,176,78,.4)}
+html[data-theme=d] .sgb{background:rgba(255,255,255,.07)}
+html[data-theme=d] tr.mrg td{background:rgba(69,214,152,.14);color:var(--good)}
+html[data-theme=d] .hero,html[data-theme=d] .goalhero,html[data-theme=d] .phero{background:linear-gradient(150deg,#1d3a2e,#16201b);border-color:var(--line)}
+html[data-theme=d] .sc,html[data-theme=d] .scn .sc{background:var(--bg2)}
+html[data-theme=d] .bar,html[data-theme=d] .stack{background:rgba(255,255,255,.08)}
+html[data-theme=d] .tab,html[data-theme=d] #rfsh,html[data-theme=d] .lkbtn{background:var(--card);color:var(--mut);border-color:var(--line)}
+html[data-theme=d] .tab.on,html[data-theme=d] .btn{color:#062117}
+html[data-theme=d] .btn.ghost{background:none;color:var(--em)}
+html[data-theme=d] nav,html[data-theme=m] nav{background:color-mix(in srgb,var(--card) 95%,transparent);border-color:var(--line)}
+html[data-theme=d] .tile,html[data-theme=d] .card,html[data-theme=d] .alld{background:var(--card);border-color:var(--line)}
+html[data-theme=m] .tile,html[data-theme=m] .card{background:var(--card);border-color:var(--line)}
+.lkbtn{width:34px;height:34px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(255,252,243,.94);color:var(--em);font-size:17px;line-height:1;cursor:pointer;flex:none}
+@media(max-width:480px){.lkbtn{width:30px;height:30px}}
+#lookp{position:fixed;z-index:60;right:10px;top:calc(56px + env(safe-area-inset-top));width:min(330px,calc(96vw/var(--zm,1)));background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 20px 50px -18px rgba(0,0,0,.45);display:none}
+#lookp.on{display:block}
+#lookp h4{margin:10px 0 6px;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}#lookp h4:first-child{margin-top:0}
+#lookp .sg{display:flex;gap:4px;background:var(--bg2);border-radius:12px;padding:3px}
+#lookp .sg button{flex:1;border:0;background:none;border-radius:9px;padding:8px 4px;font-weight:700;font-size:13px;color:var(--mut);cursor:pointer;font-family:inherit}
+#lookp .sg button.on{background:var(--em);color:#fff}
+html[data-theme=d] #lookp .sg button.on{color:#062117}
 </style>
-<link rel="stylesheet" href="live.css?v=181">
+<script>try{var L=JSON.parse(localStorage.getItem('fl.look')||'{}'),H=document.documentElement;if(L.t)H.setAttribute('data-theme',L.t);if(L.h)H.setAttribute('data-heat',L.h);if(L.z)H.style.setProperty('--zm',L.z)}catch(e){}</script>
 </head>
 <body>
 <div id="cover">
@@ -223,7 +281,7 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 <button id="rfsh" type="button" title="Обновить приложение"><span>⟳</span></button>
 <div id="app"></div>
 <nav id="nav"></nav>
-<script src="data.enc.js?v=181"></script>
+<script src="data.enc.js?v=182"></script>
 <script>
 (function(){
 'use strict';
@@ -392,7 +450,8 @@ function vHome(){
     const o=r.o,c=r.c,bud=num(o.budget),last=o.items.filter(i=>!i.x).slice(-6).reverse();
     let days='';if(o.start){const dd=Math.round((Date.now()-new Date(o.start))/86400000);if(dd>=0)days=` · ${dd} дн.`}
     h+=`<div class="card" style="cursor:pointer" data-act="open" data-id="${o.id}"><div class="row"><div class="grow"><h3 style="margin:0;font-size:17px">${esc(o.name)}</h3><div class="sub">${o.area?o.area+' м² · ':''}${o.start?'ремонт с '+fdate(o.start)+days:'старт не указан'}</div></div><div class="num" style="font-family:var(--serif);font-size:22px;font-weight:600">${money(c.total)}</div></div>
-     <div class="hint" style="margin-top:6px">${c.buy!=null?'куплена за '+mln(c.buy):'цена покупки не указана'}${c.n?' · '+c.n+' поз. расходов':' · расходы ещё не внесены'}</div>
+     ${stepper(o)}${(()=>{const m=dm(r);return `<div class="dc-g"><div><span>Куплено</span><b class="num">${c.buy!=null?mn(c.buy):'—'}</b></div><div><span>Потрачено</span><b class="num">${mn(c.total)}</b></div><div><span>${m.kind==='plan'?'Продажа (план)':'Продажа'}</span><b class="num">${m.V?mn(m.V):'—'}</b></div><div class="${m.mg==null?'':m.mg<0?'neg':'pos'}"><span>${m.kind==='plan'?'Прогноз прибыли':'Прибыль'}</span><b class="num">${m.mg==null?'—':smn(m.mg)}</b></div></div>`})()}
+     <div class="hint" style="margin-top:6px">${c.buy==null?'цена покупки не указана · ':''}${c.n?c.n+' поз. расходов':'расходы ещё не внесены'}</div>
      ${stageLine(o)}
      ${bud?`<div style="margin-top:10px"><div class="row hint"><span>Смета ${money(bud)}</span><span class="${c.total>bud?'bad':''}">${pct(c.total,bud)}</span></div><div class="bar" style="margin-top:5px"><i style="width:${Math.min(100,c.total/bud*100)}%;background:${c.total>bud?'var(--bad)':'var(--gold)'}"></i></div></div>`:''}
      ${contractBlock(o)}
@@ -401,6 +460,7 @@ function vHome(){
   h+=`<div class="h2">Все объекты</div><div class="card">${s.rows.map(r=>dealRow(r)).join('')}</div>`;
   const gm={};s.rows.forEach(r=>{for(const g in r.c.byG)gm[g]=(gm[g]||0)+r.c.byG[g]});
   h+=homeExtra(s,2);
+  h+=dealsChart(s.rows);
   h+=`<div class="h2">Куда уходят деньги</div><div class="card">${bars(gm,s.spent,k=>`data-act="expgo" data-id="all" data-b="g" data-k="${esc(k)}"`)}</div>`;
   h+=`<div class="h2">Данные</div><div class="card"><div class="hint" style="margin-bottom:8px">Цены сделок и расходы, введённые в приложении, хранятся на этом телефоне. Сохраняйте резервную копию.</div><div class="grid2"><button class="btn ghost" data-act="export">Скачать копию</button><button class="btn ghost" data-act="import">Загрузить копию</button></div><input type="file" id="impf" accept="application/json" style="display:none"></div>`;
   return h;
@@ -490,7 +550,7 @@ function planCard(o,c){
   ${a.tax>0?blk('За наличку (в ДКП как при покупке, маржа +'+mln(B,1)+')',b,x=>0):'<div class="hint" style="margin-top:10px">Налога нет (ДКП при покупке выше цены продажи) — вариант «за наличку» не нужен.</div>'}
   <div class="hint" style="margin-top:8px">Риелтор: до 40 млн — 0,5; 40–50 млн — 0,7; выше 50 млн — 0,8. Налог 10% с разницы ДКП. Оценку ремонта меняй во вкладке «Сделка».</div></div>`}
 function objSum(o,c){
-  let h=(LV()?LV().objTop(o,c):objHero(o,c))+passport(o,c)+planCard(o,c)+scenarios(o,c);
+  let h=objHero(o,c)+passport(o,c)+planCard(o,c)+scenarios(o,c);
   if(c.partial&&o.status==='sold')h+=`<div class="note warn">Расходы на ремонт по этому объекту пока не привязаны — маржа ниже завышена (без ремонта).</div>`;
   if(contractList(o).length)h+=`<div class="card"><h3>Договоры с мастерами</h3>${contractBlock(o)}</div>`;
   h+=`<div class="card"><h3>Результат сделки</h3>${pnl(o,c)}
@@ -551,9 +611,9 @@ function objDeal(o,c){
   return `<div class="card"><h3>Покупка и продажа</h3>
    <div class="grid2">${f('buy','Купил за, ₸ (факт)',d.buy)}${f('sell','Продал за, ₸ (факт)',d.sell)}</div>
    <div class="grid2">${f('buyDkp','Покупка в ДКП, ₸',d.buyDkp,'если иная')}${f('sellDkp','Продажа в ДКП, ₸',d.sellDkp,'если иная')}</div>
+   <div class="grid2">${f('sellPlan','Ожидаемая цена продажи, ₸',d.sellPlan,'для прогноза')}${f('sellPlanDkp','ДКП продажи (план), ₸',d.sellPlanDkp,'для налога в прогнозе')}</div>
    <div class="grid2">${f('realtor','Риелтор, ₸',d.realtor,'0')}${f('tax','Налог вручную, ₸',d.tax,'авто')}</div>
    <div class="grid2">${f('repairEst','Ремонт, оценка, ₸',d.repairEst,'для плана продажи')}${f('marginT','Целевая маржа, ₸',d.marginT,'4 000 000')}</div>
-   <div class="grid2">${f('sellPlan','Ожидаемая цена продажи, ₸',d.sellPlan,'для прикидки')}<div></div></div>
    <div class="grid2">${f('extra','Прочие затраты, ₸',d.extra,'коммуналка и др.')}<div><label>Месяц покупки</label><input type="month" data-deal="buyDate" value="${esc(d.buyDate||'')}"></div></div>
    <div class="grid2"><div><label>Дата продажи</label><input type="text" inputmode="numeric" data-deal="sellDate" value="${esc(d.sellDate||'')}" placeholder="2026-10-24 (или ГГГГ-ММ)"></div><div></div></div>
    <div class="hint" style="margin-top:8px">Налог по умолчанию: 10% × (продажа в ДКП − покупка в ДКП). Если в ДКП цены те же, что фактические, поля ДКП можно не заполнять.</div></div>
@@ -976,13 +1036,8 @@ function planSvg(){
  PLAN.p.forEach(p=>s+=`<text x="${p[0]}" y="${p[1]+6}" font-size="20" fill="#2f6fb0" text-anchor="middle" font-weight="800">П</text>`);
  return s+'</svg>'}
 function vCalc(){
- const c=cs();let h='';
- if(!c.sec){
-  h=`<div class="top"><div><div class="brand">Расчёты</div><div class="sub">Типовые наборы и калькуляторы · копируются в WhatsApp</div></div></div>`+CSEC.map(x=>`<div class="card" data-act="csec" data-s="${x[0]}" style="cursor:pointer;display:flex;gap:14px;align-items:center"><div style="font-size:28px">${x[1]}</div><div style="flex:1"><div style="font-weight:700">${x[2]}</div><div class="hint">${x[3]}</div></div><div style="color:var(--mut)">›</div></div>`).join('');
-  return h}
- const s=CSEC.find(x=>x[0]===c.sec);
- h=`<div class="top"><div><div class="brand" style="font-size:22px">${s[1]} ${s[2]}</div></div></div><div id="calcin">${calcIn(c)}</div><div id="calcout">${calcOut(c)}</div><button class="tab" data-act="cback" style="margin:4px 0 24px">‹ Все расчёты</button>`;
- return h}
+ const c=cs();if(!c.sec||!CSEC.find(x=>x[0]===c.sec))c.sec=CSEC[0][0];
+ return `<div class="top"><div><div class="brand">Расчёты</div><div class="sub">Типовые наборы и калькуляторы · копируются в WhatsApp</div></div></div><div class="tabs calctabs">${CSEC.map(x=>`<button class="tab ${x[0]===c.sec?'on':''}" data-act="csec" data-s="${x[0]}">${x[1]} ${x[2]}</button>`).join('')}</div><div id="calcin">${calcIn(c)}</div><div id="calcout">${calcOut(c)}</div>`}
 function numIn(path,v,w){return `<input data-ci="${path}" inputmode="decimal" value="${String(v).replace('.',',')}" ${w?`style="width:${w}"`:''}>`}
 function calcIn(c){
  if(c.sec==='ceil'){const k=c.ceil;
@@ -1118,16 +1173,18 @@ function scenarios(o,c){
   if(o.status==='sold'||c.buy==null)return '';
   const plan=num((o.deal||{}).sellPlan);
   const d=o.deal||{},bD=c.bD!=null?c.bD:c.buy,est=num(d.repairEst),Rr=Math.max(est||0,c.total),R=Rr+(c.extra||0);
-  const mt=num(d.marginT)!=null?num(d.marginT):4e6;
+  const mt=num(d.marginT)!=null?num(d.marginT):4e6,pD=num(d.sellPlanDkp);
+  const txAt=pr=>num(d.tax)!=null?num(d.tax):Math.max(0,Math.round(TAX_RATE*((pD!=null?pD:pr)-bD)));
+  const solveD=(Mg)=>{let rl=0.5e6,sell=0;const t=txAt(0);for(let k=0;k<6;k++){sell=Mg+c.buy+R+rl+t;const n=rlFor(sell);if(n===rl)break;rl=n}return {sell}};
   const ms=[...new Set([0,2e6,mt,mt+2e6])].sort((a,b)=>a-b);
   const up=x=>Math.ceil(x/1e5)*1e5;
   const rows=ms.map(M=>{
-    const p=planSolve(c.buy,bD,R,M,false),pr=up(p.sell),rl=rlFor(pr),tx=Math.max(0,Math.round(TAX_RATE*(pr-bD)));
+    const p=pD!=null?solveD(M):planSolve(c.buy,bD,R,M,false),pr=up(p.sell),rl=rlFor(pr),tx=txAt(pr);
     const cost=c.buy+R+rl+tx,mg=pr-cost;
     return {M,pr,rl,tx,mg,roi:cost?mg/cost:null,sqm:c.area?pr/c.area:null};
   });
-  if(plan){const rl=rlFor(plan),tx=Math.max(0,Math.round(TAX_RATE*(plan-bD))),cost=c.buy+R+rl+tx,mg=plan-cost;rows.push({M:'plan',pr:plan,rl,tx,mg,roi:cost?mg/cost:null,sqm:c.area?plan/c.area:null})}
-  return `<div class="card"><h3>Сценарии продажи</h3><div class="hint" style="margin-bottom:8px">Что получится при разной цене. Ремонт в расчёте: <b>${money(Rr)}</b> (${est&&est>=c.total?'оценка ремонта; уже потрачено '+money(c.total):'потрачено; оценка не задана или меньше факта'}). Риелтор по шкале, налог 10% с разницы ДКП (покупка в ДКП ${money(bD)}).</div>
+  if(plan){const rl=rlFor(plan),tx=txAt(plan),cost=c.buy+R+rl+tx,mg=plan-cost;rows.push({M:'plan',pr:plan,rl,tx,mg,roi:cost?mg/cost:null,sqm:c.area?plan/c.area:null})}
+  return `<div class="card"><h3>Сценарии продажи</h3><div class="hint" style="margin-bottom:8px">Что получится при разной цене. Ремонт в расчёте: <b>${money(Rr)}</b> (${est&&est>=c.total?'оценка ремонта; уже потрачено '+money(c.total):'потрачено; оценка не задана или меньше факта'}). Риелтор по шкале, налог 10% с разницы ДКП (${pD!=null?'продажа в ДКП <b>'+money(pD)+'</b>, ':''}покупка в ДКП ${money(bD)}).</div>
   <div class="scn">${rows.map(r=>`<div class="sc ${r.M===0?'be':''} ${r.M===mt||r.M==='plan'?'tg':''}"><div class="st">${r.M==='plan'?'Ваш план':r.M===0?'Безубыток':r.M===mt?'Целевая маржа':'Маржа от '+mln1(r.M)}</div><div class="sp num">${money(r.pr)}</div><div class="row"><span>Прибыль</span><span class="num ${r.mg>=0?'good':'bad'}"><b>${sm2(r.mg)}</b></span></div><div class="row"><span>ROI</span><span class="num">${pc1(r.roi)}</span></div><div class="row"><span>Риелтор + налог</span><span class="num">${money(r.rl+r.tx)}</span></div>${r.sqm?`<div class="row"><span>Цена за м²</span><span class="num">${money(r.sqm)}</span></div>`:''}</div>`).join('')}</div></div>`;
 }
 function objHero(o,c){
@@ -1137,15 +1194,46 @@ function objHero(o,c){
    <div class="pm"><div><span>ROI</span><b>${c.roi!=null&&!c.partial?pc1(c.roi):'—'}</b></div><div><span>Себестоимость</span><b>${c.buy!=null?mln(c.costs):'нет цены покупки'}</b></div><div><span>Цена продажи</span><b>${c.sell!=null?mln(c.sell):(num((o.deal||{}).sellPlan)?'план '+mln(num(o.deal.sellPlan)):'не указана')}</b></div><div><span>Маржа / м²</span><b>${c.area&&hasM?money(c.margin/c.area):'—'}</b></div></div></div>
   <div class="card"><h3>Путь денег: от покупки до прибыли</h3>${waterfall(o,c)}</div>`;
 }
+/* ---- сделки: полоса «из чего состоит сделка», этапы, кольцо ---- */
+const mn=x=>(x/1e6).toFixed(1).replace('.',','),smn=x=>(x>=0?'+':'−')+mn(Math.abs(x));
+function dproj(o,c,price){
+  if(c.buy==null||!price)return null;const d=o.deal||{},bD=c.bD!=null?c.bD:c.buy,est=num(d.repairEst),R=Math.max(est||0,c.total)+(c.extra||0),pD=num(d.sellPlanDkp);
+  const rl=rlFor(price),tax=num(d.tax)!=null?num(d.tax):Math.max(0,Math.round(TAX_RATE*((pD!=null?pD:price)-bD))),cost=c.buy+R+rl+tax;
+  return {cost,mg:price-cost,roi:cost?(price-cost)/cost:null,rl,tax,R};
+}
+function dm(r){
+  const o=r.o,c=r.c,plan=num((o.deal||{}).sellPlan),now=(c.buy||0)+c.total;
+  if(c.sell!=null&&c.margin!=null)return {o,c,V:c.sell,cost:c.costs,mg:c.margin,kind:c.partial?'part':'fact',now,buy:c.buy||0,rep:c.total+(c.extra||0),fee:(c.realtor||0)+(c.tax||0)};
+  if(plan&&c.buy!=null){const p=dproj(o,c,plan);return {o,c,V:plan,cost:p.cost,mg:p.mg,kind:'plan',now,buy:c.buy,rep:p.R,fee:p.rl+p.tax}}
+  return {o,c,V:null,cost:now,mg:null,kind:'none',now,buy:c.buy||0,rep:c.total,fee:0};
+}
+function stepper(o){
+  const cur={active:1,listed:2,sold:3}[o.status];if(cur==null)return '';
+  return `<div class="stg">${['Куплен','Ремонт','В продаже','Продан'].map((t,i)=>`<span class="${i<cur?'done':i===cur?'now':''}"><i>${i<cur?'✓':i+1}</i>${t}</span>`).join('')}</div>`;
+}
+function ringCard(inv,planSum,n,projP){
+  const r=44,cc=2*Math.PI*r,v=planSum?Math.max(0,Math.min(1,inv/planSum)):0;
+  return `<div class="card wrk" data-act="go" data-t="objects"><div class="wk">Сейчас в работе</div><div class="ringw"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="${r}" class="rt"/><circle cx="55" cy="55" r="${r}" class="rv" stroke-dasharray="${(cc*v).toFixed(1)} ${cc.toFixed(1)}" transform="rotate(-90 55 55)"/></svg><div><b>${mn(inv)} млн</b><span>${planSum?'из '+mn(planSum)+' млн после продажи':n+' '+(n===1?'объект':n<5?'объекта':'объектов')+' в ремонте'}</span></div></div>${planSum?`<div class="wkd">Прогноз прибыли <b class="${projP>=0?'good':'bad'}">${smn(projP)} млн</b></div>`:''}</div>`;
+}
+const DLEG=[['buy','Покупка'],['rep','Ремонт'],['fee','Налог и риелтор'],['mg','Прибыль']];
+function dstack(m,scale){
+  const tot=Math.max(scale,1),w=x=>Math.max(0,x/tot*100).toFixed(2)+'%',plan=m.kind==='plan'?' plan':'',loss=m.mg!=null&&m.mg<0;
+  return `<div class="stk"><i class="s buy" style="width:${w(m.buy)}"></i><i class="s rep" style="width:${w(m.rep)}"></i>${m.fee>0?`<i class="s fee" style="width:${w(m.fee)}"></i>`:''}${m.mg!=null?`<i class="s ${loss?'loss':'mg'}${plan}" style="width:${w(Math.abs(m.mg))}"></i>`:''}</div>`;
+}
+function dealsChart(rowsIn){
+  const ms=rowsIn.filter(r=>r.o.status!=='personal').map(dm).filter(m=>m.V!=null||m.cost>0);if(!ms.length)return '';
+  const mx=Math.max(...ms.map(m=>Math.max(m.V||0,m.cost)),1);
+  ms.sort((a,b)=>{const ka=a.o.status==='sold'?1:0,kb=b.o.status==='sold'?1:0;if(ka!==kb)return ka-kb;return ((b.o.deal||{}).sellDate||'')>((a.o.deal||{}).sellDate||'')?1:-1});
+  return `<div class="h2">Все сделки на одной шкале</div><div class="card"><div class="leg top">${DLEG.map(([k,t])=>`<div><i class="s ${k}"></i><span>${t}</span></div>`).join('')}<div><i class="s mg plan"></i><span>прогноз</span></div></div>
+  <div class="dch">${ms.map(m=>`<button class="dr" data-act="open" data-id="${esc(m.o.id)}"><div class="dr-h"><span class="nm">${esc(m.o.name.replace(/\s*40-3-174$/,''))}</span><b class="num ${m.mg==null?'':m.mg<0?'bad':'good'}">${m.mg==null?'—':(m.kind==='plan'?'≈ ':'')+smn(m.mg)}</b></div>${dstack(m,mx)}</button>`).join('')}</div><div class="hint" style="margin-top:8px">Длина полосы — цена продажи (факт или ваш план). Сегменты — из чего она состоит. Шкала одна для всех сделок, значения в млн ₸.</div></div>`;
+}
 function homeExtra(s,part){
   const sum=(a,f)=>a.reduce((t,r)=>t+f(r),0);
   const rows=s.rows,act=rows.filter(r=>r.o.status==='active');
   let h='';
   if(part===1&&act.length){
     const inv=sum(act,r=>(r.c.buy||0)+r.c.total),pl=act.filter(r=>num((r.o.deal||{}).sellPlan)),no=act.length-pl.length,tot=sum(pl,r=>num(r.o.deal.sellPlan));
-    h+=`<div class="tiles">
-     <button class="tile arr" data-act="go" data-t="objects"><div class="l">Сейчас в работе</div><div class="v">${mln1(inv)}</div><div class="s">${act.length} объекта в ремонте · покупка + расходы</div></button>
-     <button class="tile arr" data-act="go" data-t="objects"><div class="l">После продажи</div><div class="v">${pl.length?mln1(tot):'—'}</div><div class="s">${pl.length?pl.map(r=>esc(r.o.name.replace(/\s*\d.*$/,''))+' '+(num(r.o.deal.sellPlan)/1e6).toFixed(0)).join(' · ')+(no?' · у '+no+' нет цены':''):'укажите цену продажи в «Сделка»'}</div></button></div>`;
+    h+=ringCard(inv,tot,act.length,sum(pl,r=>dm(r).mg));
     if(pl.length&&no){const miss=act.filter(r=>!num((r.o.deal||{}).sellPlan));h+=`<div class="note">Не указана ожидаемая цена продажи: ${miss.map(r=>'<b>'+esc(r.o.name)+'</b>').join(', ')} — вкладка «Сделка» объекта, поле «Ожидаемая цена продажи».</div>`}
   }
   if(part===1)return h;
@@ -1160,32 +1248,32 @@ function homeExtra(s,part){
   if(ops.length)h+=`<div class="h2">Последние операции</div><div class="card">${ops.slice(0,8).map(x=>`<div class="op" data-act="open" data-id="${x.o.id}"><div class="grow"><div class="t">${esc(x.i.n)}</div><div class="hint">${fdate(x.i.d)} · ${esc(x.o.name)} · ${esc(x.i.g)}</div></div><span class="num"><b>${money(x.i.a)}</b></span></div>`).join('')}</div>`;
   return h;
 }
-/* ---- режим ✦ Живой ---- */
-let UI='old',TH='m';try{UI=localStorage.getItem('fl.ui')==='live'?'live':'old';TH=localStorage.getItem('fl.th')||'m'}catch(_){}
-document.documentElement.setAttribute('data-ui',UI);document.documentElement.setAttribute('data-th',TH);
-const LV=()=>UI==='live'&&window.FLL?window.FLL:null;
-function setUI(v){UI=v;try{localStorage.setItem('fl.ui',v)}catch(_){}document.documentElement.setAttribute('data-ui',v);if(v!=='live'&&window.FLL)window.FLL.off()}
-function cycTh(){TH=TH==='d'?'m':'d';try{localStorage.setItem('fl.th',TH)}catch(_){}document.documentElement.setAttribute('data-th',TH);if(window.FLL)window.FLL.bg()}
-const uiSw=()=>`<div class="uisw" role="group" aria-label="Вид"><span>Вид</span><button class="${UI==='old'?'on':''}" data-act="ui" data-v="old">Прежний</button><button class="${UI==='live'?'on':''}" data-act="ui" data-v="live">Новый</button></div>`;
-const dataBlock=()=>`<div class="h2">Данные</div><div class="card"><div class="hint" style="margin-bottom:8px">Цены сделок и расходы, введённые в приложении, хранятся на этом телефоне. Сохраняйте резервную копию.</div><div class="grid2"><button class="btn ghost" data-act="export">Скачать копию</button><button class="btn ghost" data-act="import">Загрузить копию</button></div><input type="file" id="impf" accept="application/json" style="display:none"></div>`;
-function openObj(id){S.os='';S.tab='objects';S.obj=id;S.otab='sum';S.of='';S.oq='';S.olim=60;S.omat={q:'',g:''};render()}
-window.FLAPI={contractBlock,S,calc,stats,allObjects,rowsAll,rowsFlip,money,mln,mln1,esc,num,fdate,GCOL,TAX_RATE,rlFor,planSolve,waterfall,monthsBars,homeExtra,taxPaid,uiSw,dataBlock,open:openObj,render:k=>render(k)};
+/* ---- панель оформления ◐ ---- */
+const LOOK={t:'l',h:'n',z:1};try{Object.assign(LOOK,JSON.parse(localStorage.getItem('fl.look')||'{}'))}catch(_){}
+function lookApply(){const H=document.documentElement;H.setAttribute('data-theme',LOOK.t);H.setAttribute('data-heat',LOOK.h);H.style.setProperty('--zm',LOOK.z);try{localStorage.setItem('fl.look',JSON.stringify(LOOK))}catch(_){}}
+const LZ=[.78,.88,1,1.1,1.2];
+function lookHtml(){
+  const sg=(k,arr)=>`<div class="sg">${arr.map(([v,t,st])=>`<button data-act="lookset" data-k="${k}" data-v="${v}" class="${String(LOOK[k])===String(v)?'on':''}"${st?` style="${st}"`:''}>${t}</button>`).join('')}</div>`;
+  return `<h4>Тема</h4>${sg('t',[['l','Светлая'],['m','Приглушённая'],['d','Тёмная']])}<h4>Цвета карт</h4>${sg('h',[['s','Мягкие'],['n','Обычные'],['b','Яркие']])}<h4>Размер</h4>${sg('z',LZ.map((z,i)=>[z,'A','font-size:'+(11+i*2.5)+'px']))}`;
+}
+function lookToggle(force){let p=document.getElementById('lookp');if(!p){p=document.createElement('div');p.id='lookp';document.body.appendChild(p)}const on=force!==undefined?force:!p.classList.contains('on');if(on)p.innerHTML=lookHtml();p.classList.toggle('on',on)}
+document.addEventListener('click',e=>{const p=document.getElementById('lookp');if(p&&p.classList.contains('on')&&!p.contains(e.target)&&!e.target.closest('[data-act=look]'))p.classList.remove('on')},true);
+lookApply();
 function render(keep){
   const y=window.scrollY;let h;
   if(S.tab==='newobj')h=vNewObj();
-  else if(S.tab==='objects')h=S.obj?vObject():(LV()?LV().objects():vObjects());
+  else if(S.tab==='objects')h=S.obj?vObject():vObjects();
   else if(S.tab==='exp')h=vExpenses();
   else if(S.tab==='mat')h=vMaterials();
   else if(S.tab==='ana')h=vAnalytics();
   else if(S.tab==='tax')h=vTax();
   else if(S.tab==='goal')h=vGoal();
   else if(S.tab==='calc')h=vCalc();
-  else h=(LV()?LV().home():vHome().replace('</div><div class="hero"','</div>'+uiSw()+'<div class="hero"'))+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v181 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
+  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v182 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
   {const rb=document.getElementById('rfsh');if(rb){rb.classList.remove('inrow');document.body.appendChild(rb)}}
   $('#app').innerHTML=h;
   {const rb=document.getElementById('rfsh'),tp=document.querySelector('#app .top');if(rb&&tp){tp.appendChild(rb);rb.classList.add('inrow')}}
-  {const tp=document.querySelector('#app .top');if(tp)tp.insertAdjacentHTML('beforeend',`<button class="tg34 ${UI==='live'?'on':''}" type="button" data-act="ui" data-v="${UI==='live'?'old':'live'}" title="${UI==='live'?'Вернуть прежний вид':'Новый вид'}">✦</button>${UI==='live'?'<button class="tg34" type="button" data-act="th" title="Тема">◐</button>':''}`)}
-  {const L=LV();if(L)L.after(S.tab)}
+  {const tp=document.querySelector('#app .top');if(tp)tp.insertAdjacentHTML('beforeend','<button class="lkbtn" type="button" data-act="look" title="Оформление">◐</button>')}
   $('#nav').innerHTML=TABS.map(t=>`<button class="${S.tab===t[0]||(S.tab==='newobj'&&t[0]==='objects')?'on':''}" data-act="tab" data-t="${t[0]}"><svg viewBox="0 0 24 24">${ICONS[t[2]]}</svg>${t[1]}</button>`).join('');
   window.scrollTo(0,keep?y:0);
   navSync();
@@ -1407,8 +1495,8 @@ document.addEventListener('click',e=>{
   else if(a==='badd'){cs().bath.dec.push({n:'Декор',l:1,h:1,t:'120x60'});save();render(true)}
   else if(a==='bdel'){cs().bath.dec.pop();save();render(true)}
   else if(a==='tdel'){cs().tile.rows.pop();save();render(true)}
-  else if(a==='ui'){setUI(el.dataset.v);render(true)}
-  else if(a==='th'){cycTh()}
+  else if(a==='look'){lookToggle()}
+  else if(a==='lookset'){const k=el.dataset.k,v=el.dataset.v;LOOK[k]=k==='z'?+v:v;lookApply();lookToggle(true)}
   else if(a==='tab'){S.tab=el.dataset.t;if(S.tab==='objects')S.obj=null;if(S.tab==='ana')S.ana.year=null;render()}
   else if(a==='go'){S.tab=el.dataset.t;S.obj=null;if(el.dataset.sub){S.ana.sub=el.dataset.sub;S.ana.year=null}render()}
   else if(a==='itemgo'){S.tab='objects';S.obj=el.dataset.id;S.otab='items';S.of=el.dataset.g||'';S.os=el.dataset.s||'';S.oq='';S.olim=60;render()}
@@ -1553,6 +1641,5 @@ drawSky();
 })();
 })();
 </script>
-<script src="live.js?v=181"></script>
 </body>
 </html>
