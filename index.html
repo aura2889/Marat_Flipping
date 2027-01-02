@@ -217,32 +217,32 @@ tr.total td{font-weight:800;border-top:2px solid var(--gold2)}
 .leg.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px 14px;margin:0 0 12px}.leg>div{display:flex;align-items:center;gap:7px;font-size:12.5px;min-width:0}.leg i{width:12px;height:12px;border-radius:4px;flex:none}.leg span{color:var(--mut)}
 .dch{display:flex;flex-direction:column;gap:12px}.dr{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
 .dr-h{display:flex;justify-content:space-between;gap:10px;margin-bottom:5px;font-size:14px}.dr-h .nm{font-weight:700}.dr-h b{font-weight:800}.dr .stk{height:18px}.dr-f{margin-top:4px;font-size:12px}
-.calctabs{flex-wrap:wrap;overflow:visible}
+.calctabs{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;overflow:visible;margin:0 0 13px;padding:0}.calctabs .tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;font-size:10.5px;border-radius:12px;line-height:1.15;text-align:center}.calctabs .tab b{font-size:19px;font-weight:400}
 /* ===== оформление: тема / цвета / размер ===== */
 html{zoom:var(--zm,1)}
-html[data-theme=m]{--bg:#e8ecef;--bg2:#dce3e8;--card:#f6f8fa;--line:#cdd7de;--ink:#19252f;--mut:#566775;--dim:#84949f}
+html[data-theme=m]{--bg:#2a3230;--bg2:#323b38;--card:#37413d;--line:#46524d;--ink:#e9efea;--mut:#a4b1a9;--dim:#7e8c85;--em:#4fb38c;--em2:#3f9d78;--gold:#d2b36a;--gold2:#e4c983;--good:#5cc79a;--bad:#ef8377;--warn:#eeaa5c;--c-buy:#4fb38c;--c-rep:#d2b36a;--c-fee:#7e8c85;--c-mg:#86dcb6;--c-loss:#ef8377;color-scheme:dark}
 html[data-theme=d]{--bg:#0e1512;--bg2:#17211c;--card:#16201b;--line:#27352e;--ink:#eef4ef;--mut:#9bab9f;--dim:#6f8076;--em:#3ccf9a;--em2:#2fb887;--gold:#e0b04e;--gold2:#f0c868;--good:#45d698;--bad:#ff7266;--warn:#ffa24a;--c-buy:#3ccf9a;--c-rep:#e0b04e;--c-fee:#6f8076;--c-mg:#7ee8b8;--c-loss:#ff7266;color-scheme:dark}
 html[data-heat=soft]{--good:#4a9a78;--bad:#c4665c;--gold:#b59a5c;--em:#2c6b58}
 html[data-heat=bright]{--good:#0e9f63;--bad:#e0281a;--gold:#d99a0a;--em:#0a7a55}
-html[data-theme=d][data-heat=soft]{--good:#6fcaa2;--bad:#e58a80;--gold:#cdb274;--em:#63c4a3}
-html[data-theme=d][data-heat=bright]{--good:#2cf0a0;--bad:#ff5142;--gold:#ffc53a;--em:#1fe0a8}
-html[data-theme=d] body,html[data-theme=m] body{background:var(--bg)}
-html[data-theme=d] input,html[data-theme=d] select,html[data-theme=d] textarea{background:var(--card);color:var(--ink);border-color:var(--line)}
-html[data-theme=d] select option{background:var(--card);color:var(--ink)}
-html[data-theme=d] .note{background:rgba(224,176,78,.1);border-color:rgba(224,176,78,.35);color:var(--gold2)}
-html[data-theme=d] .chip{background:rgba(255,255,255,.06);color:var(--mut);border-color:var(--line)}
-html[data-theme=d] .chip.sold{color:var(--good);background:rgba(69,214,152,.12);border-color:rgba(69,214,152,.4)}
-html[data-theme=d] .chip.active{color:var(--gold2);background:rgba(224,176,78,.12);border-color:rgba(224,176,78,.4)}
-html[data-theme=d] .sgb{background:rgba(255,255,255,.07)}
-html[data-theme=d] tr.mrg td{background:rgba(69,214,152,.14);color:var(--good)}
-html[data-theme=d] .hero,html[data-theme=d] .goalhero,html[data-theme=d] .phero{background:linear-gradient(150deg,#1d3a2e,#16201b);border-color:var(--line)}
-html[data-theme=d] .sc,html[data-theme=d] .scn .sc{background:var(--bg2)}
-html[data-theme=d] .bar,html[data-theme=d] .stack{background:rgba(255,255,255,.08)}
-html[data-theme=d] .tab,html[data-theme=d] #rfsh,html[data-theme=d] .lkbtn{background:var(--card);color:var(--mut);border-color:var(--line)}
-html[data-theme=d] .tab.on,html[data-theme=d] .btn{color:#062117}
-html[data-theme=d] .btn.ghost{background:none;color:var(--em)}
-html[data-theme=d] nav,html[data-theme=m] nav{background:color-mix(in srgb,var(--card) 95%,transparent);border-color:var(--line)}
-html[data-theme=d] .tile,html[data-theme=d] .card,html[data-theme=d] .alld{background:var(--card);border-color:var(--line)}
+html[data-dk][data-heat=soft]{--good:#6fcaa2;--bad:#e58a80;--gold:#cdb274;--em:#63c4a3}
+html[data-dk][data-heat=bright]{--good:#2cf0a0;--bad:#ff5142;--gold:#ffc53a;--em:#1fe0a8}
+html[data-dk] body,html[data-theme=m] body{background:var(--bg)}
+html[data-dk] input,html[data-dk] select,html[data-dk] textarea{background:var(--card);color:var(--ink);border-color:var(--line)}
+html[data-dk] select option{background:var(--card);color:var(--ink)}
+html[data-dk] .note{background:rgba(224,176,78,.1);border-color:rgba(224,176,78,.35);color:var(--gold2)}
+html[data-dk] .chip{background:rgba(255,255,255,.06);color:var(--mut);border-color:var(--line)}
+html[data-dk] .chip.sold{color:var(--good);background:rgba(69,214,152,.12);border-color:rgba(69,214,152,.4)}
+html[data-dk] .chip.active{color:var(--gold2);background:rgba(224,176,78,.12);border-color:rgba(224,176,78,.4)}
+html[data-dk] .sgb{background:rgba(255,255,255,.07)}
+html[data-dk] tr.mrg td{background:rgba(69,214,152,.14);color:var(--good)}
+html[data-dk] .hero,html[data-dk] .goalhero,html[data-dk] .phero{background:linear-gradient(150deg,#1d3a2e,#16201b);border-color:var(--line)}html[data-theme=m] .hero,html[data-theme=m] .goalhero,html[data-theme=m] .phero{background:linear-gradient(150deg,#3b5a4c,#37413d)}
+html[data-dk] .sc,html[data-dk] .scn .sc{background:var(--bg2)}
+html[data-dk] .bar,html[data-dk] .stack{background:rgba(255,255,255,.08)}
+html[data-dk] .tab,html[data-dk] #rfsh,html[data-dk] .lkbtn{background:var(--card);color:var(--mut);border-color:var(--line)}
+html[data-dk] .tab.on{background:var(--em);border-color:var(--em);color:#062117}html[data-dk] .btn{color:#062117}
+html[data-dk] .btn.ghost{background:none;color:var(--em)}
+html[data-dk] nav,html[data-theme=m] nav{background:color-mix(in srgb,var(--card) 95%,transparent);border-color:var(--line)}
+html[data-dk] .tile,html[data-dk] .card,html[data-dk] .alld{background:var(--card);border-color:var(--line)}
 html[data-theme=m] .tile,html[data-theme=m] .card{background:var(--card);border-color:var(--line)}
 .lkbtn{width:34px;height:34px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(255,252,243,.94);color:var(--em);font-size:17px;line-height:1;cursor:pointer;flex:none}
 @media(max-width:480px){.lkbtn{width:30px;height:30px}}
@@ -252,9 +252,9 @@ html[data-theme=m] .tile,html[data-theme=m] .card{background:var(--card);border-
 #lookp .sg{display:flex;gap:4px;background:var(--bg2);border-radius:12px;padding:3px}
 #lookp .sg button{flex:1;border:0;background:none;border-radius:9px;padding:8px 4px;font-weight:700;font-size:13px;color:var(--mut);cursor:pointer;font-family:inherit}
 #lookp .sg button.on{background:var(--em);color:#fff}
-html[data-theme=d] #lookp .sg button.on{color:#062117}
+html[data-dk] #lookp .sg button.on{color:#062117}
 </style>
-<script>try{var L=JSON.parse(localStorage.getItem('fl.look')||'{}'),H=document.documentElement;if(L.t)H.setAttribute('data-theme',L.t);if(L.h)H.setAttribute('data-heat',L.h);if(L.z)H.style.setProperty('--zm',L.z)}catch(e){}</script>
+<script>try{var L=JSON.parse(localStorage.getItem('fl.look')||'{}'),H=document.documentElement;if(L.t)H.setAttribute('data-theme',L.t);if(L.t=='d'||L.t=='m')H.setAttribute('data-dk','1');if(L.h)H.setAttribute('data-heat',L.h);if(L.z)H.style.setProperty('--zm',L.z)}catch(e){}</script>
 </head>
 <body>
 <div id="cover">
@@ -281,7 +281,7 @@ html[data-theme=d] #lookp .sg button.on{color:#062117}
 <button id="rfsh" type="button" title="Обновить приложение"><span>⟳</span></button>
 <div id="app"></div>
 <nav id="nav"></nav>
-<script src="data.enc.js?v=183"></script>
+<script src="data.enc.js?v=184"></script>
 <script>
 (function(){
 'use strict';
@@ -473,8 +473,11 @@ function vObjects(){
   else if(S.ofl==='sold')rows=rows.filter(r=>r.o.status==='sold');
   let h=`<div class="top"><div><div class="brand">Объекты</div><div class="sub">${cnt.all} в книге</div></div><button class="btn small" data-act="newobj">+ Объект</button></div>
   <div class="tabs">${[['all','Все'],['active','В ремонте'],['sold','Проданные']].map(t=>`<button class="tab ${S.ofl===t[0]?'on':''}" data-act="ofl" data-f="${t[0]}">${t[1]} · ${cnt[t[0]]}</button>`).join('')}</div><div class="card">`;
-  h+=rows.map(r=>dealRow(r,chip(r.o.status))).join('')||'<div class="mut">Пусто</div>';
-  return h+`</div>`;
+  h=h.replace(/<div class="card">$/,'');
+  const pers=rows.filter(r=>r.o.status==='personal');
+  h+=dealsChart(rows)||'<div class="card mut">Пусто</div>';
+  if(pers.length)h+=`<div class="h2">Личное</div><div class="card">${pers.map(r=>dealRow(r,chip(r.o.status))).join('')}</div>`;
+  return h;
 }
 function vNewObj(){
   return `<button class="back" data-act="tab" data-t="objects">← Объекты</button><div class="card"><h3>Новый объект</h3>
@@ -1020,7 +1023,7 @@ function calcDef(){return{sec:'',ev:'k',adj:{},
 function cs(){if(!LS.calc)LS.calc=calcDef();const d=calcDef(),c=LS.calc;for(const k in d)if(c[k]===undefined)c[k]=d[k];return c}
 const f2=(n,d=2)=>(Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toString().replace('.',',');
 const nm=v=>{const x=parseFloat(String(v).replace(',','.'));return isNaN(x)?0:x};
-function cpBtn(t){return `<button class="cpi" type="button" style="font-size:13px;opacity:1;color:var(--em);border:1px solid var(--line);border-radius:10px;padding:7px 12px;margin:0;background:#fff" data-cpt="${esc(t)}">⧉ Копировать</button>`}
+function cpBtn(t){return `<button class="cpi" type="button" style="font-size:13px;opacity:1;color:var(--em);border:1px solid var(--line);border-radius:10px;padding:7px 12px;margin:0;background:var(--card)" data-cpt="${esc(t)}">⧉ Копировать</button>`}
 const CSEC=[['elec','⚡','Розетки и выключатели','2-комн.: с кладовкой и без, схема'],['ceil','⬜','Натяжной потолок','площадь, парящий, трек, споты'],['bath','🛁','Ванная: стены, декор, пол','периметр, декор, пол — штуки'],['tile','🟫','Кафель','пол и стены, штуки и м²'],['wall','🖼','Обои','рулоны на комнаты'],['plin','▭','Плинтус','штуки по периметру']];
 function planSvg(){
  const R=(x0,y0,x1,y1,l,lx,ly)=>`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="#fffdf6" stroke="#6b5a3a" stroke-width="3"/><text x="${lx}" y="${ly}" font-size="17" fill="#a89a78" text-anchor="middle">${l}</text>`;
@@ -1036,7 +1039,7 @@ function planSvg(){
  return s+'</svg>'}
 function vCalc(){
  const c=cs();if(!c.sec||!CSEC.find(x=>x[0]===c.sec))c.sec=CSEC[0][0];
- return `<div class="top"><div><div class="brand">Расчёты</div><div class="sub">Типовые наборы и калькуляторы · копируются в WhatsApp</div></div></div><div class="tabs calctabs">${CSEC.map(x=>`<button class="tab ${x[0]===c.sec?'on':''}" data-act="csec" data-s="${x[0]}">${x[1]} ${x[2]}</button>`).join('')}</div><div id="calcin">${calcIn(c)}</div><div id="calcout">${calcOut(c)}</div>`}
+ return `<div class="top"><div><div class="brand">Расчёты</div><div class="sub">Типовые наборы и калькуляторы · копируются в WhatsApp</div></div></div><div class="tabs calctabs">${CSEC.map(x=>`<button class="tab ${x[0]===c.sec?'on':''}" data-act="csec" data-s="${x[0]}" title="${x[2]}"><b>${x[1]}</b>${({elec:'Розетки',ceil:'Потолок',bath:'Ванная',tile:'Кафель',wall:'Обои',plin:'Плинтус'})[x[0]]||x[2]}</button>`).join('')}</div><div id="calcin">${calcIn(c)}</div><div id="calcout">${calcOut(c)}</div>`}
 function numIn(path,v,w){return `<input data-ci="${path}" inputmode="decimal" value="${String(v).replace('.',',')}" ${w?`style="width:${w}"`:''}>`}
 function calcIn(c){
  if(c.sec==='ceil'){const k=c.ceil;
@@ -1249,7 +1252,7 @@ function homeExtra(s,part){
 }
 /* ---- панель оформления ◐ ---- */
 const LOOK={t:'l',h:'n',z:1};try{Object.assign(LOOK,JSON.parse(localStorage.getItem('fl.look')||'{}'))}catch(_){}
-function lookApply(){const H=document.documentElement;H.setAttribute('data-theme',LOOK.t);H.setAttribute('data-heat',LOOK.h);H.style.setProperty('--zm',LOOK.z);try{localStorage.setItem('fl.look',JSON.stringify(LOOK))}catch(_){}}
+function lookApply(){const H=document.documentElement;H.setAttribute('data-theme',LOOK.t);if(LOOK.t==='d'||LOOK.t==='m')H.setAttribute('data-dk','1');else H.removeAttribute('data-dk');H.setAttribute('data-heat',LOOK.h);H.style.setProperty('--zm',LOOK.z);try{localStorage.setItem('fl.look',JSON.stringify(LOOK))}catch(_){}}
 const LZ=[.78,.88,1,1.1,1.2];
 function lookHtml(){
   const sg=(k,arr)=>`<div class="sg">${arr.map(([v,t,st])=>`<button data-act="lookset" data-k="${k}" data-v="${v}" class="${String(LOOK[k])===String(v)?'on':''}"${st?` style="${st}"`:''}>${t}</button>`).join('')}</div>`;
@@ -1268,7 +1271,7 @@ function render(keep){
   else if(S.tab==='tax')h=vTax();
   else if(S.tab==='goal')h=vGoal();
   else if(S.tab==='calc')h=vCalc();
-  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v183 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
+  else h=vHome()+`<div class="hint" style="text-align:center;margin:14px 0 4px">версия v184 · данные от 01.12 · если цифры старые — обновите страницу</div>`;
   {const rb=document.getElementById('rfsh');if(rb){rb.classList.remove('inrow');document.body.appendChild(rb)}}
   $('#app').innerHTML=h;
   {const rb=document.getElementById('rfsh'),tp=document.querySelector('#app .top');if(rb&&tp){tp.appendChild(rb);rb.classList.add('inrow')}}
